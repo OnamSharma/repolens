@@ -1,0 +1,26 @@
+{
+  "name": "@repolens/cli",
+  "version": "0.1.0",
+  "description": "RepoLens CLI — understand any repository from your terminal.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "docgen": "./dist/index.js",
+    "docgen-ai": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node ./dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo"
+  },
+  "dependencies": {
+    "@repolens/core": "workspace:*",
+    "@repolens/shared": "workspace:*",
+    "chalk": "^5.4.1",
+    "commander": "^13.0.0",
+    "ora": "^8.1.1"
+  }
+}
