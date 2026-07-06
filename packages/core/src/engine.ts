@@ -22,7 +22,14 @@ import {
   type ParserRegistry,
   type RawImport,
 } from "@repolens/parser";
+import type {
+  AnalyzerSet,
+  FileAnalyzer,
+  FileContribution,
+  ProjectAnalyzer,
+} from "./analyzer-types.js";
 import { resolveConfig, type AnalyzeOptions } from "./config.js";
+import { applyFileContribution, applyProjectContribution } from "./contributions.js";
 import { mapLimit } from "./pool.js";
 import { scanRepo, type ScannedFile } from "./scanner.js";
 
@@ -42,6 +49,8 @@ export interface AnalyzeHooks {
   /** Called after each file is processed; useful for CLI progress bars. */
   onProgress?: (done: number, total: number, path: string) => void;
   registry?: ParserRegistry;
+  /** Deterministic analyzers to run (injected by the CLI/API). */
+  analyzers?: AnalyzerSet;
 }
 
 /**
@@ -58,22 +67,26 @@ export async function analyze(
   const started = Date.now();
   const config = resolveConfig(options);
   const registry = hooks.registry ?? createDefaultRegistry();
+  const fileAnalyzers = hooks.analyzers?.file ?? [];
+  const projectAnalyzers = hooks.analyzers?.project ?? [];
 
   const scanned = await scanRepo(config);
 
   const files: FileNode[] = [];
   const symbols: SymbolNode[] = [];
   const imports: RawImport[] = [];
+  const fileContributions: FileContribution[] = [];
   const diagnostics: Diagnostic[] = [];
   let processed = 0;
 
   await mapLimit(scanned, config.concurrency, async (sf) => {
-    const outcome = await processFile(sf, registry);
+    const outcome = await processFile(sf, registry, fileAnalyzers);
     files.push(outcome.file);
     if (outcome.parsed) {
       symbols.push(...outcome.parsed.symbols);
       imports.push(...outcome.parsed.imports);
     }
+    if (outcome.contributions) fileContributions.push(...outcome.contributions);
     if (outcome.diagnostic) diagnostics.push(outcome.diagnostic);
     processed++;
     hooks.onProgress?.(processed, scanned.length, sf.relPath);
@@ -83,7 +96,46 @@ export async function analyze(
 
   const name = await detectProjectName(config.root);
   const graph = assemble(name, config.root, files, symbols, edges, modules);
-  return { graph, diagnostics, durationMs: Date.now() - started };
+
+  // Fold in deterministic analyzer output, then validate once at the end.
+  for (const c of fileContributions) applyFileContribution(graph, c);
+  await runProjectAnalyzers(graph, config.root, projectAnalyzers, diagnostics);
+
+  return { graph: parseRepoGraph(graph), diagnostics, durationMs: Date.now() - started };
+}
+
+/** Run whole-project analyzers with a small cached repo-relative file reader. */
+async function runProjectAnalyzers(
+  graph: RepoGraph,
+  root: string,
+  analyzers: readonly ProjectAnalyzer[],
+  diagnostics: Diagnostic[],
+): Promise<void> {
+  if (analyzers.length === 0) return;
+  const cache = new Map<string, string | undefined>();
+  const readRel = async (relPath: string): Promise<string | undefined> => {
+    if (cache.has(relPath)) return cache.get(relPath);
+    let value: string | undefined;
+    try {
+      value = await readFile(join(root, relPath), "utf8");
+    } catch {
+      value = undefined;
+    }
+    cache.set(relPath, value);
+    return value;
+  };
+
+  for (const analyzer of analyzers) {
+    try {
+      const contribution = await analyzer.analyzeProject({ root, graph, readFile: readRel });
+      applyProjectContribution(graph, contribution);
+    } catch (err) {
+      diagnostics.push({
+        path: `<analyzer:${analyzer.id}>`,
+        message: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
 }
 
 /** Prefer the declared package/project name; fall back to the directory name. */
@@ -102,10 +154,15 @@ async function detectProjectName(root: string): Promise<string> {
 interface FileOutcome {
   file: FileNode;
   parsed?: { symbols: SymbolNode[]; imports: RawImport[] };
+  contributions?: FileContribution[];
   diagnostic?: Diagnostic;
 }
 
-async function processFile(sf: ScannedFile, registry: ParserRegistry): Promise<FileOutcome> {
+async function processFile(
+  sf: ScannedFile,
+  registry: ParserRegistry,
+  fileAnalyzers: readonly FileAnalyzer[],
+): Promise<FileOutcome> {
   const language = detectLanguage(sf.relPath);
   const role = detectRole(sf.relPath, language);
   const id = fileId(sf.relPath);
@@ -124,17 +181,32 @@ async function processFile(sf: ScannedFile, registry: ParserRegistry): Promise<F
   }
 
   const file = baseFile(id, sf, language, role, countLoc(content), content);
+  const outcome: FileOutcome = { file };
 
   if (role === "source" && isParsable(language) && registry.supports(language)) {
     try {
-      const parsed = registry.parse({ fileId: id, path: sf.relPath, language, content });
-      return { file, parsed };
+      outcome.parsed = registry.parse({ fileId: id, path: sf.relPath, language, content });
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return { file, diagnostic: { path: sf.relPath, message } };
+      outcome.diagnostic = {
+        path: sf.relPath,
+        message: err instanceof Error ? err.message : String(err),
+      };
     }
   }
-  return { file };
+
+  // Per-file deterministic analyzers (secrets, env usage, API routes…).
+  const contributions: FileContribution[] = [];
+  for (const analyzer of fileAnalyzers) {
+    if (!analyzer.supports(file)) continue;
+    try {
+      contributions.push(analyzer.analyzeFile({ file, content }));
+    } catch {
+      // An analyzer failing on one file must never abort the run.
+    }
+  }
+  if (contributions.length > 0) outcome.contributions = contributions;
+
+  return outcome;
 }
 
 function baseFile(
@@ -197,6 +269,7 @@ function assemble(
   };
   graph.stack.languages = languages;
 
-  // Validate to guarantee a well-formed graph leaves the engine.
-  return parseRepoGraph(graph);
+  // Not validated here — the engine folds in analyzer output and validates the
+  // final graph once, so plugins can only ever emit a well-formed RepoGraph.
+  return graph;
 }

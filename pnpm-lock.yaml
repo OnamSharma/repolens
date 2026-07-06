@@ -29,6 +29,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@repolens/analyzer':
+        specifier: workspace:*
+        version: link:../../packages/analyzer
       '@repolens/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -44,6 +47,18 @@ importers:
       ora:
         specifier: ^8.1.1
         version: 8.2.0
+
+  packages/analyzer:
+    dependencies:
+      '@repolens/core':
+        specifier: workspace:*
+        version: link:../core
+      '@repolens/graph':
+        specifier: workspace:*
+        version: link:../graph
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
 
   packages/core:
     dependencies:

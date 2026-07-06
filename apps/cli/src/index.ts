@@ -1,10 +1,18 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { createDefaultAnalyzers, summarizeFindings } from "@repolens/analyzer";
 import { analyze, summarize } from "@repolens/core";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
-import { banner, renderSummary, ui } from "./ui.js";
+import {
+  banner,
+  renderFindingsOverview,
+  renderFindingsReport,
+  renderStack,
+  renderSummary,
+  ui,
+} from "./ui.js";
 
 const VERSION = "0.1.0";
 
@@ -30,6 +38,7 @@ program
       const { graph, diagnostics, durationMs } = await analyze(
         { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency },
         {
+          analyzers: createDefaultAnalyzers(),
           onProgress: (done, total) => {
             spinner.text = `Analyzing ${done}/${total} files…`;
           },
@@ -40,6 +49,9 @@ program
       );
 
       console.log(renderSummary(summarize(graph)));
+      const stack = renderStack(graph.stack);
+      if (stack) console.log(stack);
+      console.log(renderFindingsOverview(summarizeFindings(graph)));
 
       if (diagnostics.length > 0) {
         console.log(ui.heading(`Diagnostics (${diagnostics.length})`));
@@ -67,7 +79,10 @@ program
 
     const spinner = ora({ text: "Building RepoGraph…", color: "magenta" }).start();
     try {
-      const { graph, durationMs } = await analyze({ root, respectGitignore: opts.gitignore });
+      const { graph, durationMs } = await analyze(
+        { root, respectGitignore: opts.gitignore },
+        { analyzers: createDefaultAnalyzers() },
+      );
       const outPath = resolve(process.cwd(), opts.out);
       await writeFile(outPath, JSON.stringify(graph, null, 2), "utf8");
       spinner.succeed(
@@ -77,6 +92,40 @@ program
       );
     } catch (err) {
       spinner.fail("Analyze failed");
+      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("security")
+  .description("Run the deterministic security & code-health report")
+  .argument("[path]", "path to the repository", ".")
+  .option("--min <severity>", "minimum severity to show (critical|high|medium|low)", "low")
+  .action(async (path: string, opts: { min: string }) => {
+    const root = resolve(process.cwd(), path);
+    console.log(banner());
+
+    const spinner = ora({ text: "Auditing repository…", color: "magenta" }).start();
+    try {
+      const { graph, durationMs } = await analyze({ root }, { analyzers: createDefaultAnalyzers() });
+      const summary = summarizeFindings(graph);
+      spinner.succeed(`Audited ${chalk.bold(graph.meta.counts.files)} files in ${durationMs}ms`);
+
+      const order = ["critical", "high", "medium", "low", "info"];
+      const cutoff = order.indexOf(opts.min);
+      const shown = summary.ranked.filter((f) => order.indexOf(f.severity) <= (cutoff < 0 ? 4 : cutoff));
+
+      console.log(renderFindingsOverview(summary));
+      console.log(renderFindingsReport(shown));
+      console.log();
+
+      // Non-zero exit when critical/high issues exist — useful in CI.
+      if (summary.bySeverity.critical > 0 || summary.bySeverity.high > 0) {
+        process.exitCode = 2;
+      }
+    } catch (err) {
+      spinner.fail("Audit failed");
       console.error(chalk.red(err instanceof Error ? err.message : String(err)));
       process.exitCode = 1;
     }

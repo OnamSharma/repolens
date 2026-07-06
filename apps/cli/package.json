@@ -17,6 +17,7 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
+    "@repolens/analyzer": "workspace:*",
     "@repolens/core": "workspace:*",
     "@repolens/shared": "workspace:*",
     "chalk": "^5.4.1",
