@@ -35,6 +35,9 @@ importers:
       '@repolens/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@repolens/generator':
+        specifier: workspace:*
+        version: link:../../packages/generator
       '@repolens/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -75,11 +78,32 @@ importers:
         specifier: ^6.0.2
         version: 6.0.2
 
+  packages/generator:
+    dependencies:
+      '@repolens/analyzer':
+        specifier: workspace:*
+        version: link:../analyzer
+      '@repolens/graph':
+        specifier: workspace:*
+        version: link:../graph
+      '@repolens/mermaid':
+        specifier: workspace:*
+        version: link:../mermaid
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
+
   packages/graph:
     dependencies:
       '@repolens/parser':
         specifier: workspace:*
         version: link:../parser
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
+
+  packages/mermaid:
+    dependencies:
       '@repolens/shared':
         specifier: workspace:*
         version: link:../shared

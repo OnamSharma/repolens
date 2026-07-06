@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createDefaultAnalyzers, summarizeFindings } from "@repolens/analyzer";
 import { analyze, summarize } from "@repolens/core";
+import { generateDocs, writeDocs } from "@repolens/generator";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
@@ -92,6 +93,48 @@ program
       );
     } catch (err) {
       spinner.fail("Analyze failed");
+      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("build")
+  .description("Generate a full documentation set (README + docs/) from the repository")
+  .argument("[path]", "path to the repository", ".")
+  .option("-o, --out <dir>", "output directory", ".")
+  .option("--no-gitignore", "do not honour .gitignore")
+  .action(async (path: string, opts: { out: string; gitignore: boolean }) => {
+    const root = resolve(process.cwd(), path);
+    const outRoot = resolve(process.cwd(), opts.out);
+    console.log(banner());
+
+    const spinner = ora({ text: "Analyzing repository…", color: "magenta" }).start();
+    try {
+      const { graph, durationMs } = await analyze(
+        { root, respectGitignore: opts.gitignore },
+        {
+          analyzers: createDefaultAnalyzers(),
+          onProgress: (done, total) => {
+            spinner.text = `Analyzing ${done}/${total} files…`;
+          },
+        },
+      );
+
+      spinner.text = "Generating documentation…";
+      const result = generateDocs(graph);
+      const written = await writeDocs(result, outRoot);
+      spinner.succeed(
+        `Generated ${chalk.bold(written.length)} files in ${chalk.bold(`${durationMs}ms`)}`,
+      );
+
+      console.log(ui.heading("Output"));
+      for (const file of written) {
+        console.log(`  ${ui.accent("✎")} ${file}`);
+      }
+      console.log();
+    } catch (err) {
+      spinner.fail("Build failed");
       console.error(chalk.red(err instanceof Error ? err.message : String(err)));
       process.exitCode = 1;
     }

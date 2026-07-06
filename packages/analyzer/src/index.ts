@@ -3,6 +3,7 @@ import type { Finding, RepoGraph, Severity } from "@repolens/shared";
 import { apiAnalyzer } from "./analyzers/api.js";
 import { envAnalyzer } from "./analyzers/env.js";
 import { deadCodeAnalyzer, unusedDependencyAnalyzer } from "./analyzers/graph-findings.js";
+import { prismaAnalyzer } from "./analyzers/prisma.js";
 import { secretsAnalyzer } from "./analyzers/secrets.js";
 import { securityAnalyzer } from "./analyzers/security.js";
 import { stackAnalyzer } from "./analyzers/stack.js";
@@ -13,6 +14,7 @@ export { securityAnalyzer } from "./analyzers/security.js";
 export { envAnalyzer } from "./analyzers/env.js";
 export { apiAnalyzer } from "./analyzers/api.js";
 export { stackAnalyzer } from "./analyzers/stack.js";
+export { prismaAnalyzer } from "./analyzers/prisma.js";
 export { deadCodeAnalyzer, unusedDependencyAnalyzer } from "./analyzers/graph-findings.js";
 
 /**
@@ -23,7 +25,7 @@ export { deadCodeAnalyzer, unusedDependencyAnalyzer } from "./analyzers/graph-fi
 export function createDefaultAnalyzers(): AnalyzerSet {
   return {
     file: [secretsAnalyzer, securityAnalyzer, envAnalyzer, apiAnalyzer],
-    project: [stackAnalyzer, deadCodeAnalyzer, unusedDependencyAnalyzer],
+    project: [stackAnalyzer, prismaAnalyzer, deadCodeAnalyzer, unusedDependencyAnalyzer],
   };
 }
 

@@ -19,6 +19,7 @@
   "dependencies": {
     "@repolens/analyzer": "workspace:*",
     "@repolens/core": "workspace:*",
+    "@repolens/generator": "workspace:*",
     "@repolens/shared": "workspace:*",
     "chalk": "^5.4.1",
     "commander": "^13.0.0",
