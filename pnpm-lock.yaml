@@ -38,6 +38,12 @@ importers:
       '@repolens/generator':
         specifier: workspace:*
         version: link:../../packages/generator
+      '@repolens/llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@repolens/search':
+        specifier: workspace:*
+        version: link:../../packages/search
       '@repolens/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -78,6 +84,12 @@ importers:
         specifier: ^6.0.2
         version: 6.0.2
 
+  packages/embeddings:
+    dependencies:
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
+
   packages/generator:
     dependencies:
       '@repolens/analyzer':
@@ -102,6 +114,12 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
+  packages/llm:
+    dependencies:
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
+
   packages/mermaid:
     dependencies:
       '@repolens/shared':
@@ -116,6 +134,18 @@ importers:
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
+
+  packages/search:
+    dependencies:
+      '@repolens/embeddings':
+        specifier: workspace:*
+        version: link:../embeddings
+      '@repolens/llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../shared
 
   packages/shared:
     dependencies:

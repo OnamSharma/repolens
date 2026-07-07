@@ -3,13 +3,17 @@ import { resolve } from "node:path";
 import { createDefaultAnalyzers, summarizeFindings } from "@repolens/analyzer";
 import { analyze, summarize } from "@repolens/core";
 import { generateDocs, writeDocs } from "@repolens/generator";
+import { resolveProvider } from "@repolens/llm";
+import { answerQuestion, SearchIndex } from "@repolens/search";
 import chalk from "chalk";
 import { Command } from "commander";
 import ora from "ora";
 import {
   banner,
+  renderAnswer,
   renderFindingsOverview,
   renderFindingsReport,
+  renderSearchResults,
   renderStack,
   renderSummary,
   ui,
@@ -169,6 +173,69 @@ program
       }
     } catch (err) {
       spinner.fail("Audit failed");
+      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("ask")
+  .description("Ask a question about the repository (RAG over the RepoGraph)")
+  .argument("<question>", "your question, in quotes")
+  .argument("[path]", "path to the repository", ".")
+  .option("--provider <name>", "ollama | openai | anthropic | gemini | openrouter")
+  .option("--model <model>", "model id override")
+  .action(async (question: string, path: string, opts: { provider?: string; model?: string }) => {
+    const root = resolve(process.cwd(), path);
+    console.log(banner());
+
+    const spinner = ora({ text: "Reading the repository…", color: "magenta" }).start();
+    try {
+      const { graph } = await analyze({ root }, { analyzers: createDefaultAnalyzers() });
+      spinner.text = "Indexing…";
+      const index = await SearchIndex.build(graph);
+
+      const provider = resolveProvider({
+        provider: opts.provider as never,
+        model: opts.model,
+      });
+      spinner.text = `Thinking${(await provider.isAvailable()) ? ` (${provider.id})` : " (offline)"}…`;
+      const result = await answerQuestion(question, index, provider);
+      spinner.stop();
+
+      if (result.warning) {
+        console.log(`${chalk.yellow("⚠")} ${ui.dim(result.warning)}`);
+      }
+      console.log(renderAnswer(result.answer, result.sources, result.usedModel));
+      console.log();
+    } catch (err) {
+      spinner.fail("Ask failed");
+      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("search")
+  .description("Semantic + lexical search over files, symbols, endpoints and more")
+  .argument("<query>", "search query, in quotes")
+  .argument("[path]", "path to the repository", ".")
+  .option("-k, --limit <n>", "number of results", (v) => Number.parseInt(v, 10), 10)
+  .action(async (query: string, path: string, opts: { limit: number }) => {
+    const root = resolve(process.cwd(), path);
+    console.log(banner());
+
+    const spinner = ora({ text: "Indexing repository…", color: "magenta" }).start();
+    try {
+      const { graph } = await analyze({ root }, { analyzers: createDefaultAnalyzers() });
+      const index = await SearchIndex.build(graph);
+      const results = await index.search(query, opts.limit);
+      spinner.succeed(`${results.length} result(s) for ${chalk.bold(query)}`);
+      console.log();
+      console.log(renderSearchResults(results));
+      console.log();
+    } catch (err) {
+      spinner.fail("Search failed");
       console.error(chalk.red(err instanceof Error ? err.message : String(err)));
       process.exitCode = 1;
     }

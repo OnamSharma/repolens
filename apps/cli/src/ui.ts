@@ -141,6 +141,45 @@ export function renderFindingsReport(findings: Finding[]): string {
   return out.join("\n");
 }
 
+/** Render an AI/offline answer with cited sources. */
+export function renderAnswer(
+  answer: string,
+  sources: Array<{ title: string; kind: string; ref: { path?: string; line?: number } }>,
+  usedModel: boolean,
+): string {
+  const out: string[] = [heading(usedModel ? "Answer" : "Answer (offline — top matches)")];
+  out.push(`\n${answer}\n`);
+  if (sources.length > 0) {
+    out.push(heading("Sources"));
+    for (const s of sources.slice(0, 8)) {
+      const loc = s.ref.path
+        ? DIM(`${s.ref.path}${s.ref.line !== undefined ? `:${s.ref.line + 1}` : ""}`)
+        : DIM(s.kind);
+      out.push(`  ${ACCENT("›")} ${s.title} ${loc}`);
+    }
+  }
+  return out.join("\n");
+}
+
+/** Render ranked search results. */
+export function renderSearchResults(
+  results: Array<{
+    score: number;
+    chunk: { title: string; kind: string; ref: { path?: string; line?: number } };
+  }>,
+): string {
+  if (results.length === 0) return `  ${DIM("No matches.")}`;
+  const out: string[] = [];
+  for (const r of results) {
+    const loc = r.chunk.ref.path
+      ? DIM(` ${r.chunk.ref.path}${r.chunk.ref.line !== undefined ? `:${r.chunk.ref.line + 1}` : ""}`)
+      : "";
+    const pct = chalk.hex("#7c93ff")(`${Math.round(r.score * 100)}%`);
+    out.push(`  ${pct}  ${chalk.bold(r.chunk.title)} ${DIM(`(${r.chunk.kind})`)}${loc}`);
+  }
+  return out.join("\n");
+}
+
 export const ui = {
   banner,
   heading,
@@ -148,6 +187,8 @@ export const ui = {
   renderStack,
   renderFindingsOverview,
   renderFindingsReport,
+  renderAnswer,
+  renderSearchResults,
   accent: ACCENT,
   dim: DIM,
 };

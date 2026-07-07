@@ -1,0 +1,27 @@
+{
+  "name": "@repolens/llm",
+  "version": "0.1.0",
+  "description": "LLM provider abstraction (Ollama, OpenAI, Anthropic, Gemini, OpenRouter).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rimraf dist .turbo"
+  },
+  "dependencies": {
+    "@repolens/shared": "workspace:*"
+  }
+}
