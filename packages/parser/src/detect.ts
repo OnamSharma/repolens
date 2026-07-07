@@ -48,12 +48,13 @@ export function detectRole(path: string, language: Language): FileRole {
   return "source";
 }
 
-/** True if the language has a Phase-1 parser backend available. */
+/** True if the language has a parser backend available. */
 export function isParsable(language: Language): boolean {
   return (
     language === "typescript" ||
     language === "tsx" ||
     language === "javascript" ||
-    language === "jsx"
+    language === "jsx" ||
+    language === "python"
   );
 }

@@ -12,6 +12,18 @@ const EXPRESS_RE =
 const NEXT_HANDLER_RE =
   /export\s+(?:async\s+)?(?:function\s+|const\s+)(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\b/g;
 
+// FastAPI: `@app.get("/x")` / `@router.post("/y")`
+const FASTAPI_RE =
+  /@\w+\.(get|post|put|patch|delete|options|head)\s*\(\s*["']([^"']+)["']/gi;
+// Flask: `@app.route("/x", methods=["POST"])`
+const FLASK_RE =
+  /@\w+\.route\s*\(\s*["']([^"']+)["'](?:[^)]*methods\s*=\s*\[([^\]]*)\])?/gi;
+
+/** Convert a FastAPI/Flask `{id}` path param to the normalized `:id` form. */
+function normalizePythonPath(path: string): string {
+  return path.replace(/\{([^}:]+)(?::[^}]+)?\}/g, ":$1");
+}
+
 function endpoint(
   style: ApiEndpoint["style"],
   method: HttpMethod,
@@ -77,6 +89,29 @@ export const apiAnalyzer: FileAnalyzer = {
 
   analyzeFile({ file, content }): FileContribution {
     const apis: ApiEndpoint[] = [];
+
+    // Python: FastAPI / Flask decorators.
+    if (file.language === "python") {
+      FASTAPI_RE.lastIndex = 0;
+      let fm: RegExpExecArray | null;
+      while ((fm = FASTAPI_RE.exec(content)) !== null) {
+        const method = (fm[1] ?? "get").toUpperCase() as HttpMethod;
+        apis.push(endpoint("fastapi", method, normalizePythonPath(fm[2] ?? "/"), file.path));
+      }
+      FLASK_RE.lastIndex = 0;
+      let km: RegExpExecArray | null;
+      while ((km = FLASK_RE.exec(content)) !== null) {
+        const path = normalizePythonPath(km[1] ?? "/");
+        const methods = km[2]
+          ? km[2].split(",").map((m) => m.replace(/["'\s]/g, "").toUpperCase())
+          : ["GET"];
+        for (const m of methods) {
+          const method = (HTTP_METHODS as readonly string[]).includes(m) ? (m as HttpMethod) : "GET";
+          apis.push(endpoint("rest", method, path, file.path));
+        }
+      }
+      return { apis };
+    }
 
     // Next.js app-router route file.
     const appPath = nextAppRoutePath(file.path);

@@ -2,8 +2,12 @@ import { toPosix, type FileId } from "@repolens/shared";
 import type { RawImport } from "@repolens/parser";
 
 /** Candidate source extensions tried when a relative import omits one. */
-const EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts"];
-const INDEX_FILES = EXTENSIONS.map((e) => `/index${e}`);
+const EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", ".py"];
+// JS barrel files and the Python package initializer both act as directory entrypoints.
+const INDEX_FILES = [
+  ...[".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"].map((e) => `/index${e}`),
+  "/__init__.py",
+];
 
 /** Join & normalise a POSIX path, collapsing `.`/`..` segments. */
 export function joinPosix(base: string, rel: string): string {
