@@ -49,6 +49,21 @@ JavaScript. See [ARCHITECTURE.md](./ARCHITECTURE.md).
 | `@repolens/graph` | Builds & queries the edge graph |
 | `@repolens/cli` | `docgen` command |
 
+## Ecosystem
+
+- **CLI** — `docgen scan · analyze · security · build · ask · search`
+- **Web app** — interactive site (`apps/docs-web`): overview, React Flow graph
+  explorer, in-browser search
+- **VS Code extension** (`apps/vscode-extension`) — explain file/symbol,
+  generate dependency diagrams, scan repository
+- **GitHub Action** (`packages/github-action`) — regenerate docs on every push
+
+## Languages
+
+TypeScript · JavaScript · Python — across scan, docs, diagrams, search, RAG and
+security.
+
 ## License
 
 MIT
+

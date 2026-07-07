@@ -97,6 +97,31 @@ importers:
         specifier: ^3.4.17
         version: 3.4.19
 
+  apps/vscode-extension:
+    dependencies:
+      '@repolens/analyzer':
+        specifier: workspace:*
+        version: link:../../packages/analyzer
+      '@repolens/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@repolens/mermaid':
+        specifier: workspace:*
+        version: link:../../packages/mermaid
+      '@repolens/parser':
+        specifier: workspace:*
+        version: link:../../packages/parser
+      '@repolens/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+    devDependencies:
+      '@types/vscode':
+        specifier: ^1.85.0
+        version: 1.125.0
+
   packages/analyzer:
     dependencies:
       '@repolens/core':
@@ -898,6 +923,9 @@ packages:
 
   '@types/react@19.2.17':
     resolution: {integrity: sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw==}
+
+  '@types/vscode@1.125.0':
+    resolution: {integrity: sha512-0icm/ZQAaism87P0ekHqi4/Ju9du+Tm0RUW+y7vqRsxY2cY0FNRX1nAnaW7nT6npPt2tfHiheZ55Zm9UhqonFA==}
 
   '@vitest/expect@2.1.9':
     resolution: {integrity: sha512-UJCIkTBenHeKT1TTlKMJWy1laZewsRIzYighyYiJKZreqtdxSos/S1t+ktRMQWu2CKqaarrkeszJx1cgC5tGZw==}
@@ -2200,6 +2228,8 @@ snapshots:
   '@types/react@19.2.17':
     dependencies:
       csstype: 3.2.3
+
+  '@types/vscode@1.125.0': {}
 
   '@vitest/expect@2.1.9':
     dependencies:

@@ -1,0 +1,49 @@
+name: "RepoLens Docs"
+description: "Generate documentation, diagrams and a security report for your repository with RepoLens."
+author: "RepoLens"
+branding:
+  icon: "book-open"
+  color: "purple"
+
+inputs:
+  path:
+    description: "Path to the repository to analyze."
+    required: false
+    default: "."
+  output:
+    description: "Directory to write README.md and docs/ into."
+    required: false
+    default: "."
+  version:
+    description: "Version of docgen-ai to run (npm dist-tag or version)."
+    required: false
+    default: "latest"
+  commit:
+    description: "Commit the generated docs back to the repository (true/false)."
+    required: false
+    default: "false"
+  commit-message:
+    description: "Commit message used when commit is true."
+    required: false
+    default: "docs: update generated documentation [skip ci]"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Generate documentation
+      shell: bash
+      run: npx --yes docgen-ai@${{ inputs.version }} build "${{ inputs.path }}" --out "${{ inputs.output }}"
+
+    - name: Commit documentation
+      if: ${{ inputs.commit == 'true' }}
+      shell: bash
+      run: |
+        if [ -n "$(git status --porcelain README.md docs)" ]; then
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md docs
+          git commit -m "${{ inputs.commit-message }}"
+          git push
+        else
+          echo "No documentation changes to commit."
+        fi

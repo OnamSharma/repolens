@@ -1,0 +1,45 @@
+{
+  "name": "repolens-vscode",
+  "displayName": "RepoLens",
+  "description": "Understand your codebase: explain files & functions, generate diagrams, scan for issues.",
+  "version": "0.1.0",
+  "publisher": "repolens",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Visualization"],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "repolens.scanRepository", "title": "RepoLens: Scan Repository" },
+      { "command": "repolens.explainFile", "title": "RepoLens: Explain This File" },
+      { "command": "repolens.explainSymbol", "title": "RepoLens: Explain Symbol at Cursor" },
+      { "command": "repolens.generateDiagram", "title": "RepoLens: Generate Dependency Diagram" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "repolens.explainFile", "group": "repolens@1", "when": "editorTextFocus" },
+        { "command": "repolens.explainSymbol", "group": "repolens@2", "when": "editorTextFocus" }
+      ],
+      "explorer/context": [{ "command": "repolens.generateDiagram", "group": "repolens@1" }]
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rimraf dist .turbo"
+  },
+  "dependencies": {
+    "@repolens/analyzer": "workspace:*",
+    "@repolens/core": "workspace:*",
+    "@repolens/mermaid": "workspace:*",
+    "@repolens/parser": "workspace:*",
+    "@repolens/shared": "workspace:*",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0"
+  }
+}
