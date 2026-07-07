@@ -1,67 +1,49 @@
 # Architecture
 
-This document is generated from the RepoLens knowledge graph: 164 files, 402 symbols and 262 edges across 40 modules.
+This document is generated from the RepoLens knowledge graph: 166 files, 413 symbols and 265 edges across 41 modules.
 
 ## System overview
 
 ```mermaid
 flowchart TB
-  subgraph n_["."]
-    n_["."]
-  end
-  subgraph claude[".claude"]
-    claude[".claude"]
-  end
-  subgraph github[".github"]
-    github_workflows["workflows"]
-  end
+  classDef g0 fill:#161a24,stroke:#3987e5,stroke-width:1px,color:#e6e9f0;
+  classDef g1 fill:#161a24,stroke:#199e70,stroke-width:1px,color:#e6e9f0;
   subgraph apps["apps"]
-    apps_cli["cli"]
-    apps_cli_src["src"]
-    apps_docs_web["docs-web"]
-    apps_docs_web_app["app"]
-    apps_docs_web_app_graph["graph"]
-    apps_docs_web_app_search["search"]
-    apps_docs_web_components["components"]
-    apps_docs_web_data["data"]
-    apps_docs_web_lib["lib"]
-    apps_vscode_extension["vscode-extension"]
-    apps_vscode_extension_src["src"]
+  direction TB
+    apps_cli_src["src"]:::g1
+    apps_docs_web_app["app"]:::g1
+    apps_docs_web_app_graph["graph"]:::g1
+    apps_docs_web_app_search["search"]:::g1
+    apps_docs_web_components["components"]:::g1
+    apps_docs_web_components_graph["graph"]:::g1
+    apps_docs_web_lib["lib"]:::g1
+    apps_vscode_extension_src["src"]:::g1
   end
   subgraph packages["packages"]
-    packages_analyzer["analyzer"]
-    packages_analyzer_src["src"]
-    packages_analyzer_src_analyzers["analyzers"]
-    packages_core["core"]
-    packages_core_src["src"]
-    packages_embeddings["embeddings"]
-    packages_embeddings_src["src"]
-    packages_generator["generator"]
-    packages_generator_src["src"]
-    packages_generator_src_pages["pages"]
-    packages_github_action["github-action"]
-    packages_graph["graph"]
-    packages_graph_src["src"]
-    packages_llm["llm"]
-    packages_llm_src["src"]
-    packages_llm_src_providers["providers"]
-    packages_mermaid["mermaid"]
-    packages_mermaid_src["src"]
-    packages_parser["parser"]
-    packages_parser_src["src"]
-    packages_parser_src_languages["languages"]
-    packages_search["search"]
-    packages_search_src["src"]
-    packages_shared["shared"]
-    packages_shared_src["src"]
-    packages_shared_src_schema["schema"]
+  direction TB
+    packages_analyzer_src["src"]:::g0
+    packages_analyzer_src_analyzers["analyzers"]:::g0
+    packages_core_src["src"]:::g0
+    packages_embeddings_src["src"]:::g0
+    packages_generator_src["src"]:::g0
+    packages_generator_src_pages["pages"]:::g0
+    packages_graph_src["src"]:::g0
+    packages_llm_src["src"]:::g0
+    packages_llm_src_providers["providers"]:::g0
+    packages_mermaid_src["src"]:::g0
+    packages_parser_src["src"]:::g0
+    packages_parser_src_languages["languages"]:::g0
+    packages_search_src["src"]:::g0
+    packages_shared_src["src"]:::g0
+    packages_shared_src_schema["schema"]:::g0
   end
+  apps_docs_web_components --> apps_docs_web_components_graph
   packages_analyzer_src_analyzers --> packages_analyzer_src
   packages_analyzer_src --> packages_analyzer_src_analyzers
   packages_generator_src --> packages_generator_src_pages
   packages_generator_src_pages --> packages_generator_src
-  packages_llm_src --> packages_llm_src_providers
   packages_llm_src_providers --> packages_llm_src
+  packages_llm_src --> packages_llm_src_providers
   packages_parser_src --> packages_parser_src_languages
   packages_parser_src_languages --> packages_parser_src
   packages_shared_src --> packages_shared_src_schema
@@ -73,24 +55,29 @@ Import relationships aggregated to module level (edge labels show import counts)
 
 ```mermaid
 flowchart LR
-  packages_analyzer_src["packages/analyzer/src"]
-  packages_analyzer_src_analyzers["packages/analyzer/src/analyzers"]
+  classDef g0 fill:#161a24,stroke:#3987e5,stroke-width:1px,color:#e6e9f0;
+  classDef g1 fill:#161a24,stroke:#199e70,stroke-width:1px,color:#e6e9f0;
+  packages_analyzer_src["packages/analyzer/src"]:::g0
+  packages_analyzer_src_analyzers["packages/analyzer/src/analyzers"]:::g0
   packages_analyzer_src -->|14| packages_analyzer_src_analyzers
-  packages_generator_src["packages/generator/src"]
-  packages_generator_src_pages["packages/generator/src/pages"]
+  packages_generator_src["packages/generator/src"]:::g0
+  packages_generator_src_pages["packages/generator/src/pages"]:::g0
   packages_generator_src -->|12| packages_generator_src_pages
   packages_generator_src_pages -->|12| packages_generator_src
-  packages_shared_src["packages/shared/src"]
-  packages_shared_src_schema["packages/shared/src/schema"]
+  packages_shared_src["packages/shared/src"]:::g0
+  packages_shared_src_schema["packages/shared/src/schema"]:::g0
   packages_shared_src -->|10| packages_shared_src_schema
-  packages_llm_src["packages/llm/src"]
-  packages_llm_src_providers["packages/llm/src/providers"]
-  packages_llm_src -->|8| packages_llm_src_providers
+  packages_llm_src_providers["packages/llm/src/providers"]:::g0
+  packages_llm_src["packages/llm/src"]:::g0
   packages_llm_src_providers -->|8| packages_llm_src
+  packages_llm_src -->|8| packages_llm_src_providers
   packages_analyzer_src_analyzers -->|5| packages_analyzer_src
-  packages_parser_src["packages/parser/src"]
-  packages_parser_src_languages["packages/parser/src/languages"]
+  packages_parser_src["packages/parser/src"]:::g0
+  packages_parser_src_languages["packages/parser/src/languages"]:::g0
   packages_parser_src -->|3| packages_parser_src_languages
+  apps_docs_web_components["apps/docs-web/components"]:::g1
+  apps_docs_web_components_graph["apps/docs-web/components/graph"]:::g1
+  apps_docs_web_components -->|2| apps_docs_web_components_graph
   packages_parser_src_languages -->|2| packages_parser_src
 ```
 

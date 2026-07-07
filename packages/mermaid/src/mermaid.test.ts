@@ -7,6 +7,10 @@ import { erDiagram } from "./er.js";
 
 function demoGraph(): RepoGraph {
   const g = emptyRepoGraph("/repo", "demo");
+  g.files = [
+    { id: fileId("src/a/x.ts"), path: "src/a/x.ts", language: "typescript", role: "source", loc: 1, bytes: 1, hash: "h" },
+    { id: fileId("src/b/y.ts"), path: "src/b/y.ts", language: "typescript", role: "source", loc: 1, bytes: 1, hash: "h" },
+  ];
   g.modules = [
     { id: moduleId("src/a"), path: "src/a", name: "a", fileIds: [fileId("src/a/x.ts")] },
     { id: moduleId("src/b"), path: "src/b", name: "b", fileIds: [fileId("src/b/y.ts")] },

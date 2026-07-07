@@ -11,97 +11,263 @@ import {
 import "@xyflow/react/dist/style.css";
 import { useMemo, useState } from "react";
 import { graph } from "@/lib/graph";
+import { ModuleNode, type ModuleNodeData } from "./graph/ModuleNode";
+import { assignGroupColors } from "./graph/palette";
 
-interface ModuleNodeData extends Record<string, unknown> {
-  label: string;
+const nodeTypes = { module: ModuleNode };
+
+interface BaseModule {
+  id: string;
+  path: string;
+  group: string;
+  color: string;
   files: number;
+  fanIn: number;
+  fanOut: number;
+  x: number;
+  y: number;
 }
 
-function buildGraph(): { nodes: Node<ModuleNodeData>[]; edges: Edge[] } {
-  const modules = graph.modules.filter((m) => m.fileIds.length > 0);
+interface BaseGraph {
+  modules: BaseModule[];
+  edges: Array<{ id: string; source: string; target: string; weight: number }>;
+  adjacency: Map<string, Set<string>>;
+  groups: Array<{ name: string; color: string }>;
+}
+
+/** Build the layout + colouring once from the RepoGraph (pure, memoised). */
+function buildBaseGraph(): BaseGraph {
+  // A dependency graph is about *code* — keep modules that contain at least one
+  // source file, dropping config/doc-only folders (.github, docs, examples…).
+  const sourceFileIds = new Set(
+    graph.files.filter((f) => f.role === "source").map((f) => f.id),
+  );
+  const modules = graph.modules.filter((m) => m.fileIds.some((id) => sourceFileIds.has(id)));
   const fileToModule = new Map<string, string>();
   for (const m of modules) for (const f of m.fileIds) fileToModule.set(f, m.id);
 
-  const topOf = (path: string): string => path.split("/")[0] || "(root)";
-  const groups = new Map<string, typeof modules>();
-  for (const m of modules) {
-    const g = topOf(m.path);
-    (groups.get(g) ?? groups.set(g, []).get(g)!).push(m);
-  }
-
-  // Columnar layout: one column per top-level directory.
-  const nodes: Node<ModuleNodeData>[] = [];
-  let col = 0;
-  for (const [, mods] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    mods.forEach((m, row) => {
-      nodes.push({
-        id: m.id,
-        position: { x: col * 280, y: row * 92 },
-        data: { label: m.path || "(root)", files: m.fileIds.length },
-        style: {
-          background: "#161a24",
-          color: "#e6e9f0",
-          border: "1px solid #2b3350",
-          borderRadius: 10,
-          fontSize: 12,
-          width: 220,
-        },
-      });
-    });
-    col++;
-  }
-
-  const seen = new Map<string, Edge>();
+  const fanIn = new Map<string, number>();
+  const fanOut = new Map<string, number>();
+  const edgeWeight = new Map<string, number>();
+  const adjacency = new Map<string, Set<string>>();
   for (const e of graph.edges) {
     if (e.kind !== "imports" || e.external) continue;
     const from = fileToModule.get(e.from);
     const to = fileToModule.get(e.to);
     if (!from || !to || from === to) continue;
-    const id = `${from}->${to}`;
-    const existing = seen.get(id);
-    if (existing) continue;
-    seen.set(id, {
-      id,
-      source: from,
-      target: to,
-      animated: (e.weight ?? 1) > 2,
-      style: { stroke: "#2b3350" },
-    });
+    fanOut.set(from, (fanOut.get(from) ?? 0) + 1);
+    fanIn.set(to, (fanIn.get(to) ?? 0) + 1);
+    edgeWeight.set(`${from}|${to}`, (edgeWeight.get(`${from}|${to}`) ?? 0) + (e.weight ?? 1));
+    (adjacency.get(from) ?? adjacency.set(from, new Set()).get(from)!).add(to);
+    (adjacency.get(to) ?? adjacency.set(to, new Set()).get(to)!).add(from);
   }
 
-  return { nodes, edges: [...seen.values()] };
+  const topOf = (path: string): string => path.split("/")[0] || "(root)";
+
+  // Order groups by module count so the biggest gets the first (bluest) hue.
+  const groupCount = new Map<string, number>();
+  for (const m of modules) groupCount.set(topOf(m.path), (groupCount.get(topOf(m.path)) ?? 0) + 1);
+  const groupsBySize = [...groupCount.entries()].sort((a, b) => b[1] - a[1]).map(([g]) => g);
+  const colorOf = assignGroupColors(groupsBySize);
+
+  // Columnar layout: one column per group, modules sorted by centrality.
+  const COL = 320;
+  const ROW = 78;
+  const base: BaseModule[] = [];
+  groupsBySize.forEach((group, col) => {
+    const inGroup = modules
+      .filter((m) => topOf(m.path) === group)
+      .sort((a, b) => (fanIn.get(b.id) ?? 0) - (fanIn.get(a.id) ?? 0));
+    inGroup.forEach((m, row) => {
+      base.push({
+        id: m.id,
+        path: m.path || "(root)",
+        group,
+        color: colorOf.get(group)!,
+        files: m.fileIds.length,
+        fanIn: fanIn.get(m.id) ?? 0,
+        fanOut: fanOut.get(m.id) ?? 0,
+        x: col * COL,
+        y: row * ROW,
+      });
+    });
+  });
+
+  const edges = [...edgeWeight.entries()].map(([key, weight]) => {
+    const [source, target] = key.split("|") as [string, string];
+    return { id: key, source, target, weight };
+  });
+
+  return {
+    modules: base,
+    edges,
+    adjacency,
+    groups: groupsBySize.map((name) => ({ name, color: colorOf.get(name)! })),
+  };
 }
 
 export default function GraphExplorer() {
-  const { nodes, edges } = useMemo(buildGraph, []);
-  const [selected, setSelected] = useState<Node<ModuleNodeData> | null>(null);
+  const base = useMemo(buildBaseGraph, []);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+
+  const neighbors = useMemo(
+    () => (selected ? (base.adjacency.get(selected) ?? new Set<string>()) : null),
+    [selected, base],
+  );
+
+  const q = query.trim().toLowerCase();
+
+  const nodes: Node<ModuleNodeData>[] = useMemo(
+    () =>
+      base.modules.map((m) => {
+        const isSel = m.id === selected;
+        const isNeighbor = neighbors?.has(m.id) ?? false;
+        const focusActive = selected !== null;
+        const searchActive = q.length > 0;
+        const matches = q.length === 0 || m.path.toLowerCase().includes(q);
+        const dimmed = (focusActive && !isSel && !isNeighbor) || (searchActive && !matches);
+        return {
+          id: m.id,
+          type: "module",
+          position: { x: m.x, y: m.y },
+          selected: isSel,
+          data: {
+            label: m.path,
+            files: m.files,
+            group: m.group,
+            color: m.color,
+            fanIn: m.fanIn,
+            fanOut: m.fanOut,
+            dimmed,
+            highlighted: isSel || isNeighbor || (searchActive && matches),
+          },
+        };
+      }),
+    [base, selected, neighbors, q],
+  );
+
+  const edges: Edge[] = useMemo(
+    () =>
+      base.edges.map((e) => {
+        const touches = selected !== null && (e.source === selected || e.target === selected);
+        const focusActive = selected !== null;
+        const color = base.modules.find((m) => m.id === e.source)?.color ?? "#2b3350";
+        return {
+          id: e.id,
+          source: e.source,
+          target: e.target,
+          animated: touches,
+          style: {
+            stroke: touches ? color : "#2b3350",
+            strokeWidth: touches ? 2 : 1,
+            opacity: focusActive && !touches ? 0.12 : 0.55,
+          },
+        };
+      }),
+    [base, selected],
+  );
+
+  const selectedModule = base.modules.find((m) => m.id === selected);
+  const deps = selected ? [...(base.adjacency.get(selected) ?? [])] : [];
 
   return (
-    <div className="relative h-[70vh] overflow-hidden rounded-2xl border border-border">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        fitView
-        proOptions={{ hideAttribution: true }}
-        onNodeClick={(_, node) => setSelected(node as Node<ModuleNodeData>)}
-        defaultEdgeOptions={{ style: { stroke: "#2b3350" } }}
-      >
-        <Background color="#1a1f2e" gap={20} />
-        <Controls className="!bg-panel !border-border" />
-        <MiniMap
-          pannable
-          zoomable
-          nodeColor="#2b3350"
-          maskColor="rgba(11,13,18,0.7)"
-          style={{ background: "#12151d", border: "1px solid #232838" }}
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Filter modules…"
+          className="w-56 rounded-lg border border-border bg-panel px-3 py-1.5 text-sm outline-none focus:border-accent"
         />
-      </ReactFlow>
-      {selected && (
-        <div className="absolute right-4 top-4 w-64 rounded-xl border border-border bg-panel p-4 text-sm glow">
-          <div className="font-mono text-accent">{selected.data.label}</div>
-          <div className="mt-1 text-muted">{selected.data.files} files</div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+          {base.groups.map((g) => (
+            <span key={g.name} className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: g.color }} />
+              {g.name}
+            </span>
+          ))}
         </div>
-      )}
+        {selected && (
+          <button
+            onClick={() => setSelected(null)}
+            className="ml-auto text-xs text-accent hover:underline"
+          >
+            clear selection
+          </button>
+        )}
+      </div>
+
+      <div className="relative h-[68vh] overflow-hidden rounded-2xl border border-border">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          fitView
+          minZoom={0.2}
+          proOptions={{ hideAttribution: true }}
+          onNodeClick={(_, node) => setSelected((cur) => (cur === node.id ? null : node.id))}
+          onPaneClick={() => setSelected(null)}
+        >
+          <Background color="#1a1f2e" gap={22} />
+          <Controls className="!bg-panel !border-border" showInteractive={false} />
+          <MiniMap
+            pannable
+            zoomable
+            nodeColor={(n) => (n.data as ModuleNodeData)?.color ?? "#2b3350"}
+            maskColor="rgba(11,13,18,0.72)"
+            style={{ background: "#12151d", border: "1px solid #232838" }}
+          />
+        </ReactFlow>
+
+        {selectedModule && (
+          <div className="absolute right-4 top-4 w-72 rounded-xl border border-border bg-panel/95 p-4 text-sm backdrop-blur glow">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: selectedModule.color }} />
+              <span className="truncate font-mono text-accent">{selectedModule.path}</span>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+              {[
+                ["files", selectedModule.files],
+                ["imports", selectedModule.fanOut],
+                ["imported by", selectedModule.fanIn],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-lg bg-panel2/60 py-2">
+                  <div className="text-base font-semibold text-text">{value}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-muted">{label}</div>
+                </div>
+              ))}
+            </div>
+            {deps.length > 0 && (
+              <div className="mt-3">
+                <div className="mb-1 text-[10px] uppercase tracking-wider text-muted">
+                  Connected modules
+                </div>
+                <div className="max-h-40 space-y-1 overflow-auto">
+                  {deps.map((id) => {
+                    const m = base.modules.find((x) => x.id === id);
+                    if (!m) return null;
+                    return (
+                      <button
+                        key={id}
+                        onClick={() => setSelected(id)}
+                        className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left font-mono text-xs text-muted hover:bg-panel2/60 hover:text-text"
+                      >
+                        <span className="h-2 w-2 rounded-sm" style={{ background: m.color }} />
+                        <span className="truncate">{m.path}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      <p className="text-xs text-muted">
+        {base.modules.length} modules · {base.edges.length} dependencies. Click a node to focus its
+        neighbourhood; click again or the background to reset.
+      </p>
     </div>
   );
 }

@@ -1,12 +1,12 @@
 # repolens
 
-> A typescript & tsx & javascript project with 164 files across 40 modules.
+> A typescript & tsx & javascript project with 166 files across 41 modules.
 
-![lang](https://img.shields.io/badge/lang-typescript-7c93ff) ![files](https://img.shields.io/badge/files-164-7c93ff) ![LOC](https://img.shields.io/badge/LOC-23%2C788-7c93ff) ![pm](https://img.shields.io/badge/pm-pnpm-7c93ff)
+![lang](https://img.shields.io/badge/lang-typescript-7c93ff) ![files](https://img.shields.io/badge/files-166-7c93ff) ![LOC](https://img.shields.io/badge/LOC-24%2C113-7c93ff) ![pm](https://img.shields.io/badge/pm-pnpm-7c93ff)
 
 ## Overview
 
-`repolens` is a typescript & tsx & javascript project with 164 files across 40 modules. The codebase spans **164 files** and roughly **23,788 lines of code**.
+`repolens` is a typescript & tsx & javascript project with 166 files across 41 modules. The codebase spans **166 files** and roughly **24,113 lines of code**.
 
 ## Tech stack
 
@@ -28,7 +28,7 @@ pnpm install
 | Directory | Purpose | Files |
 | --- | --- | --- |
 | `packages/` | Shared packages / libraries | 122 |
-| `apps/` | Deployable applications | 24 |
+| `apps/` | Deployable applications | 26 |
 | `.github/` | — | 3 |
 | `.claude/` | — | 1 |
 
