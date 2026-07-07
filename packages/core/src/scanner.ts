@@ -11,6 +11,8 @@ export interface ScannedFile {
   /** Repo-root-relative POSIX path. */
   relPath: string;
   bytes: number;
+  /** Last-modified time (ms); used with `bytes` as the incremental cache key. */
+  mtimeMs: number;
 }
 
 /**
@@ -69,7 +71,7 @@ async function walk(
       try {
         const info = await stat(abs);
         if (info.size > config.maxFileBytes) continue;
-        out.push({ absPath: abs, relPath: rel, bytes: info.size });
+        out.push({ absPath: abs, relPath: rel, bytes: info.size, mtimeMs: info.mtimeMs });
       } catch {
         // vanished/locked file — skip
       }

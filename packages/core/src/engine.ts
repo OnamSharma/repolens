@@ -28,6 +28,7 @@ import type {
   FileContribution,
   ProjectAnalyzer,
 } from "./analyzer-types.js";
+import { cacheSignature, loadCache, saveCache, type CacheEntry } from "./cache.js";
 import { resolveConfig, type AnalyzeOptions } from "./config.js";
 import { applyFileContribution, applyProjectContribution } from "./contributions.js";
 import { mapLimit } from "./pool.js";
@@ -43,6 +44,8 @@ export interface AnalyzeResult {
   graph: RepoGraph;
   diagnostics: Diagnostic[];
   durationMs: number;
+  /** How many files were served from the incremental cache (unchanged). */
+  cacheHits: number;
 }
 
 export interface AnalyzeHooks {
@@ -78,19 +81,49 @@ export async function analyze(
   const fileContributions: FileContribution[] = [];
   const diagnostics: Diagnostic[] = [];
   let processed = 0;
+  let cacheHits = 0;
+
+  // Incremental cache: reuse parse + analysis for files whose size & mtime are
+  // unchanged since the last run, skipping both disk read and TS parsing.
+  const signature = cacheSignature(fileAnalyzers.map((a) => a.id));
+  const oldCache = config.cache ? await loadCache(config.root, signature) : new Map();
+  const newCache = new Map<string, CacheEntry>();
 
   await mapLimit(scanned, config.concurrency, async (sf) => {
-    const outcome = await processFile(sf, registry, fileAnalyzers);
-    files.push(outcome.file);
-    if (outcome.parsed) {
-      symbols.push(...outcome.parsed.symbols);
-      imports.push(...outcome.parsed.imports);
+    const cached = config.cache ? oldCache.get(sf.relPath) : undefined;
+    if (cached && cached.mtimeMs === sf.mtimeMs && cached.size === sf.bytes) {
+      files.push(cached.file);
+      symbols.push(...cached.symbols);
+      imports.push(...cached.imports);
+      fileContributions.push(...cached.contributions);
+      newCache.set(sf.relPath, cached);
+      cacheHits++;
+    } else {
+      const outcome = await processFile(sf, registry, fileAnalyzers);
+      files.push(outcome.file);
+      const fileSymbols = outcome.parsed?.symbols ?? [];
+      const fileImports = outcome.parsed?.imports ?? [];
+      const contributions = outcome.contributions ?? [];
+      symbols.push(...fileSymbols);
+      imports.push(...fileImports);
+      fileContributions.push(...contributions);
+      if (outcome.diagnostic) diagnostics.push(outcome.diagnostic);
+      if (config.cache) {
+        newCache.set(sf.relPath, {
+          mtimeMs: sf.mtimeMs,
+          size: sf.bytes,
+          file: outcome.file,
+          symbols: fileSymbols,
+          imports: fileImports,
+          contributions,
+        });
+      }
     }
-    if (outcome.contributions) fileContributions.push(...outcome.contributions);
-    if (outcome.diagnostic) diagnostics.push(outcome.diagnostic);
     processed++;
     hooks.onProgress?.(processed, scanned.length, sf.relPath);
   });
+
+  if (config.cache) await saveCache(config.root, signature, newCache);
 
   const { edges, modules } = buildGraph({ files, imports });
 
@@ -101,7 +134,7 @@ export async function analyze(
   for (const c of fileContributions) applyFileContribution(graph, c);
   await runProjectAnalyzers(graph, config.root, projectAnalyzers, diagnostics);
 
-  return { graph: parseRepoGraph(graph), diagnostics, durationMs: Date.now() - started };
+  return { graph: parseRepoGraph(graph), diagnostics, durationMs: Date.now() - started, cacheHits };
 }
 
 /** Run whole-project analyzers with a small cached repo-relative file reader. */

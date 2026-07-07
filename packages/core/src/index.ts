@@ -3,6 +3,7 @@ export * from "./scanner.js";
 export * from "./pool.js";
 export * from "./analyzer-types.js";
 export * from "./contributions.js";
+export * from "./cache.js";
 export * from "./engine.js";
 export * from "./summary.js";
 

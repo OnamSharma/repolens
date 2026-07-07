@@ -33,6 +33,8 @@ export interface AnalyzeConfig {
   maxFileBytes: number;
   /** Max files parsed concurrently. Bounds memory on huge repos. */
   concurrency: number;
+  /** Use the on-disk incremental cache (skip re-reading/parsing unchanged files). */
+  cache: boolean;
 }
 
 export type AnalyzeOptions = Partial<Omit<AnalyzeConfig, "root">> & { root: string };
@@ -45,5 +47,6 @@ export function resolveConfig(options: AnalyzeOptions): AnalyzeConfig {
     respectGitignore: options.respectGitignore ?? true,
     maxFileBytes: options.maxFileBytes ?? 1_500_000,
     concurrency: options.concurrency ?? Math.max(4, cpus().length || 4),
+    cache: options.cache ?? false,
   };
 }

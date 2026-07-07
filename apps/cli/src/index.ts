@@ -33,15 +33,16 @@ program
   .description("Scan a repository and print an intelligence summary")
   .argument("[path]", "path to the repository", ".")
   .option("--no-gitignore", "do not honour .gitignore")
+  .option("--cache", "use the incremental cache for faster re-runs")
   .option("-c, --concurrency <n>", "max files parsed at once", (v) => Number.parseInt(v, 10))
-  .action(async (path: string, opts: { gitignore: boolean; concurrency?: number }) => {
+  .action(async (path: string, opts: { gitignore: boolean; cache?: boolean; concurrency?: number }) => {
     const root = resolve(process.cwd(), path);
     console.log(banner());
 
     const spinner = ora({ text: "Scanning repository…", color: "magenta" }).start();
     try {
-      const { graph, diagnostics, durationMs } = await analyze(
-        { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency },
+      const { graph, diagnostics, durationMs, cacheHits } = await analyze(
+        { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency, cache: opts.cache },
         {
           analyzers: createDefaultAnalyzers(),
           onProgress: (done, total) => {
@@ -50,7 +51,8 @@ program
         },
       );
       spinner.succeed(
-        `Analyzed ${chalk.bold(graph.meta.counts.files)} files in ${chalk.bold(`${durationMs}ms`)}`,
+        `Analyzed ${chalk.bold(graph.meta.counts.files)} files in ${chalk.bold(`${durationMs}ms`)}` +
+          (cacheHits > 0 ? chalk.dim(` · ${cacheHits} cached`) : ""),
       );
 
       console.log(renderSummary(summarize(graph)));
@@ -108,7 +110,8 @@ program
   .argument("[path]", "path to the repository", ".")
   .option("-o, --out <dir>", "output directory", ".")
   .option("--no-gitignore", "do not honour .gitignore")
-  .action(async (path: string, opts: { out: string; gitignore: boolean }) => {
+  .option("--cache", "use the incremental cache for faster re-runs")
+  .action(async (path: string, opts: { out: string; gitignore: boolean; cache?: boolean }) => {
     const root = resolve(process.cwd(), path);
     const outRoot = resolve(process.cwd(), opts.out);
     console.log(banner());
@@ -116,7 +119,7 @@ program
     const spinner = ora({ text: "Analyzing repository…", color: "magenta" }).start();
     try {
       const { graph, durationMs } = await analyze(
-        { root, respectGitignore: opts.gitignore },
+        { root, respectGitignore: opts.gitignore, cache: opts.cache },
         {
           analyzers: createDefaultAnalyzers(),
           onProgress: (done, total) => {
