@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@repolens/docs-web", "dev"],
+      "port": 4321
+    }
+  ]
+}

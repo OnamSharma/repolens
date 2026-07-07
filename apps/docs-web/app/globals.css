@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0d12;
+  color: #e6e9f0;
+}
+
+* {
+  border-color: #232838;
+}
+
+::selection {
+  background: rgba(124, 147, 255, 0.3);
+}
+
+/* Thin, dark scrollbars to match the Linear-style aesthetic. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #232838;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card {
+  background: #12151d;
+  border: 1px solid #232838;
+  border-radius: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #232838;
+  background: #161a24;
+  font-size: 12px;
+  color: #c9d3ff;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(124, 147, 255, 0.15), 0 8px 40px -12px rgba(124, 147, 255, 0.35);
+}
