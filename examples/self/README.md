@@ -2,11 +2,11 @@
 
 > A typescript & tsx & javascript project with 164 files across 40 modules.
 
-![lang](https://img.shields.io/badge/lang-typescript-7c93ff) ![files](https://img.shields.io/badge/files-164-7c93ff) ![LOC](https://img.shields.io/badge/LOC-22%2C418-7c93ff) ![pm](https://img.shields.io/badge/pm-pnpm-7c93ff)
+![lang](https://img.shields.io/badge/lang-typescript-7c93ff) ![files](https://img.shields.io/badge/files-164-7c93ff) ![LOC](https://img.shields.io/badge/LOC-23%2C788-7c93ff) ![pm](https://img.shields.io/badge/pm-pnpm-7c93ff)
 
 ## Overview
 
-`repolens` is a typescript & tsx & javascript project with 164 files across 40 modules. The codebase spans **164 files** and roughly **22,418 lines of code**.
+`repolens` is a typescript & tsx & javascript project with 164 files across 40 modules. The codebase spans **164 files** and roughly **23,788 lines of code**.
 
 ## Tech stack
 

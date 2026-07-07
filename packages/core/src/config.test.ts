@@ -30,6 +30,15 @@ describe("project config file", () => {
     expect(paths).not.toContain("drop.ts");
   });
 
+  it("honours respectGitignore:false from the config file", async () => {
+    writeFileSync(join(root, ".gitignore"), "drop.ts\n");
+    writeFileSync(join(root, "repolens.config.json"), JSON.stringify({ respectGitignore: false }));
+    // Caller does NOT specify respectGitignore, so the config value must win.
+    const { graph } = await analyze({ root });
+    const paths = graph.files.map((f) => f.path);
+    expect(paths).toContain("drop.ts"); // .gitignore not applied
+  });
+
   it("lets explicit options override the config file", async () => {
     // Config enables cache; the caller can still force it off.
     writeFileSync(join(root, "repolens.config.json"), JSON.stringify({ cache: true }));

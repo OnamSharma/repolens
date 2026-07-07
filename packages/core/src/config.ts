@@ -16,6 +16,7 @@ export const DEFAULT_IGNORES: readonly string[] = [
   ".turbo",
   ".cache",
   "coverage",
+  ".repolens",
   ".venv",
   "venv",
   "__pycache__",

@@ -2,7 +2,7 @@
   "meta": {
     "root": "C:\\Users\\onams\\repolens",
     "name": "repolens",
-    "scannedAt": "2026-07-07T18:18:59.645Z",
+    "scannedAt": "2026-07-07T18:37:25.839Z",
     "schemaVersion": "0.1.0",
     "languages": [
       "typescript",
@@ -11,10 +11,10 @@
     ],
     "counts": {
       "files": 172,
-      "symbols": 401,
-      "edges": 261,
+      "symbols": 402,
+      "edges": 262,
       "modules": 42,
-      "loc": 22658
+      "loc": 24028
     }
   },
   "files": [
@@ -123,9 +123,9 @@
       "path": "apps/cli/src/index.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 303,
-      "bytes": 12889,
-      "hash": "3594be5506f2ad8e8f8fff3695b70366f81524de6f37bb5212bf91d248491091",
+      "loc": 341,
+      "bytes": 14572,
+      "hash": "5b3d01b51b04c459c315fec3df7272cb35764b96517dfb3c1f9d0c9b79c84901",
       "moduleId": "mod:apps/cli/src"
     },
     {
@@ -233,9 +233,9 @@
       "path": "apps/docs-web/data/repograph.json",
       "language": "unknown",
       "role": "unknown",
-      "loc": 11350,
-      "bytes": 313431,
-      "hash": "ccf6d484c8ac93dd044f50a2438eec8100201a1cb91ddd8e9a76c073aa56acf2",
+      "loc": 12670,
+      "bytes": 351119,
+      "hash": "fd1473475acfed5e6f77ef654082d10d5254b2cf2cd3ee1c4641708f8517d09f",
       "moduleId": "mod:apps/docs-web/data"
     },
     {
@@ -385,7 +385,7 @@
       "role": "doc",
       "loc": 129,
       "bytes": 5133,
-      "hash": "ae7492cb98abb39dfe3c6e09892899662998bfe4efb6a32767f3d798decd4844",
+      "hash": "9c2c15a8ed371849448c66d5faea1d2c5903dfdc145dbe2076b2eef58dad60e9",
       "moduleId": "mod:examples/self/docs"
     },
     {
@@ -415,7 +415,7 @@
       "role": "unknown",
       "loc": 31,
       "bytes": 557,
-      "hash": "d8f0f698f20aca247cbe1621af29d17ef2f6696b9962d2817c9d4287e08d251a",
+      "hash": "f7a49583b32c8365ee9a80bbd043260505d4beedeab591d39bc1d647a3f98b0f",
       "moduleId": "mod:examples/self/docs"
     },
     {
@@ -445,7 +445,7 @@
       "role": "doc",
       "loc": 31,
       "bytes": 1312,
-      "hash": "275065bdbd4a2b2b6ac1cd02cf80175d57cedd354844ff4c4b26d247121ccf13",
+      "hash": "1f8c63b5aa3037e1759edc6081968d23eaf9c1eeb1c83c1327b9795d930508b9",
       "moduleId": "mod:examples/self"
     },
     {
@@ -463,9 +463,9 @@
       "path": "package.json",
       "language": "unknown",
       "role": "config",
-      "loc": 35,
-      "bytes": 917,
-      "hash": "70ed47efc8b9294abdfdd07485ea040265ad0e04b1fa37014725f6a621432b48",
+      "loc": 38,
+      "bytes": 1132,
+      "hash": "935571f1cd73f5e64f8a674394c38e50aa245440930cce4c57fe98019f1ea3da",
       "moduleId": "mod:."
     },
     {
@@ -663,9 +663,9 @@
       "path": "packages/core/src/config.test.ts",
       "language": "typescript",
       "role": "test",
-      "loc": 33,
-      "bytes": 1600,
-      "hash": "3b4b05ea7a1be37472237b6545016d46ff4fd297b0dc8d0dcc4c5d64b4ce6092",
+      "loc": 41,
+      "bytes": 2081,
+      "hash": "9b332c43c84a68e99737e15e7c968f086555de84e584429a0a2fe8666193799c",
       "moduleId": "mod:packages/core/src"
     },
     {
@@ -673,9 +673,9 @@
       "path": "packages/core/src/config.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 94,
-      "bytes": 3420,
-      "hash": "0edf4d5eff8e1edc945d7a487ac064779b826799615e499c685cce9104ea86f2",
+      "loc": 95,
+      "bytes": 3435,
+      "hash": "17c7e20f58f879431b9923eefd5f15ba30936f3cfe19c01b0ca737985eadf3a9",
       "moduleId": "mod:packages/core/src"
     },
     {
@@ -1741,17 +1741,17 @@
   ],
   "symbols": [
     {
-      "id": "apps/cli/src/index.ts#program@23~73088a6d25f4",
+      "id": "apps/cli/src/index.ts#program@35~a6cba92e1fe8",
       "name": "program",
       "kind": "constant",
       "fileId": "apps/cli/src/index.ts",
       "span": {
         "start": {
-          "line": 23,
+          "line": 35,
           "column": 0
         },
         "end": {
-          "line": 23,
+          "line": 35,
           "column": 30
         }
       },
@@ -1759,17 +1759,38 @@
       "tags": []
     },
     {
-      "id": "apps/cli/src/index.ts#VERSION@21~5358584f5bd1",
+      "id": "apps/cli/src/index.ts#respectGitignore@31~0b36bde05ac2",
+      "name": "respectGitignore",
+      "kind": "function",
+      "fileId": "apps/cli/src/index.ts",
+      "span": {
+        "start": {
+          "line": 31,
+          "column": 0
+        },
+        "end": {
+          "line": 33,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "respectGitignore(gitignore: boolean): false | undefined",
+      "docstring": "Map the `--no-gitignore` flag to a config value. Commander always sets\n`gitignore` to `true` by default, so passing it unconditionally would\noverride `respectGitignore` from repolens.config.json. We only send `false`\nwhen the user explicitly disabled it, and `undefined` otherwise (so the\nconfig file / built-in default wins).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/cli/src/index.ts#VERSION@22~1bb9e5798b14",
       "name": "VERSION",
       "kind": "constant",
       "fileId": "apps/cli/src/index.ts",
       "span": {
         "start": {
-          "line": 21,
+          "line": 22,
           "column": 0
         },
         "end": {
-          "line": 21,
+          "line": 22,
           "column": 24
         }
       },
@@ -3952,17 +3973,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#AiConfig@56~a9b78bf8feb3",
+      "id": "packages/core/src/config.ts#AiConfig@57~420e5373b9f7",
       "name": "AiConfig",
       "kind": "interface",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 56,
+          "line": 57,
           "column": 0
         },
         "end": {
-          "line": 60,
+          "line": 61,
           "column": 1
         }
       },
@@ -3971,17 +3992,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#analysisOptionsFromFile@94~cb60d3a496ed",
+      "id": "packages/core/src/config.ts#analysisOptionsFromFile@95~5b56797b2b09",
       "name": "analysisOptionsFromFile",
       "kind": "function",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 94,
+          "line": 95,
           "column": 0
         },
         "end": {
-          "line": 102,
+          "line": 103,
           "column": 1
         }
       },
@@ -3992,17 +4013,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#AnalyzeConfig@26~64c186afac12",
+      "id": "packages/core/src/config.ts#AnalyzeConfig@27~1bc63c7a5343",
       "name": "AnalyzeConfig",
       "kind": "interface",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 26,
+          "line": 27,
           "column": 0
         },
         "end": {
-          "line": 39,
+          "line": 40,
           "column": 1
         }
       },
@@ -4010,17 +4031,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#AnalyzeOptions@41~6f10940dc822",
+      "id": "packages/core/src/config.ts#AnalyzeOptions@42~0ef7768436da",
       "name": "AnalyzeOptions",
       "kind": "type",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 41,
+          "line": 42,
           "column": 0
         },
         "end": {
-          "line": 41,
+          "line": 42,
           "column": 85
         }
       },
@@ -4028,17 +4049,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#CONFIG_FILENAMES@78~4e7358e5cf2f",
+      "id": "packages/core/src/config.ts#CONFIG_FILENAMES@79~7f71fe3a5fff",
       "name": "CONFIG_FILENAMES",
       "kind": "constant",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 78,
+          "line": 79,
           "column": 0
         },
         "end": {
-          "line": 78,
+          "line": 79,
           "column": 101
         }
       },
@@ -4057,7 +4078,7 @@
           "column": 0
         },
         "end": {
-          "line": 24,
+          "line": 25,
           "column": 2
         }
       },
@@ -4066,17 +4087,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#loadProjectConfig@81~adec32af50da",
+      "id": "packages/core/src/config.ts#loadProjectConfig@82~ce7a2e3c8eef",
       "name": "loadProjectConfig",
       "kind": "function",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 81,
+          "line": 82,
           "column": 0
         },
         "end": {
-          "line": 91,
+          "line": 92,
           "column": 1
         }
       },
@@ -4087,17 +4108,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#RepoLensFileConfig@66~4b6533710116",
+      "id": "packages/core/src/config.ts#RepoLensFileConfig@67~985650f808f1",
       "name": "RepoLensFileConfig",
       "kind": "interface",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 66,
+          "line": 67,
           "column": 0
         },
         "end": {
-          "line": 75,
+          "line": 76,
           "column": 1
         }
       },
@@ -4106,17 +4127,17 @@
       "tags": []
     },
     {
-      "id": "packages/core/src/config.ts#resolveConfig@44~2219f16c74c0",
+      "id": "packages/core/src/config.ts#resolveConfig@45~45429f2726cd",
       "name": "resolveConfig",
       "kind": "function",
       "fileId": "packages/core/src/config.ts",
       "span": {
         "start": {
-          "line": 44,
+          "line": 45,
           "column": 0
         },
         "end": {
-          "line": 53,
+          "line": 54,
           "column": 1
         }
       },
@@ -9558,6 +9579,15 @@
       "kind": "imports",
       "from": "apps/cli/src/index.ts",
       "fromKind": "file",
+      "to": "node:fs",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/cli/src/index.ts",
+      "fromKind": "file",
       "to": "node:fs/promises",
       "toKind": "external",
       "external": true,
@@ -9736,15 +9766,6 @@
     },
     {
       "kind": "imports",
-      "from": "apps/docs-web/app/search/page.tsx",
-      "fromKind": "file",
-      "to": "@/components/SearchPanel",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "apps/docs-web/app/page.tsx",
       "fromKind": "file",
       "to": "next/link",
@@ -9757,6 +9778,15 @@
       "from": "apps/docs-web/app/page.tsx",
       "fromKind": "file",
       "to": "@/lib/graph",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/app/search/page.tsx",
+      "fromKind": "file",
+      "to": "@/components/SearchPanel",
       "toKind": "external",
       "external": true,
       "weight": 1
@@ -10204,51 +10234,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/core/src/contributions.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/contributions.ts",
-      "fromKind": "file",
-      "to": "packages/core/src/analyzer-types.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/config.ts",
-      "fromKind": "file",
-      "to": "node:fs/promises",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/config.ts",
-      "fromKind": "file",
-      "to": "node:os",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/config.ts",
-      "fromKind": "file",
-      "to": "node:path",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/core/src/cache.ts",
       "fromKind": "file",
       "to": "node:fs/promises",
@@ -10286,6 +10271,51 @@
     {
       "kind": "imports",
       "from": "packages/core/src/cache.ts",
+      "fromKind": "file",
+      "to": "packages/core/src/analyzer-types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/config.ts",
+      "fromKind": "file",
+      "to": "node:fs/promises",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/config.ts",
+      "fromKind": "file",
+      "to": "node:os",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/config.ts",
+      "fromKind": "file",
+      "to": "node:path",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/contributions.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/contributions.ts",
       "fromKind": "file",
       "to": "packages/core/src/analyzer-types.ts",
       "toKind": "file",
@@ -10573,6 +10603,78 @@
     },
     {
       "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/api.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/architecture.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/database.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/environment.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/readme.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/pages/security.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/generate.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/generator/src/index.ts",
       "fromKind": "file",
       "to": "packages/generator/src/types.ts",
@@ -10657,78 +10759,6 @@
       "from": "packages/generator/src/index.ts",
       "fromKind": "file",
       "to": "packages/generator/src/pages/security.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/api.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/architecture.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/database.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/environment.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/readme.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/pages/security.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/generate.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/types.ts",
       "toKind": "file",
       "external": false,
       "weight": 1
@@ -11266,7 +11296,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/mermaid/src/dependency.ts",
+      "from": "packages/mermaid/src/class.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
       "toKind": "external",
@@ -11275,7 +11305,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/mermaid/src/dependency.ts",
+      "from": "packages/mermaid/src/class.ts",
       "fromKind": "file",
       "to": "packages/mermaid/src/util.ts",
       "toKind": "file",
@@ -11284,7 +11314,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/mermaid/src/class.ts",
+      "from": "packages/mermaid/src/dependency.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
       "toKind": "external",
@@ -11293,7 +11323,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/mermaid/src/class.ts",
+      "from": "packages/mermaid/src/dependency.ts",
       "fromKind": "file",
       "to": "packages/mermaid/src/util.ts",
       "toKind": "file",
@@ -11428,6 +11458,33 @@
     },
     {
       "kind": "imports",
+      "from": "packages/parser/src/languages/typescript.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/languages/typescript.ts",
+      "fromKind": "file",
+      "to": "typescript",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/languages/typescript.ts",
+      "fromKind": "file",
+      "to": "packages/parser/src/types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/parser/src/registry.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
@@ -11469,60 +11526,6 @@
       "to": "@repolens/shared",
       "toKind": "external",
       "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/parser/src/languages/typescript.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/parser/src/languages/typescript.ts",
-      "fromKind": "file",
-      "to": "typescript",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/parser/src/languages/typescript.ts",
-      "fromKind": "file",
-      "to": "packages/parser/src/types.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/search/src/rag.ts",
-      "fromKind": "file",
-      "to": "@repolens/llm",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/search/src/rag.ts",
-      "fromKind": "file",
-      "to": "packages/search/src/chunk.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/search/src/rag.ts",
-      "fromKind": "file",
-      "to": "packages/search/src/index-store.ts",
-      "toKind": "file",
-      "external": false,
       "weight": 1
     },
     {
@@ -11590,11 +11593,56 @@
     },
     {
       "kind": "imports",
+      "from": "packages/search/src/rag.ts",
+      "fromKind": "file",
+      "to": "@repolens/llm",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/search/src/rag.ts",
+      "fromKind": "file",
+      "to": "packages/search/src/chunk.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/search/src/rag.ts",
+      "fromKind": "file",
+      "to": "packages/search/src/index-store.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/search/src/chunk.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
       "toKind": "external",
       "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/ids.ts",
+      "fromKind": "file",
+      "to": "node:crypto",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/ids.ts",
+      "fromKind": "file",
+      "to": "packages/shared/src/schema/primitives.ts",
+      "toKind": "file",
+      "external": false,
       "weight": 1
     },
     {
@@ -11707,24 +11755,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/shared/src/ids.ts",
-      "fromKind": "file",
-      "to": "node:crypto",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/ids.ts",
-      "fromKind": "file",
-      "to": "packages/shared/src/schema/primitives.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/shared/src/schema/api.ts",
       "fromKind": "file",
       "to": "zod",
@@ -11752,33 +11782,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/shared/src/schema/edges.ts",
-      "fromKind": "file",
-      "to": "zod",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/schema/findings.ts",
-      "fromKind": "file",
-      "to": "zod",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/schema/findings.ts",
-      "fromKind": "file",
-      "to": "packages/shared/src/schema/primitives.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/shared/src/schema/env.ts",
       "fromKind": "file",
       "to": "zod",
@@ -11788,7 +11791,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/shared/src/schema/primitives.ts",
+      "from": "packages/shared/src/schema/edges.ts",
       "fromKind": "file",
       "to": "zod",
       "toKind": "external",
@@ -11811,6 +11814,33 @@
       "to": "packages/shared/src/schema/primitives.ts",
       "toKind": "file",
       "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/findings.ts",
+      "fromKind": "file",
+      "to": "zod",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/findings.ts",
+      "fromKind": "file",
+      "to": "packages/shared/src/schema/primitives.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/primitives.ts",
+      "fromKind": "file",
+      "to": "zod",
+      "toKind": "external",
+      "external": true,
       "weight": 1
     },
     {
@@ -11910,20 +11940,20 @@
       "path": ".",
       "name": ".",
       "fileIds": [
-        ".gitignore",
         ".gitattributes",
-        ".prettierignore",
+        ".gitignore",
         ".prettierrc.json",
+        ".prettierignore",
         "ARCHITECTURE.md",
         "CONTRIBUTING.md",
         "eslint.config.mjs",
         "LICENSE",
         "package.json",
-        "pnpm-workspace.yaml",
-        "pnpm-lock.yaml",
-        "README.md",
         "tsconfig.base.json",
-        "turbo.json"
+        "pnpm-workspace.yaml",
+        "README.md",
+        "turbo.json",
+        "pnpm-lock.yaml"
       ],
       "cohesion": 1
     },
@@ -11941,8 +11971,8 @@
       "path": ".github/workflows",
       "name": "workflows",
       "fileIds": [
-        ".github/workflows/ci.yml",
         ".github/workflows/docs.yml",
+        ".github/workflows/ci.yml",
         ".github/workflows/release.yml"
       ],
       "cohesion": 1
@@ -11976,9 +12006,9 @@
       "fileIds": [
         "apps/docs-web/next.config.mjs",
         "apps/docs-web/package.json",
-        "apps/docs-web/postcss.config.mjs",
         "apps/docs-web/tailwind.config.ts",
-        "apps/docs-web/tsconfig.json"
+        "apps/docs-web/tsconfig.json",
+        "apps/docs-web/postcss.config.mjs"
       ],
       "cohesion": 1
     },
@@ -12047,9 +12077,9 @@
       "path": "apps/vscode-extension",
       "name": "vscode-extension",
       "fileIds": [
-        "apps/vscode-extension/tsconfig.json",
         "apps/vscode-extension/package.json",
-        "apps/vscode-extension/tsup.config.ts"
+        "apps/vscode-extension/tsup.config.ts",
+        "apps/vscode-extension/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12076,11 +12106,11 @@
       "path": "examples/self/docs",
       "name": "docs",
       "fileIds": [
+        "examples/self/docs/API.md",
         "examples/self/docs/DATABASE.md",
         "examples/self/docs/ARCHITECTURE.md",
-        "examples/self/docs/API.md",
-        "examples/self/docs/ENVIRONMENT.md",
         "examples/self/docs/manifest.json",
+        "examples/self/docs/ENVIRONMENT.md",
         "examples/self/docs/README.md",
         "examples/self/docs/SECURITY.md"
       ],
@@ -12105,8 +12135,8 @@
         "packages/analyzer/src/analyzers.test.ts",
         "packages/analyzer/src/e2e.test.ts",
         "packages/analyzer/src/index.ts",
-        "packages/analyzer/src/util.ts",
-        "packages/analyzer/src/python-e2e.test.ts"
+        "packages/analyzer/src/python-e2e.test.ts",
+        "packages/analyzer/src/util.ts"
       ],
       "cohesion": 0.125
     },
@@ -12141,12 +12171,12 @@
       "path": "packages/core/src",
       "name": "src",
       "fileIds": [
-        "packages/core/src/cache.test.ts",
         "packages/core/src/analyzer-types.ts",
-        "packages/core/src/config.test.ts",
-        "packages/core/src/contributions.ts",
-        "packages/core/src/config.ts",
+        "packages/core/src/cache.test.ts",
         "packages/core/src/cache.ts",
+        "packages/core/src/config.test.ts",
+        "packages/core/src/config.ts",
+        "packages/core/src/contributions.ts",
         "packages/core/src/engine.test.ts",
         "packages/core/src/engine.ts",
         "packages/core/src/index.ts",
@@ -12174,8 +12204,8 @@
       "fileIds": [
         "packages/embeddings/src/embedder.ts",
         "packages/embeddings/src/embeddings.test.ts",
-        "packages/embeddings/src/store.ts",
         "packages/embeddings/src/index.ts",
+        "packages/embeddings/src/store.ts",
         "packages/embeddings/src/tokenize.ts"
       ],
       "cohesion": 1
@@ -12196,12 +12226,12 @@
       "path": "packages/generator/src",
       "name": "src",
       "fileIds": [
-        "packages/generator/src/index.ts",
         "packages/generator/src/generate.test.ts",
         "packages/generator/src/generate.ts",
         "packages/generator/src/md.ts",
-        "packages/generator/src/write.ts",
-        "packages/generator/src/types.ts"
+        "packages/generator/src/index.ts",
+        "packages/generator/src/types.ts",
+        "packages/generator/src/write.ts"
       ],
       "cohesion": 0.3333333333333333
     },
@@ -12225,8 +12255,8 @@
       "path": "packages/github-action",
       "name": "github-action",
       "fileIds": [
-        "packages/github-action/README.md",
-        "packages/github-action/action.yml"
+        "packages/github-action/action.yml",
+        "packages/github-action/README.md"
       ],
       "cohesion": 1
     },
@@ -12261,8 +12291,8 @@
       "name": "llm",
       "fileIds": [
         "packages/llm/package.json",
-        "packages/llm/tsconfig.json",
-        "packages/llm/tsup.config.ts"
+        "packages/llm/tsup.config.ts",
+        "packages/llm/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12308,8 +12338,8 @@
       "name": "src",
       "fileIds": [
         "packages/mermaid/src/architecture.ts",
-        "packages/mermaid/src/dependency.ts",
         "packages/mermaid/src/class.ts",
+        "packages/mermaid/src/dependency.ts",
         "packages/mermaid/src/er.ts",
         "packages/mermaid/src/index.ts",
         "packages/mermaid/src/mermaid.test.ts",
@@ -12323,8 +12353,8 @@
       "name": "parser",
       "fileIds": [
         "packages/parser/package.json",
-        "packages/parser/tsup.config.ts",
-        "packages/parser/tsconfig.json"
+        "packages/parser/tsconfig.json",
+        "packages/parser/tsup.config.ts"
       ],
       "cohesion": 1
     },
@@ -12368,11 +12398,11 @@
       "path": "packages/search/src",
       "name": "src",
       "fileIds": [
-        "packages/search/src/rag.ts",
         "packages/search/src/index-store.ts",
         "packages/search/src/index.ts",
-        "packages/search/src/chunk.ts",
-        "packages/search/src/search.test.ts"
+        "packages/search/src/rag.ts",
+        "packages/search/src/search.test.ts",
+        "packages/search/src/chunk.ts"
       ],
       "cohesion": 1
     },
@@ -12392,9 +12422,9 @@
       "path": "packages/shared/src",
       "name": "src",
       "fileIds": [
-        "packages/shared/src/errors.ts",
-        "packages/shared/src/index.ts",
         "packages/shared/src/ids.ts",
+        "packages/shared/src/index.ts",
+        "packages/shared/src/errors.ts",
         "packages/shared/src/logger.ts"
       ],
       "cohesion": 0.23076923076923078
@@ -12406,11 +12436,11 @@
       "fileIds": [
         "packages/shared/src/schema/api.ts",
         "packages/shared/src/schema/data.ts",
-        "packages/shared/src/schema/edges.ts",
-        "packages/shared/src/schema/findings.ts",
         "packages/shared/src/schema/env.ts",
-        "packages/shared/src/schema/primitives.ts",
+        "packages/shared/src/schema/edges.ts",
         "packages/shared/src/schema/nodes.ts",
+        "packages/shared/src/schema/findings.ts",
+        "packages/shared/src/schema/primitives.ts",
         "packages/shared/src/schema/repo-graph.test.ts",
         "packages/shared/src/schema/repo-graph.ts",
         "packages/shared/src/schema/stack.ts"

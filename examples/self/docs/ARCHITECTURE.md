@@ -1,6 +1,6 @@
 # Architecture
 
-This document is generated from the RepoLens knowledge graph: 164 files, 401 symbols and 261 edges across 40 modules.
+This document is generated from the RepoLens knowledge graph: 164 files, 402 symbols and 262 edges across 40 modules.
 
 ## System overview
 

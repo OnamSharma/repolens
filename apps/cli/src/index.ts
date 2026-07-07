@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createDefaultAnalyzers, summarizeFindings } from "@repolens/analyzer";
@@ -20,6 +21,17 @@ import {
 } from "./ui.js";
 
 const VERSION = "0.1.0";
+
+/**
+ * Map the `--no-gitignore` flag to a config value. Commander always sets
+ * `gitignore` to `true` by default, so passing it unconditionally would
+ * override `respectGitignore` from repolens.config.json. We only send `false`
+ * when the user explicitly disabled it, and `undefined` otherwise (so the
+ * config file / built-in default wins).
+ */
+function respectGitignore(gitignore: boolean): false | undefined {
+  return gitignore === false ? false : undefined;
+}
 
 const program = new Command();
 
@@ -66,7 +78,12 @@ program
         : ora({ text: "Scanning repository…", color: "magenta" }).start();
       try {
         const { graph, diagnostics, durationMs, cacheHits } = await analyze(
-          { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency, cache: opts.cache },
+          {
+            root,
+            respectGitignore: respectGitignore(opts.gitignore),
+            concurrency: opts.concurrency,
+            cache: opts.cache,
+          },
           {
             analyzers: createDefaultAnalyzers(),
             onProgress: (done, total) => {
@@ -127,14 +144,15 @@ program
   .argument("[path]", "path to the repository", ".")
   .option("-o, --out <file>", "output file", "repograph.json")
   .option("--no-gitignore", "do not honour .gitignore")
-  .action(async (path: string, opts: { out: string; gitignore: boolean }) => {
+  .option("--cache", "use the incremental cache for faster re-runs")
+  .action(async (path: string, opts: { out: string; gitignore: boolean; cache?: boolean }) => {
     const root = resolve(process.cwd(), path);
     console.log(banner());
 
     const spinner = ora({ text: "Building RepoGraph…", color: "magenta" }).start();
     try {
       const { graph, durationMs } = await analyze(
-        { root, respectGitignore: opts.gitignore },
+        { root, respectGitignore: respectGitignore(opts.gitignore), cache: opts.cache },
         { analyzers: createDefaultAnalyzers() },
       );
       const outPath = resolve(process.cwd(), opts.out);
@@ -158,43 +176,66 @@ program
   .option("-o, --out <dir>", "output directory", ".")
   .option("--no-gitignore", "do not honour .gitignore")
   .option("--cache", "use the incremental cache for faster re-runs")
-  .action(async (path: string, opts: { out: string; gitignore: boolean; cache?: boolean }) => {
-    const root = resolve(process.cwd(), path);
-    // Prefer an explicit --out; otherwise fall back to config `output`, then ".".
-    const fileConfig = await loadProjectConfig(root);
-    const outRoot = resolve(process.cwd(), opts.out !== "." ? opts.out : (fileConfig.output ?? "."));
-    console.log(banner());
+  .option("-f, --force", "overwrite an existing README.md instead of writing README.generated.md")
+  .action(
+    async (
+      path: string,
+      opts: { out: string; gitignore: boolean; cache?: boolean; force?: boolean },
+    ) => {
+      const root = resolve(process.cwd(), path);
+      // Prefer an explicit --out; otherwise fall back to config `output`, then ".".
+      const fileConfig = await loadProjectConfig(root);
+      const outRoot = resolve(process.cwd(), opts.out !== "." ? opts.out : (fileConfig.output ?? "."));
+      console.log(banner());
 
-    const spinner = ora({ text: "Analyzing repository…", color: "magenta" }).start();
-    try {
-      const { graph, durationMs } = await analyze(
-        { root, respectGitignore: opts.gitignore, cache: opts.cache },
-        {
-          analyzers: createDefaultAnalyzers(),
-          onProgress: (done, total) => {
-            spinner.text = `Analyzing ${done}/${total} files…`;
+      const spinner = ora({ text: "Analyzing repository…", color: "magenta" }).start();
+      try {
+        const { graph, durationMs } = await analyze(
+          { root, respectGitignore: respectGitignore(opts.gitignore), cache: opts.cache },
+          {
+            analyzers: createDefaultAnalyzers(),
+            onProgress: (done, total) => {
+              spinner.text = `Analyzing ${done}/${total} files…`;
+            },
           },
-        },
-      );
+        );
 
-      spinner.text = "Generating documentation…";
-      const result = generateDocs(graph);
-      const written = await writeDocs(result, outRoot);
-      spinner.succeed(
-        `Generated ${chalk.bold(written.length)} files in ${chalk.bold(`${durationMs}ms`)}`,
-      );
+        spinner.text = "Generating documentation…";
+        const result = generateDocs(graph);
 
-      console.log(ui.heading("Output"));
-      for (const file of written) {
-        console.log(`  ${ui.accent("✎")} ${file}`);
+        // Never silently clobber a hand-written README. Redirect the generated
+        // README to README.generated.md when one already exists (unless --force).
+        let redirected = false;
+        if (!opts.force) {
+          const readme = result.files.find((f) => f.path === "README.md");
+          if (readme && existsSync(resolve(outRoot, "README.md"))) {
+            readme.path = "README.generated.md";
+            redirected = true;
+          }
+        }
+
+        const written = await writeDocs(result, outRoot);
+        spinner.succeed(
+          `Generated ${chalk.bold(written.length)} files in ${chalk.bold(`${durationMs}ms`)}`,
+        );
+
+        console.log(ui.heading("Output"));
+        for (const file of written) {
+          console.log(`  ${ui.accent("✎")} ${file}`);
+        }
+        if (redirected) {
+          console.log(
+            `\n  ${chalk.yellow("•")} An existing ${chalk.bold("README.md")} was kept; the generated one was written to ${chalk.bold("README.generated.md")}. Use ${chalk.bold("--force")} to overwrite.`,
+          );
+        }
+        console.log();
+      } catch (err) {
+        spinner.fail("Build failed");
+        console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+        process.exitCode = 1;
       }
-      console.log();
-    } catch (err) {
-      spinner.fail("Build failed");
-      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
-      process.exitCode = 1;
-    }
-  });
+    },
+  );
 
 program
   .command("security")
