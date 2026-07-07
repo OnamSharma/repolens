@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createDefaultAnalyzers, summarizeFindings } from "@repolens/analyzer";
-import { analyze, summarize } from "@repolens/core";
+import { analyze, loadProjectConfig, summarize } from "@repolens/core";
 import { generateDocs, writeDocs } from "@repolens/generator";
 import { resolveProvider } from "@repolens/llm";
 import { answerQuestion, SearchIndex } from "@repolens/search";
@@ -26,7 +26,24 @@ const program = new Command();
 program
   .name("docgen")
   .description("RepoLens — the AI-powered documentation and codebase intelligence platform.")
-  .version(VERSION, "-v, --version");
+  .version(VERSION, "-v, --version")
+  .showSuggestionAfterError();
+
+program.addHelpText(
+  "after",
+  `
+Examples:
+  $ docgen-ai                      Scan the current repository
+  $ docgen-ai build --cache        Generate README.md + docs/ (fast re-runs)
+  $ docgen-ai security --min high  Fail CI on high/critical issues
+  $ docgen-ai ask "how does auth work?"
+  $ docgen-ai search "payment logic"
+  $ docgen-ai init                 Create a repolens.config.json
+
+Works fully offline with no API key. Set OPENAI_API_KEY / ANTHROPIC_API_KEY /
+GEMINI_API_KEY / OPENROUTER_API_KEY, or run Ollama, to enable AI answers.
+`,
+);
 
 program
   .command("scan", { isDefault: true })
@@ -34,45 +51,75 @@ program
   .argument("[path]", "path to the repository", ".")
   .option("--no-gitignore", "do not honour .gitignore")
   .option("--cache", "use the incremental cache for faster re-runs")
+  .option("--json", "output machine-readable JSON (for CI/tooling)")
   .option("-c, --concurrency <n>", "max files parsed at once", (v) => Number.parseInt(v, 10))
-  .action(async (path: string, opts: { gitignore: boolean; cache?: boolean; concurrency?: number }) => {
-    const root = resolve(process.cwd(), path);
-    console.log(banner());
+  .action(
+    async (
+      path: string,
+      opts: { gitignore: boolean; cache?: boolean; json?: boolean; concurrency?: number },
+    ) => {
+      const root = resolve(process.cwd(), path);
+      if (!opts.json) console.log(banner());
 
-    const spinner = ora({ text: "Scanning repository…", color: "magenta" }).start();
-    try {
-      const { graph, diagnostics, durationMs, cacheHits } = await analyze(
-        { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency, cache: opts.cache },
-        {
-          analyzers: createDefaultAnalyzers(),
-          onProgress: (done, total) => {
-            spinner.text = `Analyzing ${done}/${total} files…`;
+      const spinner = opts.json
+        ? undefined
+        : ora({ text: "Scanning repository…", color: "magenta" }).start();
+      try {
+        const { graph, diagnostics, durationMs, cacheHits } = await analyze(
+          { root, respectGitignore: opts.gitignore, concurrency: opts.concurrency, cache: opts.cache },
+          {
+            analyzers: createDefaultAnalyzers(),
+            onProgress: (done, total) => {
+              if (spinner) spinner.text = `Analyzing ${done}/${total} files…`;
+            },
           },
-        },
-      );
-      spinner.succeed(
-        `Analyzed ${chalk.bold(graph.meta.counts.files)} files in ${chalk.bold(`${durationMs}ms`)}` +
-          (cacheHits > 0 ? chalk.dim(` · ${cacheHits} cached`) : ""),
-      );
+        );
 
-      console.log(renderSummary(summarize(graph)));
-      const stack = renderStack(graph.stack);
-      if (stack) console.log(stack);
-      console.log(renderFindingsOverview(summarizeFindings(graph)));
-
-      if (diagnostics.length > 0) {
-        console.log(ui.heading(`Diagnostics (${diagnostics.length})`));
-        for (const d of diagnostics.slice(0, 10)) {
-          console.log(`  ${chalk.yellow("⚠")} ${d.path}: ${ui.dim(d.message)}`);
+        const summary = summarize(graph);
+        if (opts.json) {
+          console.log(
+            JSON.stringify(
+              { summary, findings: summarizeFindings(graph), stack: graph.stack, durationMs },
+              null,
+              2,
+            ),
+          );
+          return;
         }
+
+        spinner!.succeed(
+          `Analyzed ${chalk.bold(graph.meta.counts.files)} files in ${chalk.bold(`${durationMs}ms`)}` +
+            (cacheHits > 0 ? chalk.dim(` · ${cacheHits} cached`) : ""),
+        );
+
+        if (graph.meta.counts.files === 0) {
+          console.log(
+            `\n${chalk.yellow("No files found to analyze.")} ${ui.dim(
+              "Check the path, or pass --no-gitignore if everything is ignored.",
+            )}\n`,
+          );
+          return;
+        }
+
+        console.log(renderSummary(summary));
+        const stack = renderStack(graph.stack);
+        if (stack) console.log(stack);
+        console.log(renderFindingsOverview(summarizeFindings(graph)));
+
+        if (diagnostics.length > 0) {
+          console.log(ui.heading(`Diagnostics (${diagnostics.length})`));
+          for (const d of diagnostics.slice(0, 10)) {
+            console.log(`  ${chalk.yellow("⚠")} ${d.path}: ${ui.dim(d.message)}`);
+          }
+        }
+        console.log();
+      } catch (err) {
+        spinner?.fail("Scan failed");
+        console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+        process.exitCode = 1;
       }
-      console.log();
-    } catch (err) {
-      spinner.fail("Scan failed");
-      console.error(chalk.red(err instanceof Error ? err.message : String(err)));
-      process.exitCode = 1;
-    }
-  });
+    },
+  );
 
 program
   .command("analyze")
@@ -113,7 +160,9 @@ program
   .option("--cache", "use the incremental cache for faster re-runs")
   .action(async (path: string, opts: { out: string; gitignore: boolean; cache?: boolean }) => {
     const root = resolve(process.cwd(), path);
-    const outRoot = resolve(process.cwd(), opts.out);
+    // Prefer an explicit --out; otherwise fall back to config `output`, then ".".
+    const fileConfig = await loadProjectConfig(root);
+    const outRoot = resolve(process.cwd(), opts.out !== "." ? opts.out : (fileConfig.output ?? "."));
     console.log(banner());
 
     const spinner = ora({ text: "Analyzing repository…", color: "magenta" }).start();
@@ -152,30 +201,35 @@ program
   .description("Run the deterministic security & code-health report")
   .argument("[path]", "path to the repository", ".")
   .option("--min <severity>", "minimum severity to show (critical|high|medium|low)", "low")
-  .action(async (path: string, opts: { min: string }) => {
+  .option("--json", "output machine-readable JSON (for CI/tooling)")
+  .action(async (path: string, opts: { min: string; json?: boolean }) => {
     const root = resolve(process.cwd(), path);
-    console.log(banner());
+    if (!opts.json) console.log(banner());
 
-    const spinner = ora({ text: "Auditing repository…", color: "magenta" }).start();
+    const spinner = opts.json ? undefined : ora({ text: "Auditing repository…", color: "magenta" }).start();
     try {
       const { graph, durationMs } = await analyze({ root }, { analyzers: createDefaultAnalyzers() });
       const summary = summarizeFindings(graph);
-      spinner.succeed(`Audited ${chalk.bold(graph.meta.counts.files)} files in ${durationMs}ms`);
 
       const order = ["critical", "high", "medium", "low", "info"];
       const cutoff = order.indexOf(opts.min);
       const shown = summary.ranked.filter((f) => order.indexOf(f.severity) <= (cutoff < 0 ? 4 : cutoff));
 
-      console.log(renderFindingsOverview(summary));
-      console.log(renderFindingsReport(shown));
-      console.log();
+      if (opts.json) {
+        console.log(JSON.stringify({ total: summary.total, bySeverity: summary.bySeverity, findings: shown }, null, 2));
+      } else {
+        spinner!.succeed(`Audited ${chalk.bold(graph.meta.counts.files)} files in ${durationMs}ms`);
+        console.log(renderFindingsOverview(summary));
+        console.log(renderFindingsReport(shown));
+        console.log();
+      }
 
       // Non-zero exit when critical/high issues exist — useful in CI.
       if (summary.bySeverity.critical > 0 || summary.bySeverity.high > 0) {
         process.exitCode = 2;
       }
     } catch (err) {
-      spinner.fail("Audit failed");
+      spinner?.fail("Audit failed");
       console.error(chalk.red(err instanceof Error ? err.message : String(err)));
       process.exitCode = 1;
     }
@@ -192,6 +246,7 @@ program
     const root = resolve(process.cwd(), path);
     console.log(banner());
 
+    const fileConfig = await loadProjectConfig(root);
     const spinner = ora({ text: "Reading the repository…", color: "magenta" }).start();
     try {
       const { graph } = await analyze({ root }, { analyzers: createDefaultAnalyzers() });
@@ -199,8 +254,9 @@ program
       const index = await SearchIndex.build(graph);
 
       const provider = resolveProvider({
-        provider: opts.provider as never,
-        model: opts.model,
+        provider: (opts.provider ?? fileConfig.ai?.provider) as never,
+        model: opts.model ?? fileConfig.ai?.model,
+        baseUrl: fileConfig.ai?.baseUrl,
       });
       spinner.text = `Thinking${(await provider.isAvailable()) ? ` (${provider.id})` : " (offline)"}…`;
       const result = await answerQuestion(question, index, provider);
@@ -241,6 +297,34 @@ program
       spinner.fail("Search failed");
       console.error(chalk.red(err instanceof Error ? err.message : String(err)));
       process.exitCode = 1;
+    }
+  });
+
+program
+  .command("init")
+  .description("Create a repolens.config.json with sensible defaults")
+  .argument("[path]", "where to create the config", ".")
+  .action(async (path: string) => {
+    const target = resolve(process.cwd(), path, "repolens.config.json");
+    console.log(banner());
+    const template = {
+      $schema: "https://repolens.dev/schema.json",
+      ignore: ["**/*.min.js", "**/__generated__/**"],
+      cache: true,
+      output: ".",
+      ai: { provider: "ollama", model: "llama3.1" },
+    };
+    try {
+      await writeFile(target, `${JSON.stringify(template, null, 2)}\n`, { flag: "wx" });
+      console.log(`  ${ui.accent("✎")} Created ${chalk.bold("repolens.config.json")}\n`);
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code === "EEXIST") {
+        console.log(`  ${chalk.yellow("•")} repolens.config.json already exists — leaving it untouched.\n`);
+      } else {
+        console.error(chalk.red(err instanceof Error ? err.message : String(err)));
+        process.exitCode = 1;
+      }
     }
   });
 

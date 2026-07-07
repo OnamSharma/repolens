@@ -29,7 +29,12 @@ import type {
   ProjectAnalyzer,
 } from "./analyzer-types.js";
 import { cacheSignature, loadCache, saveCache, type CacheEntry } from "./cache.js";
-import { resolveConfig, type AnalyzeOptions } from "./config.js";
+import {
+  analysisOptionsFromFile,
+  loadProjectConfig,
+  resolveConfig,
+  type AnalyzeOptions,
+} from "./config.js";
 import { applyFileContribution, applyProjectContribution } from "./contributions.js";
 import { mapLimit } from "./pool.js";
 import { scanRepo, type ScannedFile } from "./scanner.js";
@@ -68,7 +73,12 @@ export async function analyze(
   hooks: AnalyzeHooks = {},
 ): Promise<AnalyzeResult> {
   const started = Date.now();
-  const config = resolveConfig(options);
+  // Layer config: built-in defaults < repolens.config.json < explicit options.
+  const fileConfig = await loadProjectConfig(options.root);
+  const defined = Object.fromEntries(
+    Object.entries(options).filter(([, v]) => v !== undefined),
+  ) as AnalyzeOptions;
+  const config = resolveConfig({ ...analysisOptionsFromFile(fileConfig), ...defined });
   const registry = hooks.registry ?? createDefaultRegistry();
   const fileAnalyzers = hooks.analyzers?.file ?? [];
   const projectAnalyzers = hooks.analyzers?.project ?? [];

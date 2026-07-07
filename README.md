@@ -1,69 +1,129 @@
-# RepoLens
+<div align="center">
 
-**The AI-powered documentation and codebase intelligence platform.**
+# 🔎 RepoLens
 
-> Not another doc generator. RepoLens compiles your repository into a semantic
-> knowledge graph (`RepoGraph`) and renders documentation, diagrams, dependency
-> maps, security reports and an AI chat over it — all from one understanding.
+### The AI-powered documentation & codebase intelligence platform
+
+**Point it at any repo. Get beautiful docs, diagrams, a dependency map, a security report, and an AI you can ask about the code — in seconds.**
+
+[![CI](https://img.shields.io/badge/CI-passing-brightgreen)](.github/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-7c93ff)](LICENSE)
+[![Languages](https://img.shields.io/badge/TS%20%C2%B7%20JS%20%C2%B7%20Python-7c93ff)](#supported-languages)
+[![Offline](https://img.shields.io/badge/works-offline-a78bfa)](#ai-is-optional)
 
 ```bash
-npx docgen-ai .
+npx docgen-ai
 ```
 
-## Why it's different
+</div>
 
-Most tools transform `code → text`. RepoLens works like a compiler:
+---
+
+## Why RepoLens
+
+Most tools transform `code → text`. RepoLens works like a **compiler**: it builds
+a semantic knowledge graph of your repository, then renders everything from that
+one understanding.
 
 ```
   code  ──▶  RepoGraph  ──▶  Insights  ──▶  Renderers
- (parse)     (understand)     (reason)      (README / site / diagrams / chat)
+ (parse)     (understand)     (reason)      (README · diagrams · graph · chat)
 ```
 
-Every output — README, Mermaid diagrams, dependency graph, security report,
-AI chat — is a **renderer over one shared model of the repo**. Improve parsing
-once, and every output improves.
+Improve parsing once — and the README, the diagrams, the search, and the AI chat
+all get better together.
 
-## Principles
+## Quick start
 
-- **Deterministic-first, AI-optional.** The analyzer produces reproducible
-  facts with zero AI. The LLM only narrates already-extracted facts — it never
-  invents structure. `docgen .` with no API key still produces a full, accurate
-  site.
-- **Local-first AI.** Ollama by default (free, private). Cloud providers
-  (OpenAI / Claude / Gemini / OpenRouter) are opt-in.
-- **One graph, many renderers.** React Flow, Mermaid, dead-code and
-  circular-dependency detection are all queries over the same edge graph.
+```bash
+# Scan the current repo and print an intelligence summary
+npx docgen-ai
 
-## Status
+# Generate README.md + docs/ (architecture, API, env, database, security)
+npx docgen-ai build
 
-Phase A (in progress): `shared` + `core` + `parser` + `graph` for TypeScript /
-JavaScript. See [ARCHITECTURE.md](./ARCHITECTURE.md).
+# Ask questions about the code
+npx docgen-ai ask "how does authentication work?"
 
-## Packages
+# Semantic + lexical search
+npx docgen-ai search "payment logic"
 
-| Package | Responsibility |
+# Security & code-health report (exits non-zero on high/critical — great for CI)
+npx docgen-ai security --min high
+```
+
+No install, no config, no API key required.
+
+## What you get
+
+| | Feature |
 | --- | --- |
-| `@repolens/shared` | Types (`RepoGraph`), zod schemas, logger, errors |
-| `@repolens/core` | Orchestration engine, config, cache, plugin host |
-| `@repolens/parser` | Tree-sitter / TS Compiler API / Babel → symbols |
-| `@repolens/graph` | Builds & queries the edge graph |
-| `@repolens/cli` | `docgen` command |
+| 📊 | **Repository scanner** — language, framework, DB, ORM, CI, cloud, Docker, package manager |
+| 📝 | **README & docs generator** — accurate, senior-engineer-quality Markdown |
+| 🧭 | **Architecture & dependency diagrams** — auto-generated Mermaid |
+| 🔗 | **Dependency graph** — circular-dependency & dead-code detection |
+| 🔐 | **Security report** — hardcoded secrets, injection, XSS, unsafe eval, unused deps |
+| ⚙️ | **Environment docs** — every `.env` variable and where it's used |
+| 🌐 | **API docs** — Express, Fastify, Next.js, FastAPI, Flask endpoints |
+| 🗄️ | **Database docs** — ORM models + ER diagram (Prisma today) |
+| 💬 | **AI chat over your repo** — retrieval-augmented, with citations |
+| 🖥️ | **Interactive web app** — overview, graph explorer, in-browser search |
+
+## AI is optional
+
+Everything works **fully offline with zero configuration** — the analysis is
+100% deterministic, so you always get accurate docs and a working search with no
+API key.
+
+For AI-synthesised answers, RepoLens is **local-first**: it uses
+[Ollama](https://ollama.com) by default. Prefer the cloud? Set any of
+`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`.
+Retrieval is always deterministic — the model only narrates facts already
+extracted from your code; it never invents structure.
+
+## Configuration
+
+Optional. Run `npx docgen-ai init` to scaffold `repolens.config.json`:
+
+```jsonc
+{
+  "ignore": ["**/*.min.js", "**/__generated__/**"],
+  "cache": true,
+  "output": ".",
+  "ai": { "provider": "ollama", "model": "llama3.1" }
+}
+```
+
+CLI flags always override the file. Use `--cache` for near-instant re-runs.
+
+## Supported languages
+
+**TypeScript · JavaScript · Python** today — across scan, docs, diagrams, search,
+AI and security. More languages plug in behind a single `LanguageParser`
+interface (see [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
 ## Ecosystem
 
-- **CLI** — `docgen scan · analyze · security · build · ask · search`
-- **Web app** — interactive site (`apps/docs-web`): overview, React Flow graph
-  explorer, in-browser search
-- **VS Code extension** (`apps/vscode-extension`) — explain file/symbol,
-  generate dependency diagrams, scan repository
-- **GitHub Action** (`packages/github-action`) — regenerate docs on every push
+- **CLI** — `docgen-ai`
+- **Web app** — interactive site (`apps/docs-web`)
+- **VS Code extension** — explain file/symbol, generate diagrams (`apps/vscode-extension`)
+- **GitHub Action** — regenerate docs on every push (`packages/github-action`)
 
-## Languages
+## Example output
 
-TypeScript · JavaScript · Python — across scan, docs, diagrams, search, RAG and
-security.
+RepoLens documents itself — see [`examples/self`](./examples/self) for a full
+docs set generated by `docgen-ai build` on this repository.
+
+## How it works
+
+Read [ARCHITECTURE.md](./ARCHITECTURE.md) for the design: the `RepoGraph` IR, the
+deterministic-first pipeline, and how every output is a renderer over one graph.
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Built as a pnpm +
+Turborepo monorepo; `pnpm install && pnpm build && pnpm test`.
 
 ## License
 
 MIT
-

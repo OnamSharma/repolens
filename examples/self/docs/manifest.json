@@ -1,0 +1,31 @@
+{
+  "project": "repolens",
+  "generatedAt": "2026-07-07T18:18:43.807Z",
+  "generator": "RepoLens 0.1.0",
+  "pages": [
+    {
+      "path": "README.md",
+      "title": "repolens"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "title": "Architecture"
+    },
+    {
+      "path": "docs/API.md",
+      "title": "API"
+    },
+    {
+      "path": "docs/ENVIRONMENT.md",
+      "title": "Environment"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "title": "Database"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "title": "Security"
+    }
+  ]
+}
