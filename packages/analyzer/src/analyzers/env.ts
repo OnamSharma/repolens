@@ -25,7 +25,6 @@ function isSecret(name: string): boolean {
 
 /** Parse `KEY=value` declarations from a dotenv file. */
 function parseDotenv(path: string, content: string): EnvVar[] {
-  const example = /\.env\.(?:example|sample|template|dist)$/i.test(path);
   const out: EnvVar[] = [];
   for (const raw of content.split("\n")) {
     const line = raw.trim();
@@ -34,7 +33,7 @@ function parseDotenv(path: string, content: string): EnvVar[] {
     if (eq <= 0) continue;
     const name = line.slice(0, eq).replace(/^export\s+/, "").trim();
     if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) continue;
-    let value = line.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+    const value = line.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
     const hasReal = value.length > 0 && !PLACEHOLDER_VALUE.test(value);
     out.push({
       name,

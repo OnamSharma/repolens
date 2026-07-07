@@ -1,30 +1,48 @@
 {
-  "name": "@repolens/cli",
+  "name": "docgen-ai",
   "version": "0.1.0",
-  "description": "RepoLens CLI — understand any repository from your terminal.",
+  "description": "The AI-powered documentation and codebase intelligence platform. Run docgen-ai in any repo.",
   "license": "MIT",
   "type": "module",
+  "keywords": [
+    "documentation",
+    "codebase",
+    "ai",
+    "readme-generator",
+    "mermaid",
+    "dependency-graph",
+    "code-analysis",
+    "static-analysis"
+  ],
+  "homepage": "https://github.com/repolens/repolens",
+  "repository": { "type": "git", "url": "https://github.com/repolens/repolens.git", "directory": "apps/cli" },
   "bin": {
     "docgen": "./dist/index.js",
     "docgen-ai": "./dist/index.js"
   },
-  "files": ["dist"],
+  "files": ["dist", "README.md"],
+  "publishConfig": { "access": "public" },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "start": "node ./dist/index.js",
-    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "tsup",
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^13.0.0",
+    "ignore": "^6.0.2",
+    "ora": "^8.1.1",
+    "typescript": "^5.7.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
     "@repolens/analyzer": "workspace:*",
     "@repolens/core": "workspace:*",
     "@repolens/generator": "workspace:*",
     "@repolens/llm": "workspace:*",
     "@repolens/search": "workspace:*",
-    "@repolens/shared": "workspace:*",
-    "chalk": "^5.4.1",
-    "commander": "^13.0.0",
-    "ora": "^8.1.1"
+    "@repolens/shared": "workspace:*"
   }
 }
