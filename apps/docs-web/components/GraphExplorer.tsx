@@ -4,12 +4,13 @@ import {
   Background,
   Controls,
   type Edge,
+  MarkerType,
   MiniMap,
   type Node,
   ReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { graph } from "@/lib/graph";
 import { ModuleNode, type ModuleNodeData } from "./graph/ModuleNode";
 import { assignGroupColors } from "./graph/palette";
@@ -109,29 +110,46 @@ function buildBaseGraph(): BaseGraph {
 export default function GraphExplorer() {
   const base = useMemo(buildBaseGraph, []);
   const [selected, setSelected] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
+  // A click locks the focus; hovering previews it. Selection wins.
+  const focusId = selected ?? hovered;
+  const colorById = useMemo(
+    () => new Map(base.modules.map((m) => [m.id, m.color] as const)),
+    [base],
+  );
+
   const neighbors = useMemo(
-    () => (selected ? (base.adjacency.get(selected) ?? new Set<string>()) : null),
-    [selected, base],
+    () => (focusId ? (base.adjacency.get(focusId) ?? new Set<string>()) : null),
+    [focusId, base],
   );
 
   const q = query.trim().toLowerCase();
 
+  // Esc clears a locked selection.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const nodes: Node<ModuleNodeData>[] = useMemo(
     () =>
       base.modules.map((m) => {
-        const isSel = m.id === selected;
+        const isFocus = m.id === focusId;
         const isNeighbor = neighbors?.has(m.id) ?? false;
-        const focusActive = selected !== null;
+        const focusActive = focusId !== null;
         const searchActive = q.length > 0;
         const matches = q.length === 0 || m.path.toLowerCase().includes(q);
-        const dimmed = (focusActive && !isSel && !isNeighbor) || (searchActive && !matches);
+        const dimmed = (focusActive && !isFocus && !isNeighbor) || (searchActive && !matches);
         return {
           id: m.id,
           type: "module",
           position: { x: m.x, y: m.y },
-          selected: isSel,
+          selected: m.id === selected,
           data: {
             label: m.path,
             files: m.files,
@@ -140,33 +158,43 @@ export default function GraphExplorer() {
             fanIn: m.fanIn,
             fanOut: m.fanOut,
             dimmed,
-            highlighted: isSel || isNeighbor || (searchActive && matches),
+            highlighted: isFocus || isNeighbor || (searchActive && matches),
           },
         };
       }),
-    [base, selected, neighbors, q],
+    [base, focusId, selected, neighbors, q],
   );
 
   const edges: Edge[] = useMemo(
     () =>
       base.edges.map((e) => {
-        const touches = selected !== null && (e.source === selected || e.target === selected);
-        const focusActive = selected !== null;
-        const color = base.modules.find((m) => m.id === e.source)?.color ?? "#2b3350";
+        const touches = focusId !== null && (e.source === focusId || e.target === focusId);
+        const focusActive = focusId !== null;
+        const color = colorById.get(e.source) ?? "#2b3350";
         return {
           id: e.id,
           source: e.source,
           target: e.target,
+          type: "smoothstep",
           animated: touches,
+          markerEnd: {
+            type: MarkerType.ArrowClosed,
+            width: 14,
+            height: 14,
+            color: touches ? color : "#2b3350",
+          },
           style: {
             stroke: touches ? color : "#2b3350",
             strokeWidth: touches ? 2 : 1,
-            opacity: focusActive && !touches ? 0.12 : 0.55,
+            opacity: focusActive && !touches ? 0.1 : 0.5,
           },
         };
       }),
-    [base, selected],
+    [base, focusId, colorById],
   );
+
+  const onNodeEnter = useCallback((_: unknown, node: Node) => setHovered(node.id), []);
+  const onNodeLeave = useCallback(() => setHovered(null), []);
 
   const selectedModule = base.modules.find((m) => m.id === selected);
   const deps = selected ? [...(base.adjacency.get(selected) ?? [])] : [];
@@ -207,6 +235,8 @@ export default function GraphExplorer() {
           minZoom={0.2}
           proOptions={{ hideAttribution: true }}
           onNodeClick={(_, node) => setSelected((cur) => (cur === node.id ? null : node.id))}
+          onNodeMouseEnter={onNodeEnter}
+          onNodeMouseLeave={onNodeLeave}
           onPaneClick={() => setSelected(null)}
         >
           <Background color="#1a1f2e" gap={22} />
@@ -265,8 +295,9 @@ export default function GraphExplorer() {
         )}
       </div>
       <p className="text-xs text-muted">
-        {base.modules.length} modules · {base.edges.length} dependencies. Click a node to focus its
-        neighbourhood; click again or the background to reset.
+        {base.modules.length} modules · {base.edges.length} dependencies. Arrows point from a module
+        to what it imports. Hover to preview, click to lock focus, <kbd className="rounded border border-border bg-panel2 px-1">Esc</kbd> or
+        background to reset.
       </p>
     </div>
   );
