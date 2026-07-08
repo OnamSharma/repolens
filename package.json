@@ -5,9 +5,9 @@
   "description": "The AI-powered documentation and codebase intelligence platform.",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://github.com/repolens/repolens#readme",
-  "repository": { "type": "git", "url": "https://github.com/repolens/repolens.git" },
-  "bugs": { "url": "https://github.com/repolens/repolens/issues" },
+  "homepage": "https://github.com/onamsharma/repolens#readme",
+  "repository": { "type": "git", "url": "https://github.com/onamsharma/repolens.git" },
+  "bugs": { "url": "https://github.com/onamsharma/repolens/issues" },
   "packageManager": "pnpm@9.15.0",
   "engines": {
     "node": ">=20"

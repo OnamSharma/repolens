@@ -14,8 +14,8 @@
     "code-analysis",
     "static-analysis"
   ],
-  "homepage": "https://github.com/repolens/repolens",
-  "repository": { "type": "git", "url": "https://github.com/repolens/repolens.git", "directory": "apps/cli" },
+  "homepage": "https://github.com/onamsharma/repolens",
+  "repository": { "type": "git", "url": "https://github.com/onamsharma/repolens.git", "directory": "apps/cli" },
   "bin": {
     "docgen": "./dist/index.js",
     "docgen-ai": "./dist/index.js"

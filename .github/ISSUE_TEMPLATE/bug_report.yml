@@ -1,0 +1,46 @@
+name: 🐛 Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a report! Please fill out the details below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, and what you expected instead.
+      placeholder: Running `docgen-ai build` produced…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The command(s) you ran and, if possible, a minimal repository.
+      placeholder: |
+        1. `npx docgen-ai scan`
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: docgen-ai version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Primary language of the analyzed repo
+      options: [TypeScript, JavaScript, Python, Mixed, Other]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Node version
+      placeholder: macOS 14 · Node 20.11
+    validations:
+      required: true

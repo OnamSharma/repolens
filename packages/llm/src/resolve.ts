@@ -45,7 +45,7 @@ export function resolveProvider(config: ProviderConfig = {}): LLMProvider {
         baseUrl: config.baseUrl ?? "https://openrouter.ai/api/v1",
         apiKey: config.apiKey ?? process.env.OPENROUTER_API_KEY ?? "",
         defaultModel: config.model ?? "anthropic/claude-3.5-sonnet",
-        extraHeaders: { "HTTP-Referer": "https://github.com/repolens", "X-Title": "RepoLens" },
+        extraHeaders: { "HTTP-Referer": "https://github.com/onamsharma/repolens", "X-Title": "RepoLens" },
       });
     case "anthropic":
       return new AnthropicProvider({
