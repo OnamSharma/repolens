@@ -31,6 +31,12 @@ export default function SearchPanel() {
     };
   }, []);
 
+  // Prefill from a `?q=` param (e.g. when arriving from the command palette).
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) setQuery(initial);
+  }, []);
+
   useEffect(() => {
     const idx = indexRef.current;
     if (!idx || query.trim().length === 0) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import CommandPalette, { CommandPaletteButton } from "@/components/CommandPalette";
 import { graph } from "@/lib/graph";
 
 export const metadata: Metadata = {
@@ -27,9 +28,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="text-lg text-accent">🔎</span>
               <span className="text-lg font-semibold tracking-tight">RepoLens</span>
             </div>
-            <div className="mb-6">
+            <div className="mb-4">
               <div className="text-xs uppercase tracking-wider text-muted">Project</div>
               <div className="mt-1 truncate text-sm font-medium">{graph.meta.name}</div>
+            </div>
+            <div className="mb-4">
+              <CommandPaletteButton />
             </div>
             <nav className="flex flex-col gap-1">
               {NAV.map((item) => (
@@ -51,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="mx-auto max-w-6xl px-8 py-10">{children}</div>
           </main>
         </div>
+        <CommandPalette />
       </body>
     </html>
   );
