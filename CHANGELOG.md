@@ -33,5 +33,5 @@ The first public release of RepoLens.
 - **Ecosystem** — VS Code extension and a GitHub Action for docs on every push.
 - Project config via `repolens.config.json`.
 
-[Unreleased]: https://github.com/onamsharma/repolens/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/onamsharma/repolens/releases/tag/v0.1.0
+[Unreleased]: https://github.com/OnamSharma/repolens/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/OnamSharma/repolens/releases/tag/v0.1.0

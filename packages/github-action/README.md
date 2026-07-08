@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: onamsharma/repolens/packages/github-action@main
+      - uses: OnamSharma/repolens/packages/github-action@main
         with:
           path: .
           output: .
