@@ -20,6 +20,8 @@ export const PackageManagerSchema = z.enum([
   "pip",
   "poetry",
   "uv",
+  "go",
+  "cargo",
   "unknown",
 ]);
 export type PackageManager = z.infer<typeof PackageManagerSchema>;

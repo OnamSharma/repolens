@@ -31,7 +31,7 @@ export function detectLanguage(path: string): Language {
 
 const TEST_RE = /(?:^|\/)(?:__tests__|test|tests|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|_test\.py$|test_.*\.py$/i;
 const CONFIG_RE =
-  /(?:^|\/)(?:\.[^/]+rc(?:\.[^/]+)?|[^/]*\.config\.[cm]?[jt]s|tsconfig[^/]*\.json|package\.json|pnpm-workspace\.yaml|pyproject\.toml|requirements[^/]*\.txt|Dockerfile|docker-compose\.ya?ml)$/i;
+  /(?:^|\/)(?:\.[^/]+rc(?:\.[^/]+)?|[^/]*\.config\.[cm]?[jt]s|tsconfig[^/]*\.json|package\.json|pnpm-workspace\.yaml|pyproject\.toml|requirements[^/]*\.txt|go\.(?:mod|sum)|Cargo\.(?:toml|lock)|Dockerfile|docker-compose\.ya?ml)$/i;
 const DOC_RE = /\.(?:md|mdx|rst|txt)$/i;
 const ASSET_RE =
   /\.(?:png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|mp4|mp3|wav|pdf|css|scss|less)$/i;
@@ -55,6 +55,7 @@ export function isParsable(language: Language): boolean {
     language === "tsx" ||
     language === "javascript" ||
     language === "jsx" ||
-    language === "python"
+    language === "python" ||
+    language === "go"
   );
 }

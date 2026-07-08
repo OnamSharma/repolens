@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Go language support** — a dependency-free Go parser (functions, methods with
+  receivers, structs, interfaces, type aliases, constants), plus `go.mod` stack
+  detection (Gin, Echo, Fiber, chi, Gorilla, GORM…) and Go router API detection.
+- Web app: command palette (⌘K), a Symbols explorer, an in-depth Guide page,
+  and richer graph interactions (arrows, hover-preview, keyboard).
+
 ## [0.1.0] - 2026-07-08
 
 The first public release of RepoLens.

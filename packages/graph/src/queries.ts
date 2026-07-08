@@ -79,7 +79,8 @@ export function findCircularDependencies(edges: readonly Edge[]): string[][] {
   return cycles;
 }
 
-const ENTRY_RE = /(?:^|\/)(?:index|main|app|server|cli|__init__|manage|setup)\.[cm]?[jt]sx?$|(?:^|\/)main\.py$/i;
+const ENTRY_RE =
+  /(?:^|\/)(?:index|main|app|server|cli|__init__|manage|setup)\.[cm]?[jt]sx?$|(?:^|\/)(?:main\.py|main\.go|main\.rs)$/i;
 
 export interface UnusedFileOptions {
   /** Extra entry-point paths (e.g. from package.json `bin`/`main`). */

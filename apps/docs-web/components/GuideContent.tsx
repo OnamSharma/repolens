@@ -119,7 +119,7 @@ npx docgen-ai ask "how does authentication work?"
 # Semantic + lexical search
 npx docgen-ai search "payment logic"`}</Code>
           <p>
-            It works on <strong>TypeScript, JavaScript, and Python</strong> repositories, with no
+            It works on <strong>TypeScript, JavaScript, Python, and Go</strong> repositories, with no
             configuration and no API key.
           </p>
         </Section>
@@ -183,8 +183,8 @@ npx docgen-ai search "payment logic"`}</Code>
             <li>
               <strong>Parse</strong> extracts symbols (functions, classes, React components, hooks,
               routes, models) and imports. TypeScript/JavaScript use the TypeScript Compiler API;
-              Python uses a dependency-free parser. Both sit behind one <C>LanguageParser</C>{" "}
-              interface.
+              Python and Go use dependency-free parsers. They all sit behind one{" "}
+              <C>LanguageParser</C> interface.
             </li>
             <li>
               <strong>Build graph</strong> resolves imports into a single discriminated{" "}

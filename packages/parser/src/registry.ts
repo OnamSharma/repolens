@@ -1,4 +1,5 @@
 import { ParseError, type Language } from "@repolens/shared";
+import { GoParser } from "./languages/go.js";
 import { PythonParser } from "./languages/python.js";
 import { TypeScriptParser } from "./languages/typescript.js";
 import type { LanguageParser, ParsedFile, ParseInput } from "./types.js";
@@ -36,7 +37,10 @@ export class ParserRegistry {
   }
 }
 
-/** A registry pre-loaded with the TypeScript/JavaScript and Python parsers. */
+/** A registry pre-loaded with the TypeScript/JavaScript, Python and Go parsers. */
 export function createDefaultRegistry(): ParserRegistry {
-  return new ParserRegistry().register(new TypeScriptParser()).register(new PythonParser());
+  return new ParserRegistry()
+    .register(new TypeScriptParser())
+    .register(new PythonParser())
+    .register(new GoParser());
 }

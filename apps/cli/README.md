@@ -10,7 +10,7 @@ npx docgen-ai ask "how does auth work?"
 npx docgen-ai search "payment logic"
 ```
 
-Understands **TypeScript, JavaScript and Python**. Produces a knowledge graph of
+Understands **TypeScript, JavaScript, Python and Go**. Produces a knowledge graph of
 your repo and renders documentation, Mermaid diagrams, dependency maps, a
 security report and an AI chat over it — from one understanding.
 

@@ -24,6 +24,10 @@ function normalizePythonPath(path: string): string {
   return path.replace(/\{([^}:]+)(?::[^}]+)?\}/g, ":$1");
 }
 
+// Go routers: `r.GET("/x", …)` (gin/chi/gorilla) and `app.Get("/x")` (Fiber).
+const GO_ROUTE_RE =
+  /\.\s*(Get|Post|Put|Patch|Delete|Head|Options|GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s*\(\s*"([^"]+)"/g;
+
 function endpoint(
   style: ApiEndpoint["style"],
   method: HttpMethod,
@@ -89,6 +93,18 @@ export const apiAnalyzer: FileAnalyzer = {
 
   analyzeFile({ file, content }): FileContribution {
     const apis: ApiEndpoint[] = [];
+
+    // Go: gin / echo / chi / gorilla / Fiber router methods.
+    if (file.language === "go") {
+      GO_ROUTE_RE.lastIndex = 0;
+      let gm: RegExpExecArray | null;
+      while ((gm = GO_ROUTE_RE.exec(content)) !== null) {
+        const method = (gm[1] ?? "get").toUpperCase() as HttpMethod;
+        // Go routers use `:id` and `*wildcard` params already.
+        apis.push(endpoint("rest", method, gm[2] ?? "/", file.path));
+      }
+      return { apis };
+    }
 
     // Python: FastAPI / Flask decorators.
     if (file.language === "python") {

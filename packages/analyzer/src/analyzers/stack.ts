@@ -90,12 +90,42 @@ export const stackAnalyzer: ProjectAnalyzer = {
 
     await detectFromPackageJson(input, stack, add);
     await detectFromPython(input, add);
+    await detectFromGo(input, stack, add);
     detectPackageManager(input, stack);
     detectFromFiles(input, stack, add);
 
     return { stack };
   },
 };
+
+/** Go modules: detect frameworks/db/orm from go.mod require directives. */
+const GO_MAP: Record<string, { name: string; category: keyof StackFacts }> = {
+  "github.com/gin-gonic/gin": { name: "Gin", category: "frameworks" },
+  "github.com/labstack/echo": { name: "Echo", category: "frameworks" },
+  "github.com/gofiber/fiber": { name: "Fiber", category: "frameworks" },
+  "github.com/go-chi/chi": { name: "chi", category: "frameworks" },
+  "github.com/gorilla/mux": { name: "Gorilla Mux", category: "frameworks" },
+  "gorm.io/gorm": { name: "GORM", category: "orms" },
+  "github.com/lib/pq": { name: "PostgreSQL", category: "databases" },
+  "github.com/go-sql-driver/mysql": { name: "MySQL", category: "databases" },
+  "go.mongodb.org/mongo-driver": { name: "MongoDB", category: "databases" },
+  "github.com/redis/go-redis": { name: "Redis", category: "databases" },
+};
+
+async function detectFromGo(
+  input: ProjectAnalysisInput,
+  stack: Partial<StackFacts>,
+  add: (bucket: keyof StackFacts, t: DetectedTech) => void,
+): Promise<void> {
+  const raw = await input.readFile("go.mod");
+  if (!raw) return;
+  stack.packageManager = "go";
+  for (const [mod, hit] of Object.entries(GO_MAP)) {
+    if (raw.includes(mod)) {
+      add(hit.category, tech(hit.name, hit.category, `"${mod}" in go.mod`));
+    }
+  }
+}
 
 async function detectFromPackageJson(
   input: ProjectAnalysisInput,
