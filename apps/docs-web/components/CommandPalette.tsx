@@ -9,6 +9,7 @@ const PAGES = [
   { label: "Overview", href: "/", hint: "Stats, stack & findings" },
   { label: "Guide", href: "/guide", hint: "Documentation" },
   { label: "Graph Explorer", href: "/graph", hint: "Dependency graph" },
+  { label: "Symbols", href: "/symbols", hint: "Functions, classes, types" },
   { label: "Diagrams", href: "/diagrams", hint: "Architecture · ER · class" },
   { label: "Search", href: "/search", hint: "Search the codebase" },
   { label: "Ask AI", href: "/ask", hint: "Chat with the repo" },
