@@ -84,6 +84,9 @@ importers:
       '@repolens/embeddings':
         specifier: workspace:*
         version: link:../../packages/embeddings
+      '@repolens/llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
       '@repolens/search':
         specifier: workspace:*
         version: link:../../packages/search

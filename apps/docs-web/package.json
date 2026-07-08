@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@repolens/embeddings": "workspace:*",
+    "@repolens/llm": "workspace:*",
     "@repolens/search": "workspace:*",
     "@repolens/shared": "workspace:*",
     "@xyflow/react": "^12.3.5",

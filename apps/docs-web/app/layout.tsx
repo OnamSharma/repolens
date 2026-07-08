@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/", label: "Overview", icon: "◆" },
   { href: "/graph", label: "Graph Explorer", icon: "⬡" },
-  { href: "/search", label: "Search & Ask", icon: "⌕" },
+  { href: "/search", label: "Search", icon: "⌕" },
+  { href: "/ask", label: "Ask AI", icon: "💬" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
