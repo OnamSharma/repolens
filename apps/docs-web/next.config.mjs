@@ -7,7 +7,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   // Consume the workspace TS packages (built to dist ESM) directly.
-  transpilePackages: ["@repolens/search", "@repolens/embeddings", "@repolens/shared", "@repolens/llm"],
+  transpilePackages: [
+    "@repolens/search",
+    "@repolens/embeddings",
+    "@repolens/shared",
+    "@repolens/llm",
+    "@repolens/mermaid",
+  ],
   // Pin the tracing root to this monorepo (multiple lockfiles exist on disk).
   outputFileTracingRoot: resolve(here, "../.."),
 };
