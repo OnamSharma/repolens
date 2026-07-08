@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # TypeScript 6.0 is a major with tooling fallout (tsup DTS build fails on the
+    # deprecated `baseUrl` it injects). Stay on 5.x until a deliberate migration.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development
