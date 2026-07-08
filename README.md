@@ -6,11 +6,13 @@
 
 **Point it at any repo. Get beautiful docs, diagrams, a dependency map, a security report, and an AI you can ask about the code — in seconds.**
 
+[![Live Demo](https://img.shields.io/badge/▸_live_demo-repolens.vercel.app-7c93ff)](https://repolens-docs-web.vercel.app)
 [![CI](https://github.com/OnamSharma/repolens/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/docgen-ai?color=7c93ff&label=docgen-ai)](https://www.npmjs.com/package/docgen-ai)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7c93ff)](LICENSE)
 [![Languages](https://img.shields.io/badge/TS%20%C2%B7%20JS%20%C2%B7%20Python-7c93ff)](#supported-languages)
-[![Works offline](https://img.shields.io/badge/works-offline-a78bfa)](#ai-is-optional)
+
+**🔗 [Try the live demo →](https://repolens-docs-web.vercel.app)** — RepoLens exploring its own codebase.
 
 ```bash
 npx docgen-ai
