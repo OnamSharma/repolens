@@ -104,20 +104,20 @@ export default function GuideContent() {
 
         <Section id="install" title="Installation & quick start">
           <p>
-            RepoLens ships as a single CLI, <C>docgen-ai</C>. No install required — run it with{" "}
+            RepoLens ships as a single CLI, <C>repolens-cli</C>. No install required — run it with{" "}
             <C>npx</C> in any repository:
           </p>
           <Code>{`# Scan the current repo and print an intelligence summary
-npx docgen-ai
+npx repolens-cli
 
 # Generate README.md + docs/ (architecture, API, env, database, security)
-npx docgen-ai build
+npx repolens-cli build
 
 # Ask questions about the code
-npx docgen-ai ask "how does authentication work?"
+npx repolens-cli ask "how does authentication work?"
 
 # Semantic + lexical search
-npx docgen-ai search "payment logic"`}</Code>
+npx repolens-cli search "payment logic"`}</Code>
           <p>
             It works on <strong>TypeScript, JavaScript, Python, and Go</strong> repositories, with no
             configuration and no API key.
@@ -206,7 +206,7 @@ npx docgen-ai search "payment logic"`}</Code>
 
         <Section id="configuration" title="Configuration">
           <p>
-            Configuration is optional. Run <C>npx docgen-ai init</C> to scaffold a{" "}
+            Configuration is optional. Run <C>npx repolens-cli init</C> to scaffold a{" "}
             <C>repolens.config.json</C>:
           </p>
           <Code>{`{

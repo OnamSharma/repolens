@@ -45,12 +45,12 @@ program.addHelpText(
   "after",
   `
 Examples:
-  $ docgen-ai                      Scan the current repository
-  $ docgen-ai build --cache        Generate README.md + docs/ (fast re-runs)
-  $ docgen-ai security --min high  Fail CI on high/critical issues
-  $ docgen-ai ask "how does auth work?"
-  $ docgen-ai search "payment logic"
-  $ docgen-ai init                 Create a repolens.config.json
+  $ repolens-cli                      Scan the current repository
+  $ repolens-cli build --cache        Generate README.md + docs/ (fast re-runs)
+  $ repolens-cli security --min high  Fail CI on high/critical issues
+  $ repolens-cli ask "how does auth work?"
+  $ repolens-cli search "payment logic"
+  $ repolens-cli init                 Create a repolens.config.json
 
 Works fully offline with no API key. Set OPENAI_API_KEY / ANTHROPIC_API_KEY /
 GEMINI_API_KEY / OPENROUTER_API_KEY, or run Ollama, to enable AI answers.

@@ -34,7 +34,7 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Repository path to analyze |
 | `output` | `.` | Where to write `README.md` + `docs/` |
-| `version` | `latest` | `docgen-ai` version/dist-tag to run |
+| `version` | `latest` | `repolens-cli` version/dist-tag to run |
 | `commit` | `false` | Commit generated docs back to the repo |
 | `commit-message` | `docs: update generated documentation [skip ci]` | Commit message when `commit: true` |
 

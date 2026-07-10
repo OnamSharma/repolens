@@ -1,13 +1,13 @@
-# docgen-ai
+# repolens-cli
 
 **The AI-powered documentation and codebase intelligence platform.**
 
 ```bash
-npx docgen-ai            # scan the current repo
-npx docgen-ai build      # generate README.md + docs/
-npx docgen-ai security   # deterministic security & code-health report
-npx docgen-ai ask "how does auth work?"
-npx docgen-ai search "payment logic"
+npx repolens-cli            # scan the current repo
+npx repolens-cli build      # generate README.md + docs/
+npx repolens-cli security   # deterministic security & code-health report
+npx repolens-cli ask "how does auth work?"
+npx repolens-cli search "payment logic"
 ```
 
 Understands **TypeScript, JavaScript, Python and Go**. Produces a knowledge graph of

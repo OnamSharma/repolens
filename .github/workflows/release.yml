@@ -25,7 +25,8 @@ jobs:
       - run: pnpm run build
       - run: pnpm run test
 
-      - name: Publish docgen-ai
-        run: pnpm --filter docgen-ai publish --no-git-checks --access public --provenance
+      - name: Publish repolens-cli
+        # Add --provenance once the repository is public (provenance requires it).
+        run: pnpm --filter repolens-cli publish --no-git-checks --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -21,7 +21,7 @@ the **RepoGraph** (`packages/shared`). See [ARCHITECTURE.md](./ARCHITECTURE.md).
 ```
 packages/  shared · parser · graph · core · analyzer · generator ·
            mermaid · llm · embeddings · search · github-action
-apps/      cli (docgen-ai) · docs-web · vscode-extension
+apps/      cli (repolens-cli) · docs-web · vscode-extension
 ```
 
 ## Golden rules

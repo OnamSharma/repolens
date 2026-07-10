@@ -8,7 +8,7 @@ export default defineConfig({
   sourcemap: false,
   target: "node20",
   // Bundle the @repolens/* workspace packages into the CLI so the published
-  // package is self-contained and `npx docgen-ai` resolves with no workspace.
+  // package is self-contained and `npx repolens-cli` resolves with no workspace.
   // Real npm deps (chalk, commander, ora, zod, ignore, typescript) stay
   // external and are installed from the published dependencies.
   noExternal: [/^@repolens\//],

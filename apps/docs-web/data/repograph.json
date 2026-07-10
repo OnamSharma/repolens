@@ -2,7 +2,7 @@
   "meta": {
     "root": "C:\\Users\\onams\\repolens",
     "name": "repolens",
-    "scannedAt": "2026-07-07T18:37:25.839Z",
+    "scannedAt": "2026-07-10T07:41:01.747Z",
     "schemaVersion": "0.1.0",
     "languages": [
       "typescript",
@@ -10,11 +10,11 @@
       "javascript"
     ],
     "counts": {
-      "files": 172,
-      "symbols": 402,
-      "edges": 262,
-      "modules": 42,
-      "loc": 24028
+      "files": 197,
+      "symbols": 453,
+      "edges": 292,
+      "modules": 49,
+      "loc": 26465
     }
   },
   "files": [
@@ -39,13 +39,63 @@
       "moduleId": "mod:."
     },
     {
+      "id": ".github/dependabot.yml",
+      "path": ".github/dependabot.yml",
+      "language": "unknown",
+      "role": "unknown",
+      "loc": 24,
+      "bytes": 670,
+      "hash": "edbc34b6e56a578fee642475daa0ef93067e80925abde57a2d0ccc71e23be90f",
+      "moduleId": "mod:.github"
+    },
+    {
+      "id": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "language": "unknown",
+      "role": "unknown",
+      "loc": 46,
+      "bytes": 1269,
+      "hash": "7e3b6dd7bfb037ba4f7bd818cfb79ca269311e54268c49bb4be20c7fb4864616",
+      "moduleId": "mod:.github/ISSUE_TEMPLATE"
+    },
+    {
+      "id": ".github/ISSUE_TEMPLATE/config.yml",
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "language": "unknown",
+      "role": "unknown",
+      "loc": 5,
+      "bytes": 198,
+      "hash": "e426e192ba8d21d7579c00adbc91f533c6bb4761b3a01d106430135ae1f8ebd3",
+      "moduleId": "mod:.github/ISSUE_TEMPLATE"
+    },
+    {
+      "id": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "language": "unknown",
+      "role": "unknown",
+      "loc": 24,
+      "bytes": 662,
+      "hash": "04a1f79c76dd934f7ad87059e32de8e166aeca96bd7426d5af645910ac8aef6b",
+      "moduleId": "mod:.github/ISSUE_TEMPLATE"
+    },
+    {
+      "id": ".github/PULL_REQUEST_TEMPLATE.md",
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "language": "unknown",
+      "role": "doc",
+      "loc": 13,
+      "bytes": 418,
+      "hash": "a0d8d83a4e4024233340cea4454610af86a70d5635e3ee7cfb8a811641175ff3",
+      "moduleId": "mod:.github"
+    },
+    {
       "id": ".github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
       "language": "unknown",
       "role": "unknown",
-      "loc": 25,
-      "bytes": 541,
-      "hash": "568592aa56d520219758e5bc21bf30b1bb6bc7ba86049cba0ec9ed351a18bda7",
+      "loc": 23,
+      "bytes": 506,
+      "hash": "bb0ed5c03936a4c16cfa7f1f4458e99876c810903df5f1cb3701af7b2d07c938",
       "moduleId": "mod:.github/workflows"
     },
     {
@@ -53,9 +103,9 @@
       "path": ".github/workflows/docs.yml",
       "language": "unknown",
       "role": "unknown",
-      "loc": 26,
-      "bytes": 701,
-      "hash": "ff4b7cf6ba66a85985f9ce527134604a62d99ac7486f62d0406834686c4769e9",
+      "loc": 24,
+      "bytes": 666,
+      "hash": "42c2090546c4d46953ed3edfc079542cb41ade4fbe97df79fb1ab1df5dee0b77",
       "moduleId": "mod:.github/workflows"
     },
     {
@@ -63,9 +113,9 @@
       "path": ".github/workflows/release.yml",
       "language": "unknown",
       "role": "unknown",
-      "loc": 27,
-      "bytes": 723,
-      "hash": "e81c3963372c5d344482ca8ef15b396d47fd4fd9d9fe65cdba3bafbd144fff5c",
+      "loc": 26,
+      "bytes": 764,
+      "hash": "e314c69c205ba94e5a8b83552ec26444ba137025b412a1c5f77c8e4af78aa585",
       "moduleId": "mod:.github/workflows"
     },
     {
@@ -76,6 +126,16 @@
       "loc": 12,
       "bytes": 124,
       "hash": "b60c736384d9404a6aaee574f3900ee5befa4445f55ff5ed438709a86eaf0bf4",
+      "moduleId": "mod:."
+    },
+    {
+      "id": ".nvmrc",
+      "path": ".nvmrc",
+      "language": "unknown",
+      "role": "config",
+      "loc": 1,
+      "bytes": 3,
+      "hash": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
       "moduleId": "mod:."
     },
     {
@@ -104,8 +164,8 @@
       "language": "unknown",
       "role": "config",
       "loc": 48,
-      "bytes": 1300,
-      "hash": "e0da88682ed4873ec7a7b40636993690478ba3ff5f750e483a5746749e811cc1",
+      "bytes": 1313,
+      "hash": "a1606b597b590edf97d8aeef370c161dcf557ec942cedaa4006ee8ec0ae5b0db",
       "moduleId": "mod:apps/cli"
     },
     {
@@ -114,8 +174,8 @@
       "language": "unknown",
       "role": "doc",
       "loc": 28,
-      "bytes": 1413,
-      "hash": "ac9acc611c5b94b832edab3cce0e6c01df9ce9d4b57d681584cfb6d7d44269f4",
+      "bytes": 1435,
+      "hash": "4d16d1e769cd72c533c68040432dd2700aa2bb9f7499db0acae435d0eae747fe",
       "moduleId": "mod:apps/cli"
     },
     {
@@ -124,8 +184,8 @@
       "language": "typescript",
       "role": "source",
       "loc": 341,
-      "bytes": 14572,
-      "hash": "5b3d01b51b04c459c315fec3df7272cb35764b96517dfb3c1f9d0c9b79c84901",
+      "bytes": 14590,
+      "hash": "af527b5210cae0192428f46d93a2b177c225976817eebc0310f0cd0e6a7cdf39",
       "moduleId": "mod:apps/cli/src"
     },
     {
@@ -154,9 +214,29 @@
       "language": "typescript",
       "role": "config",
       "loc": 16,
-      "bytes": 616,
-      "hash": "8b52b5f2953ec9d748f706fa91eda6974c1a7f2cb8773cf830cf2f96f8ef4ec6",
+      "bytes": 619,
+      "hash": "061148ef893870c6f6f75fccc7635f04e279166fe48f6a43f378c56fd1085aaa",
       "moduleId": "mod:apps/cli"
+    },
+    {
+      "id": "apps/docs-web/app/ask/page.tsx",
+      "path": "apps/docs-web/app/ask/page.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 15,
+      "bytes": 521,
+      "hash": "f67f5379c4c681ff501cdbc03893f66a9194d2d59d929ec924a334aa2fe7a077",
+      "moduleId": "mod:apps/docs-web/app/ask"
+    },
+    {
+      "id": "apps/docs-web/app/diagrams/page.tsx",
+      "path": "apps/docs-web/app/diagrams/page.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 15,
+      "bytes": 517,
+      "hash": "1645208ca8c2799d7d94f82bf7626ae5e255b1777fc816dc6ca0e2fd910a4a84",
+      "moduleId": "mod:apps/docs-web/app/diagrams"
     },
     {
       "id": "apps/docs-web/app/globals.css",
@@ -179,13 +259,23 @@
       "moduleId": "mod:apps/docs-web/app/graph"
     },
     {
+      "id": "apps/docs-web/app/guide/page.tsx",
+      "path": "apps/docs-web/app/guide/page.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 19,
+      "bytes": 669,
+      "hash": "2fb826b345e1fbab90ee9cdf5b76e430852a3c3c4016b6c491cf722e7ced8fa2",
+      "moduleId": "mod:apps/docs-web/app/guide"
+    },
+    {
       "id": "apps/docs-web/app/layout.tsx",
       "path": "apps/docs-web/app/layout.tsx",
       "language": "tsx",
       "role": "source",
-      "loc": 51,
-      "bytes": 2132,
-      "hash": "b98733fe8960f6e80d6a50686f575855e08793c7b861094c11f5271395797d75",
+      "loc": 60,
+      "bytes": 2544,
+      "hash": "c457c22590ca1f58164c10822d715e462e2645e1c3e82cb106a75f2940b4f1b5",
       "moduleId": "mod:apps/docs-web/app"
     },
     {
@@ -204,18 +294,98 @@
       "language": "tsx",
       "role": "source",
       "loc": 15,
-      "bytes": 513,
-      "hash": "852be7242fabfd353ee3967ffc70b39f204b90af4dd1ec36f8f70c1e80819a04",
+      "bytes": 503,
+      "hash": "a56903b455925ab56019ccff86f7c534d693456d4a4e9a1e0c00184605abc38e",
       "moduleId": "mod:apps/docs-web/app/search"
+    },
+    {
+      "id": "apps/docs-web/app/symbols/page.tsx",
+      "path": "apps/docs-web/app/symbols/page.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 19,
+      "bytes": 661,
+      "hash": "791439c69cfc58b1dd5208b0fe6ef83ec6d675f0ba5f91b615a1960918d1bc3c",
+      "moduleId": "mod:apps/docs-web/app/symbols"
+    },
+    {
+      "id": "apps/docs-web/components/ChatPanel.tsx",
+      "path": "apps/docs-web/components/ChatPanel.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 150,
+      "bytes": 5831,
+      "hash": "ad1cea2073bb55bd1a8cc8af44bd07806ee8c2e8620fc717d820bc83e34604de",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx",
+      "path": "apps/docs-web/components/CommandPalette.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 183,
+      "bytes": 7050,
+      "hash": "f3e333cb6907d72818fce6d400c5461f631150abd2f287aa75df0ed980fcccca",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/DiagramsView.tsx",
+      "path": "apps/docs-web/components/DiagramsView.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 52,
+      "bytes": 1828,
+      "hash": "aac794b6ef1fedee790dfdf8095cd661a6f9acba24452340cb906aa4d83ffdd8",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "path": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 65,
+      "bytes": 2201,
+      "hash": "1010fa492e5161586c32a4ea5dcb9d8ddba2f494e893210511deb7eeb151bfe1",
+      "moduleId": "mod:apps/docs-web/components/graph"
+    },
+    {
+      "id": "apps/docs-web/components/graph/palette.ts",
+      "path": "apps/docs-web/components/graph/palette.ts",
+      "language": "typescript",
+      "role": "source",
+      "loc": 24,
+      "bytes": 890,
+      "hash": "b09262893e4d4c89649cdeafa9dc0e8d8f3b95d154403e2771384b3b26db9bc7",
+      "moduleId": "mod:apps/docs-web/components/graph"
     },
     {
       "id": "apps/docs-web/components/GraphExplorer.tsx",
       "path": "apps/docs-web/components/GraphExplorer.tsx",
       "language": "tsx",
       "role": "source",
-      "loc": 98,
-      "bytes": 3257,
-      "hash": "46c2286f4f075b577b7b91cdeffc1ee0522fb8f6d6e6e6569a1c1983b0815407",
+      "loc": 281,
+      "bytes": 11075,
+      "hash": "82e7bb51afbb3263761d7e8a17c03f3cc6b9acbf30a3ad9fd3cd583ed3b1872d",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx",
+      "path": "apps/docs-web/components/GuideContent.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 314,
+      "bytes": 15544,
+      "hash": "5e5500d49c638db69ad3b0cda183aa176190dacabbafeafe151c494d1ad258c7",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/MermaidDiagram.tsx",
+      "path": "apps/docs-web/components/MermaidDiagram.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 59,
+      "bytes": 1948,
+      "hash": "23d8cd5cbade21adfe2a44873784ba9750bb4f973cdc172ca75973bf7ef7afbc",
       "moduleId": "mod:apps/docs-web/components"
     },
     {
@@ -223,9 +393,19 @@
       "path": "apps/docs-web/components/SearchPanel.tsx",
       "language": "tsx",
       "role": "source",
-      "loc": 92,
-      "bytes": 3214,
-      "hash": "4cfa9542f0b23d51f9663ae1f26d3c2f6a4ad3718aa90dacfa2beb806c932548",
+      "loc": 97,
+      "bytes": 3434,
+      "hash": "b0618397d16006d1230e7f87c9402676a77a906e46badbc2bbbb10d19e790713",
+      "moduleId": "mod:apps/docs-web/components"
+    },
+    {
+      "id": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "path": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "language": "tsx",
+      "role": "source",
+      "loc": 134,
+      "bytes": 4873,
+      "hash": "37d868c776aa1b8a4d030f102bc4a93cb3ef195cf5357c98f9d29593ef6536c9",
       "moduleId": "mod:apps/docs-web/components"
     },
     {
@@ -233,9 +413,9 @@
       "path": "apps/docs-web/data/repograph.json",
       "language": "unknown",
       "role": "unknown",
-      "loc": 12670,
-      "bytes": 351119,
-      "hash": "fd1473475acfed5e6f77ef654082d10d5254b2cf2cd3ee1c4641708f8517d09f",
+      "loc": 12700,
+      "bytes": 352173,
+      "hash": "1d006ea00cd865d3707d27924c59113fe1158c6fcc472dee5f60e21231aa4ab2",
       "moduleId": "mod:apps/docs-web/data"
     },
     {
@@ -253,9 +433,9 @@
       "path": "apps/docs-web/next.config.mjs",
       "language": "javascript",
       "role": "config",
-      "loc": 12,
-      "bytes": 563,
-      "hash": "b7a050f7dc01d679a0f38a9348cb253ab14f2d930127d4b9fb7b99debe9a7fac",
+      "loc": 18,
+      "bytes": 609,
+      "hash": "47028ec5e0212e98e3b5a64672a293de06d8f341919d6110382393eb8b237446",
       "moduleId": "mod:apps/docs-web"
     },
     {
@@ -263,9 +443,9 @@
       "path": "apps/docs-web/package.json",
       "language": "unknown",
       "role": "config",
-      "loc": 29,
-      "bytes": 710,
-      "hash": "d527da6b9124c0556799b9f45d4779a01771acc5d26f5b596004c16c58cf965f",
+      "loc": 32,
+      "bytes": 812,
+      "hash": "182d39859c4ba51658a6af8237621234e5187f5b079b2c700f4f03c7dfeff1e4",
       "moduleId": "mod:apps/docs-web"
     },
     {
@@ -296,6 +476,16 @@
       "loc": 21,
       "bytes": 562,
       "hash": "db709dc3bfd55ffb80652590633a53f099ecc7b0725c99c2be1414d13e0436bc",
+      "moduleId": "mod:apps/docs-web"
+    },
+    {
+      "id": "apps/docs-web/vercel.json",
+      "path": "apps/docs-web/vercel.json",
+      "language": "unknown",
+      "role": "unknown",
+      "loc": 6,
+      "bytes": 230,
+      "hash": "514ec32b92ea9872db52cd0f72d0901b155c29e79d5eb46faf014d9a7a90ed05",
       "moduleId": "mod:apps/docs-web"
     },
     {
@@ -344,8 +534,28 @@
       "language": "unknown",
       "role": "doc",
       "loc": 71,
-      "bytes": 3990,
-      "hash": "5b4cc0a5c601258c234308101adc65df992b7c72801292c849c97b28a0324e29",
+      "bytes": 3993,
+      "hash": "c23db1d417dc2b37b6cd3f47d8a292f69484fa033b5f957baed8353d9fc861ee",
+      "moduleId": "mod:."
+    },
+    {
+      "id": "CHANGELOG.md",
+      "path": "CHANGELOG.md",
+      "language": "unknown",
+      "role": "doc",
+      "loc": 36,
+      "bytes": 2228,
+      "hash": "615af33a297d39971c98f6086f8f26baf382aaf3bef97baa1da1a2f5f7501688",
+      "moduleId": "mod:."
+    },
+    {
+      "id": "CODE_OF_CONDUCT.md",
+      "path": "CODE_OF_CONDUCT.md",
+      "language": "unknown",
+      "role": "doc",
+      "loc": 41,
+      "bytes": 2295,
+      "hash": "72d479495d5204de2e0b28a241dbc0fa374d1219a9e6c7129cb93bb8ce20b00a",
       "moduleId": "mod:."
     },
     {
@@ -354,8 +564,8 @@
       "language": "unknown",
       "role": "doc",
       "loc": 39,
-      "bytes": 1574,
-      "hash": "6805bdffb521979fcf74c2b3736d66a72596f0c37c3170d63fd6279bd41a96fd",
+      "bytes": 1577,
+      "hash": "d4323179f36d0acaa8c3165e371493baa56b2b9f368ffe695df0910a005f34f4",
       "moduleId": "mod:."
     },
     {
@@ -383,9 +593,9 @@
       "path": "examples/self/docs/ARCHITECTURE.md",
       "language": "unknown",
       "role": "doc",
-      "loc": 129,
-      "bytes": 5133,
-      "hash": "9c2c15a8ed371849448c66d5faea1d2c5903dfdc145dbe2076b2eef58dad60e9",
+      "loc": 116,
+      "bytes": 5285,
+      "hash": "a1863ce494be6558a21483fe4adec28a1cff570fc53030e6119225f8336d3497",
       "moduleId": "mod:examples/self/docs"
     },
     {
@@ -415,7 +625,7 @@
       "role": "unknown",
       "loc": 31,
       "bytes": 557,
-      "hash": "f7a49583b32c8365ee9a80bbd043260505d4beedeab591d39bc1d647a3f98b0f",
+      "hash": "88350d36bcd9906232f17bef98a04c219c7a7d6c72ed65a047524c60c3f39600",
       "moduleId": "mod:examples/self/docs"
     },
     {
@@ -445,7 +655,7 @@
       "role": "doc",
       "loc": 31,
       "bytes": 1312,
-      "hash": "1f8c63b5aa3037e1759edc6081968d23eaf9c1eeb1c83c1327b9795d930508b9",
+      "hash": "68ab1d455fc57dd127bd513b2d08e022043848e96a906c4af9964dfd06d87cde",
       "moduleId": "mod:examples/self"
     },
     {
@@ -464,8 +674,8 @@
       "language": "unknown",
       "role": "config",
       "loc": 38,
-      "bytes": 1132,
-      "hash": "935571f1cd73f5e64f8a674394c38e50aa245440930cce4c57fe98019f1ea3da",
+      "bytes": 1141,
+      "hash": "171c39bf63af73bf32cee2e752cc16759d21404010c60bfb26010e7e88f83cc3",
       "moduleId": "mod:."
     },
     {
@@ -493,9 +703,9 @@
       "path": "packages/analyzer/src/analyzers/api.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 129,
-      "bytes": 5234,
-      "hash": "c9bff1c82f2afb115bb7a295fcf663fe5d09161dd9037d4c56283ec94902d868",
+      "loc": 143,
+      "bytes": 5910,
+      "hash": "9b4c5245c99f83dc653b9d12349e3915c5a3b5659693cb4aee984197a2a32b3d",
       "moduleId": "mod:packages/analyzer/src/analyzers"
     },
     {
@@ -553,9 +763,9 @@
       "path": "packages/analyzer/src/analyzers/stack.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 178,
-      "bytes": 7407,
-      "hash": "781af1968cb3097383397e6de7b5fe2220a2894daf5d150f783176d49d0b0f61",
+      "loc": 206,
+      "bytes": 8760,
+      "hash": "489584827e6ae97357d047e1f2ff17bd28105072f56214310e056248d8572896",
       "moduleId": "mod:packages/analyzer/src/analyzers"
     },
     {
@@ -566,6 +776,16 @@
       "loc": 58,
       "bytes": 2885,
       "hash": "b53e184f74d2cc05a5e855962faec8caa4906323c3a9cfc230d9124b9b6a2a84",
+      "moduleId": "mod:packages/analyzer/src"
+    },
+    {
+      "id": "packages/analyzer/src/go-e2e.test.ts",
+      "path": "packages/analyzer/src/go-e2e.test.ts",
+      "language": "typescript",
+      "role": "test",
+      "loc": 65,
+      "bytes": 2370,
+      "hash": "d841b4ded49f958b8b2a61de60994f804e23404024ccea45a122ef12a8a9275d",
       "moduleId": "mod:packages/analyzer/src"
     },
     {
@@ -1004,8 +1224,8 @@
       "language": "unknown",
       "role": "unknown",
       "loc": 46,
-      "bytes": 1521,
-      "hash": "a39f7ae92003acb21a110a6bf12e679f91d2e699c636daf83cdae32611dfa631",
+      "bytes": 1527,
+      "hash": "dd585e06a440266ae9b1fb8e59b07add904c9b2878ea0340aaac7941c6835096",
       "moduleId": "mod:packages/github-action"
     },
     {
@@ -1014,8 +1234,8 @@
       "language": "unknown",
       "role": "doc",
       "loc": 36,
-      "bytes": 1220,
-      "hash": "c8c6c8497189174698889c126009eb76e7a24bf7670df971f7e76db8ba772dec",
+      "bytes": 1225,
+      "hash": "6deddd2a0b733373555f9e4d8b7b33aaf69e0d79006f900e20110d2fa7f705b8",
       "moduleId": "mod:packages/github-action"
     },
     {
@@ -1073,9 +1293,9 @@
       "path": "packages/graph/src/queries.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 146,
-      "bytes": 5116,
-      "hash": "8b06a4b718a3adacc0c1290b54fda84d0852845c92ce8bc43a401c78d6160dd5",
+      "loc": 147,
+      "bytes": 5140,
+      "hash": "5102c201eae4bb122aad98f5f670e11c4671b3c80fbc860da944a9abf50778d8",
       "moduleId": "mod:packages/graph/src"
     },
     {
@@ -1194,8 +1414,8 @@
       "language": "typescript",
       "role": "source",
       "loc": 69,
-      "bytes": 2901,
-      "hash": "69a47422c81f61770be6b7ac35b67b6eff679057d46d92cc9c2bbf3000843096",
+      "bytes": 2912,
+      "hash": "444d3a1e71d5e691a2488350048e74909b00a1c9db77b48d5be8444d31d7efd1",
       "moduleId": "mod:packages/llm/src"
     },
     {
@@ -1243,9 +1463,9 @@
       "path": "packages/mermaid/src/architecture.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 45,
-      "bytes": 1937,
-      "hash": "6a4d9f584c0185c763415c41d5678afa764e61e72b98e5a4b31a2f123ffe107d",
+      "loc": 51,
+      "bytes": 2497,
+      "hash": "80e3425744c100d8c1c8e92f381ae863b8b2bde9ecf57701f504ea2e21a544fb",
       "moduleId": "mod:packages/mermaid/src"
     },
     {
@@ -1263,9 +1483,9 @@
       "path": "packages/mermaid/src/dependency.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 65,
-      "bytes": 2642,
-      "hash": "4befdc65b4191781a7211ed32b11f27a85a0a37028bd74bec98fade8cc31fd63",
+      "loc": 67,
+      "bytes": 2809,
+      "hash": "8d834d9374a751ff6030aaf0359fea4d2b44dd1b576d4c1bf879e35cb90331b6",
       "moduleId": "mod:packages/mermaid/src"
     },
     {
@@ -1293,9 +1513,9 @@
       "path": "packages/mermaid/src/mermaid.test.ts",
       "language": "typescript",
       "role": "test",
-      "loc": 90,
-      "bytes": 2899,
-      "hash": "ca51ddae6175cb1373c5cf62e26758c24ecc23d22ce47962f1817af240189a84",
+      "loc": 94,
+      "bytes": 3164,
+      "hash": "852f171fd1faf7d3ceb5f39d7569f85650e3745fe45d5818482e65f704f48d23",
       "moduleId": "mod:packages/mermaid/src"
     },
     {
@@ -1303,9 +1523,9 @@
       "path": "packages/mermaid/src/util.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 13,
-      "bytes": 636,
-      "hash": "0fabd92f9379c52015031e4477bc402716c07cab95499b31f91c12cd1540d28c",
+      "loc": 51,
+      "bytes": 2233,
+      "hash": "2a55600c868367b240c2a9250477ac4c59db13c5423ae1a42a0315f9b6a180d5",
       "moduleId": "mod:packages/mermaid/src"
     },
     {
@@ -1343,9 +1563,9 @@
       "path": "packages/parser/src/detect.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 55,
-      "bytes": 2025,
-      "hash": "78dc9360cb8d410f9e3bb586ca5718bbdbd960d4dec9b101d6318c3df1ffc486",
+      "loc": 56,
+      "bytes": 2087,
+      "hash": "4249445b9f06cb3a80a8690e8c1c6b7cb10d9dbea43f56fe2c8d15a1166011d5",
       "moduleId": "mod:packages/parser/src"
     },
     {
@@ -1353,10 +1573,30 @@
       "path": "packages/parser/src/index.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 4,
-      "bytes": 150,
-      "hash": "c39859fc5be7bf19553fb9a0a06ea1a05f56e11488db38f322e9a9dfc6a47fc2",
+      "loc": 6,
+      "bytes": 250,
+      "hash": "28a7859e69aab9d398abe66d27839f0852307cb65777f05ee4d27925fee4e050",
       "moduleId": "mod:packages/parser/src"
+    },
+    {
+      "id": "packages/parser/src/languages/go.test.ts",
+      "path": "packages/parser/src/languages/go.test.ts",
+      "language": "typescript",
+      "role": "test",
+      "loc": 86,
+      "bytes": 3231,
+      "hash": "b08601330c44fdec53331048c6efbf74962e14d311454c27e68c19193e146404",
+      "moduleId": "mod:packages/parser/src/languages"
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts",
+      "path": "packages/parser/src/languages/go.ts",
+      "language": "typescript",
+      "role": "source",
+      "loc": 176,
+      "bytes": 6262,
+      "hash": "941679cdb5bf69f1a4d28c6ffd84e854761922b1061c4ef236bef2907084abf6",
+      "moduleId": "mod:packages/parser/src/languages"
     },
     {
       "id": "packages/parser/src/languages/python.test.ts",
@@ -1374,8 +1614,8 @@
       "language": "typescript",
       "role": "source",
       "loc": 233,
-      "bytes": 8492,
-      "hash": "e3532d0b20dff944887abf84474791f4346055b15e6379fc1a920f12fecb2ccc",
+      "bytes": 8495,
+      "hash": "639558550647948af7e01330227c0916c613f26dbe3f437401338dadc53bb526",
       "moduleId": "mod:packages/parser/src/languages"
     },
     {
@@ -1403,9 +1643,9 @@
       "path": "packages/parser/src/registry.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 37,
-      "bytes": 1506,
-      "hash": "96eb3a5c20654aee262c971950556af0c0181b83402b072101192cca520cf30b",
+      "loc": 41,
+      "bytes": 1596,
+      "hash": "6a432b0a0c8f10d06721754ef26a50ef97585ec77fa9653bb3f4a1abcae8b3f6",
       "moduleId": "mod:packages/parser/src"
     },
     {
@@ -1663,9 +1903,9 @@
       "path": "packages/shared/src/schema/stack.ts",
       "language": "typescript",
       "role": "source",
-      "loc": 42,
-      "bytes": 1592,
-      "hash": "9850dd4cad8e31262c1b040bacb93b55af4a022316757b44497ce8ae414800e2",
+      "loc": 44,
+      "bytes": 1611,
+      "hash": "e905f1579e0e27c11471e1ff177b56ecd940914b1e4db283a451685aa94b1ca0",
       "moduleId": "mod:packages/shared/src/schema"
     },
     {
@@ -1693,9 +1933,9 @@
       "path": "pnpm-lock.yaml",
       "language": "unknown",
       "role": "unknown",
-      "loc": 3105,
-      "bytes": 125582,
-      "hash": "14022f09a1bc80256f9b3334e478376a3ccae2c9d8415d4cc31e6f517eef1435",
+      "loc": 3629,
+      "bytes": 148431,
+      "hash": "4ad02d44ba4361fbdd91fe28e354c6d51896c66f4870f4c5b10db5bf7bdd0a52",
       "moduleId": "mod:."
     },
     {
@@ -1713,9 +1953,19 @@
       "path": "README.md",
       "language": "unknown",
       "role": "doc",
-      "loc": 90,
-      "bytes": 4389,
-      "hash": "003be9ae7449559cc05d53e193ecfe852354585c3d6f9537957803118325b54a",
+      "loc": 92,
+      "bytes": 4747,
+      "hash": "de95d6308a9a5a474aacdf6bf8959bd6686fc89f76560115d8ff1aeb402ff76c",
+      "moduleId": "mod:."
+    },
+    {
+      "id": "SECURITY.md",
+      "path": "SECURITY.md",
+      "language": "unknown",
+      "role": "doc",
+      "loc": 19,
+      "bytes": 1133,
+      "hash": "485ee4de8d23ed5b5f5eef7b9bf771dcf8daa094d63ba94d2bb005c0a3dcc4e1",
       "moduleId": "mod:."
     },
     {
@@ -2098,6 +2348,46 @@
       "tags": []
     },
     {
+      "id": "apps/docs-web/app/ask/page.tsx#AskPage@2~489dba823538",
+      "name": "AskPage",
+      "kind": "component",
+      "fileId": "apps/docs-web/app/ask/page.tsx",
+      "span": {
+        "start": {
+          "line": 2,
+          "column": 0
+        },
+        "end": {
+          "line": 15,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "AskPage()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/app/diagrams/page.tsx#DiagramsPage@2~7625f0e0886a",
+      "name": "DiagramsPage",
+      "kind": "component",
+      "fileId": "apps/docs-web/app/diagrams/page.tsx",
+      "span": {
+        "start": {
+          "line": 2,
+          "column": 0
+        },
+        "end": {
+          "line": 15,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "DiagramsPage()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
       "id": "apps/docs-web/app/graph/page.tsx#GraphPage@2~1b351aad0772",
       "name": "GraphPage",
       "kind": "component",
@@ -2118,17 +2408,37 @@
       "tags": []
     },
     {
-      "id": "apps/docs-web/app/layout.tsx#metadata@5~d27fcaa350fc",
-      "name": "metadata",
-      "kind": "constant",
-      "fileId": "apps/docs-web/app/layout.tsx",
+      "id": "apps/docs-web/app/guide/page.tsx#GuidePage@7~7f6ec2cd25e9",
+      "name": "GuidePage",
+      "kind": "component",
+      "fileId": "apps/docs-web/app/guide/page.tsx",
       "span": {
         "start": {
-          "line": 5,
+          "line": 7,
           "column": 0
         },
         "end": {
-          "line": 8,
+          "line": 20,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "GuidePage()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/app/guide/page.tsx#metadata@2~a06ba14fcb51",
+      "name": "metadata",
+      "kind": "constant",
+      "fileId": "apps/docs-web/app/guide/page.tsx",
+      "span": {
+        "start": {
+          "line": 2,
+          "column": 0
+        },
+        "end": {
+          "line": 5,
           "column": 2
         }
       },
@@ -2136,17 +2446,35 @@
       "tags": []
     },
     {
-      "id": "apps/docs-web/app/layout.tsx#NAV@10~6f3b822a5769",
+      "id": "apps/docs-web/app/layout.tsx#metadata@6~319905fb41ce",
+      "name": "metadata",
+      "kind": "constant",
+      "fileId": "apps/docs-web/app/layout.tsx",
+      "span": {
+        "start": {
+          "line": 6,
+          "column": 0
+        },
+        "end": {
+          "line": 9,
+          "column": 2
+        }
+      },
+      "visibility": "public",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/app/layout.tsx#NAV@11~86c94a8bc903",
       "name": "NAV",
       "kind": "constant",
       "fileId": "apps/docs-web/app/layout.tsx",
       "span": {
         "start": {
-          "line": 10,
+          "line": 11,
           "column": 0
         },
         "end": {
-          "line": 14,
+          "line": 19,
           "column": 2
         }
       },
@@ -2154,17 +2482,17 @@
       "tags": []
     },
     {
-      "id": "apps/docs-web/app/layout.tsx#RootLayout@16~4171a64c23bf",
+      "id": "apps/docs-web/app/layout.tsx#RootLayout@21~1562bbb9a459",
       "name": "RootLayout",
       "kind": "component",
       "fileId": "apps/docs-web/app/layout.tsx",
       "span": {
         "start": {
-          "line": 16,
+          "line": 21,
           "column": 0
         },
         "end": {
-          "line": 53,
+          "line": 62,
           "column": 1
         }
       },
@@ -2272,9 +2600,369 @@
       "tags": []
     },
     {
-      "id": "apps/docs-web/components/GraphExplorer.tsx#buildGraph@19~43c4a1827bfe",
-      "name": "buildGraph",
+      "id": "apps/docs-web/app/symbols/page.tsx#metadata@2~032bd4dede98",
+      "name": "metadata",
+      "kind": "constant",
+      "fileId": "apps/docs-web/app/symbols/page.tsx",
+      "span": {
+        "start": {
+          "line": 2,
+          "column": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 2
+        }
+      },
+      "visibility": "public",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/app/symbols/page.tsx#SymbolsPage@7~3629c12262a2",
+      "name": "SymbolsPage",
+      "kind": "component",
+      "fileId": "apps/docs-web/app/symbols/page.tsx",
+      "span": {
+        "start": {
+          "line": 7,
+          "column": 0
+        },
+        "end": {
+          "line": 20,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "SymbolsPage()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/ChatPanel.tsx#ChatPanel@21~511ab725f23b",
+      "name": "ChatPanel",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/ChatPanel.tsx",
+      "span": {
+        "start": {
+          "line": 21,
+          "column": 0
+        },
+        "end": {
+          "line": 160,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "ChatPanel()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/ChatPanel.tsx#Message@7~5e2fd2bfc82e",
+      "name": "Message",
+      "kind": "interface",
+      "fileId": "apps/docs-web/components/ChatPanel.tsx",
+      "span": {
+        "start": {
+          "line": 7,
+          "column": 0
+        },
+        "end": {
+          "line": 12,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/ChatPanel.tsx#SUGGESTIONS@14~cf2a4b19efc2",
+      "name": "SUGGESTIONS",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/ChatPanel.tsx",
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 0
+        },
+        "end": {
+          "line": 19,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx#CommandPalette@43~82327dd0aa1b",
+      "name": "CommandPalette",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/CommandPalette.tsx",
+      "span": {
+        "start": {
+          "line": 43,
+          "column": 0
+        },
+        "end": {
+          "line": 198,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "CommandPalette()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx#CommandPaletteButton@18~41875c86e1c3",
+      "name": "CommandPaletteButton",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/CommandPalette.tsx",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 0
+        },
+        "end": {
+          "line": 29,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "signature": "CommandPaletteButton()",
+      "docstring": "Sidebar button that opens the palette (⌘K also works anywhere).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx#Item@31~fc31b869666a",
+      "name": "Item",
+      "kind": "type",
+      "fileId": "apps/docs-web/components/CommandPalette.tsx",
+      "span": {
+        "start": {
+          "line": 31,
+          "column": 0
+        },
+        "end": {
+          "line": 33,
+          "column": 82
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx#KIND_ICON@35~20e65aa3fe33",
+      "name": "KIND_ICON",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/CommandPalette.tsx",
+      "span": {
+        "start": {
+          "line": 35,
+          "column": 0
+        },
+        "end": {
+          "line": 41,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/CommandPalette.tsx#PAGES@7~54ddcd9e9ac3",
+      "name": "PAGES",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/CommandPalette.tsx",
+      "span": {
+        "start": {
+          "line": 7,
+          "column": 0
+        },
+        "end": {
+          "line": 15,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/DiagramsView.tsx#DiagramsView@21~e3cf500118f9",
+      "name": "DiagramsView",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/DiagramsView.tsx",
+      "span": {
+        "start": {
+          "line": 21,
+          "column": 0
+        },
+        "end": {
+          "line": 59,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "DiagramsView()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/DiagramsView.tsx#TabId@19~aaadba7fffec",
+      "name": "TabId",
+      "kind": "type",
+      "fileId": "apps/docs-web/components/DiagramsView.tsx",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 0
+        },
+        "end": {
+          "line": 19,
+          "column": 41
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/DiagramsView.tsx#TABS@12~755a97383cd6",
+      "name": "TABS",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/DiagramsView.tsx",
+      "span": {
+        "start": {
+          "line": 12,
+          "column": 0
+        },
+        "end": {
+          "line": 17,
+          "column": 11
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/graph/ModuleNode.tsx#ModuleNode@20~9aafa4732c90",
+      "name": "ModuleNode",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "span": {
+        "start": {
+          "line": 20,
+          "column": 0
+        },
+        "end": {
+          "line": 68,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "signature": "ModuleNode({ data, selected }: NodeProps)",
+      "docstring": "A module node rendered as a compact card: a group-coloured left rail, the\nmodule path, and a file-count badge. Width scales with importance (fan-in) so\ncentral modules read as larger. Dim/highlight states support click-to-focus.",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/graph/ModuleNode.tsx#ModuleNodeData@4~8f0555583c75",
+      "name": "ModuleNodeData",
+      "kind": "interface",
+      "fileId": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "span": {
+        "start": {
+          "line": 4,
+          "column": 0
+        },
+        "end": {
+          "line": 13,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/graph/palette.ts#assignGroupColors@19~d1377cc55736",
+      "name": "assignGroupColors",
       "kind": "function",
+      "fileId": "apps/docs-web/components/graph/palette.ts",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 0
+        },
+        "end": {
+          "line": 25,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "signature": "assignGroupColors(groupsBySize: string[]): Map<string, string>",
+      "docstring": "Deterministic group → colour map, ordered by group size (largest first).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/graph/palette.ts#GROUP_HUES@6~e962630a926c",
+      "name": "GROUP_HUES",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/graph/palette.ts",
+      "span": {
+        "start": {
+          "line": 6,
+          "column": 0
+        },
+        "end": {
+          "line": 14,
+          "column": 11
+        }
+      },
+      "visibility": "public",
+      "docstring": "Categorical palette for colouring graph nodes by top-level group. These are\nthe dataviz reference palette's dark hues, validated against the graph\nsurface (#0b0d12): worst adjacent CVD ΔE 23.7, all ≥ 3:1 contrast. Assigned\nto groups in fixed order (never cycled); a 9th+ group folds into \"other\".",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/graph/palette.ts#OTHER_HUE@16~b7fe4f617094",
+      "name": "OTHER_HUE",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/graph/palette.ts",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 0
+        },
+        "end": {
+          "line": 16,
+          "column": 35
+        }
+      },
+      "visibility": "public",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GraphExplorer.tsx#BaseGraph@31~9331601cd406",
+      "name": "BaseGraph",
+      "kind": "interface",
+      "fileId": "apps/docs-web/components/GraphExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 31,
+          "column": 0
+        },
+        "end": {
+          "line": 36,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GraphExplorer.tsx#BaseModule@19~d672761fda06",
+      "name": "BaseModule",
+      "kind": "interface",
       "fileId": "apps/docs-web/components/GraphExplorer.tsx",
       "span": {
         "start": {
@@ -2282,27 +2970,46 @@
           "column": 0
         },
         "end": {
-          "line": 72,
+          "line": 29,
           "column": 1
         }
       },
       "visibility": "private",
-      "signature": "buildGraph(): { nodes: Node<ModuleNodeData>[]; edges: Edge[] }",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GraphExplorer.tsx#buildBaseGraph@39~2902e75014a5",
+      "name": "buildBaseGraph",
+      "kind": "function",
+      "fileId": "apps/docs-web/components/GraphExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 39,
+          "column": 0
+        },
+        "end": {
+          "line": 107,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "buildBaseGraph(): BaseGraph",
+      "docstring": "Build the layout + colouring once from the RepoGraph (pure, memoised).",
       "isAsync": false,
       "tags": []
     },
     {
-      "id": "apps/docs-web/components/GraphExplorer.tsx#GraphExplorer@74~76980ab875ee",
+      "id": "apps/docs-web/components/GraphExplorer.tsx#GraphExplorer@109~56f812bac1e3",
       "name": "GraphExplorer",
       "kind": "component",
       "fileId": "apps/docs-web/components/GraphExplorer.tsx",
       "span": {
         "start": {
-          "line": 74,
+          "line": 109,
           "column": 0
         },
         "end": {
-          "line": 106,
+          "line": 303,
           "column": 1
         }
       },
@@ -2312,21 +3019,181 @@
       "tags": []
     },
     {
-      "id": "apps/docs-web/components/GraphExplorer.tsx#ModuleNodeData@14~14553e0d0340",
-      "name": "ModuleNodeData",
-      "kind": "interface",
+      "id": "apps/docs-web/components/GraphExplorer.tsx#nodeTypes@17~b3c362b46e65",
+      "name": "nodeTypes",
+      "kind": "constant",
       "fileId": "apps/docs-web/components/GraphExplorer.tsx",
       "span": {
         "start": {
-          "line": 14,
+          "line": 17,
           "column": 0
         },
         "end": {
           "line": 17,
+          "column": 41
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#C@25~0bd3af686865",
+      "name": "C",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 25,
+          "column": 0
+        },
+        "end": {
+          "line": 27,
           "column": 1
         }
       },
       "visibility": "private",
+      "signature": "C({ children }: { children: ReactNode })",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#Callout@29~878ae9644a87",
+      "name": "Callout",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 29,
+          "column": 0
+        },
+        "end": {
+          "line": 36,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "Callout({ children, label = \"Note\" }: { children: ReactNode; label?: string })",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#Code@17~6f3063f11f6a",
+      "name": "Code",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 0
+        },
+        "end": {
+          "line": 23,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "Code({ children }: { children: ReactNode })",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#GuideContent@71~d3b35ce9dc93",
+      "name": "GuideContent",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 71,
+          "column": 0
+        },
+        "end": {
+          "line": 335,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "GuideContent()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#Section@38~b6fd420a2f45",
+      "name": "Section",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 38,
+          "column": 0
+        },
+        "end": {
+          "line": 47,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "Section({ id, title, children }: { id: string; title: string; children: ReactNode })",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#SECTIONS@4~055120b5d8d5",
+      "name": "SECTIONS",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 4,
+          "column": 0
+        },
+        "end": {
+          "line": 15,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/GuideContent.tsx#useActiveSection@50~9bcf9fa031ed",
+      "name": "useActiveSection",
+      "kind": "hook",
+      "fileId": "apps/docs-web/components/GuideContent.tsx",
+      "span": {
+        "start": {
+          "line": 50,
+          "column": 0
+        },
+        "end": {
+          "line": 69,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "useActiveSection(): string",
+      "docstring": "Scroll-spy: highlights the TOC entry for the section in view.",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/MermaidDiagram.tsx#MermaidDiagram@10~f306f829e0fe",
+      "name": "MermaidDiagram",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/MermaidDiagram.tsx",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 0
+        },
+        "end": {
+          "line": 63,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "MermaidDiagram({ code }: { code: string })",
+      "docstring": "Renders a Mermaid diagram string to SVG on the client. Mermaid is imported\ndynamically (it's browser-only and heavy) and initialised once with a dark\ntheme that matches the app surface. Parse failures fall back to the raw\nsource rather than crashing the page.",
+      "isAsync": false,
       "tags": []
     },
     {
@@ -2358,12 +3225,88 @@
           "column": 0
         },
         "end": {
-          "line": 100,
+          "line": 106,
           "column": 1
         }
       },
       "visibility": "default-export",
       "signature": "SearchPanel()",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/SymbolsExplorer.tsx#Chip@124~8a1688d4d39a",
+      "name": "Chip",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 124,
+          "column": 0
+        },
+        "end": {
+          "line": 145,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "Chip({\n  active,\n  onClick,\n  children,\n}: {\n  active: boolean;\n  onClick: () => void;\n  children: React.ReactNode;\n})",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/SymbolsExplorer.tsx#fileById@19~0697cd643a58",
+      "name": "fileById",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 0
+        },
+        "end": {
+          "line": 19,
+          "column": 74
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/SymbolsExplorer.tsx#KIND_META@6~16b804563733",
+      "name": "KIND_META",
+      "kind": "constant",
+      "fileId": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 6,
+          "column": 0
+        },
+        "end": {
+          "line": 17,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "apps/docs-web/components/SymbolsExplorer.tsx#SymbolsExplorer@21~0a8d9e744d2c",
+      "name": "SymbolsExplorer",
+      "kind": "component",
+      "fileId": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "span": {
+        "start": {
+          "line": 21,
+          "column": 0
+        },
+        "end": {
+          "line": 122,
+          "column": 1
+        }
+      },
+      "visibility": "default-export",
+      "signature": "SymbolsExplorer()",
       "isAsync": false,
       "tags": []
     },
@@ -2667,17 +3610,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/api.ts#apiAnalyzer@82~0c7ff5f49885",
+      "id": "packages/analyzer/src/analyzers/api.ts#apiAnalyzer@86~ead9016c662f",
       "name": "apiAnalyzer",
       "kind": "constant",
       "fileId": "packages/analyzer/src/analyzers/api.ts",
       "span": {
         "start": {
-          "line": 82,
+          "line": 86,
           "column": 0
         },
         "end": {
-          "line": 145,
+          "line": 161,
           "column": 2
         }
       },
@@ -2686,17 +3629,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/api.ts#endpoint@26~719b556c0a0c",
+      "id": "packages/analyzer/src/analyzers/api.ts#endpoint@30~02eacd1ae415",
       "name": "endpoint",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/api.ts",
       "span": {
         "start": {
-          "line": 26,
+          "line": 30,
           "column": 0
         },
         "end": {
-          "line": 40,
+          "line": 44,
           "column": 1
         }
       },
@@ -2763,6 +3706,25 @@
       "tags": []
     },
     {
+      "id": "packages/analyzer/src/analyzers/api.ts#GO_ROUTE_RE@27~4634d54587fb",
+      "name": "GO_ROUTE_RE",
+      "kind": "constant",
+      "fileId": "packages/analyzer/src/analyzers/api.ts",
+      "span": {
+        "start": {
+          "line": 27,
+          "column": 0
+        },
+        "end": {
+          "line": 28,
+          "column": 107
+        }
+      },
+      "visibility": "private",
+      "docstring": "Go routers: `r.GET(\"/x\", …)` (gin/chi/gorilla) and `app.Get(\"/x\")` (Fiber).",
+      "tags": []
+    },
+    {
       "id": "packages/analyzer/src/analyzers/api.ts#HTTP_METHODS@4~a13d9ce4511d",
       "name": "HTTP_METHODS",
       "kind": "constant",
@@ -2800,17 +3762,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/api.ts#nextAppRoutePath@52~be697a8f397f",
+      "id": "packages/analyzer/src/analyzers/api.ts#nextAppRoutePath@56~81d66e09c0a6",
       "name": "nextAppRoutePath",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/api.ts",
       "span": {
         "start": {
-          "line": 52,
+          "line": 56,
           "column": 0
         },
         "end": {
-          "line": 64,
+          "line": 68,
           "column": 1
         }
       },
@@ -2821,17 +3783,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/api.ts#nextPagesApiPath@67~759dacb7fcab",
+      "id": "packages/analyzer/src/analyzers/api.ts#nextPagesApiPath@71~d171d345f2ea",
       "name": "nextPagesApiPath",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/api.ts",
       "span": {
         "start": {
-          "line": 67,
+          "line": 71,
           "column": 0
         },
         "end": {
-          "line": 75,
+          "line": 79,
           "column": 1
         }
       },
@@ -2863,17 +3825,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/api.ts#pathParams@43~f003270a201e",
+      "id": "packages/analyzer/src/analyzers/api.ts#pathParams@47~0cdf49622dd1",
       "name": "pathParams",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/api.ts",
       "span": {
         "start": {
-          "line": 43,
+          "line": 47,
           "column": 0
         },
         "end": {
-          "line": 49,
+          "line": 53,
           "column": 1
         }
       },
@@ -3361,17 +4323,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromFiles@176~2c24225ae5ef",
+      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromFiles@206~f0be9bd0a315",
       "name": "detectFromFiles",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/stack.ts",
       "span": {
         "start": {
-          "line": 176,
+          "line": 206,
           "column": 0
         },
         "end": {
-          "line": 195,
+          "line": 225,
           "column": 1
         }
       },
@@ -3381,17 +4343,37 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromPackageJson@99~98bee5dafd50",
+      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromGo@114~7b638dc094a9",
+      "name": "detectFromGo",
+      "kind": "function",
+      "fileId": "packages/analyzer/src/analyzers/stack.ts",
+      "span": {
+        "start": {
+          "line": 114,
+          "column": 0
+        },
+        "end": {
+          "line": 127,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "async detectFromGo(input: ProjectAnalysisInput, stack: Partial<StackFacts>, add: (bucket: keyof StackFacts, t: DetectedTech) => void): Promise<void>",
+      "isAsync": true,
+      "tags": []
+    },
+    {
+      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromPackageJson@129~fcda806faa88",
       "name": "detectFromPackageJson",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/stack.ts",
       "span": {
         "start": {
-          "line": 99,
+          "line": 129,
           "column": 0
         },
         "end": {
-          "line": 136,
+          "line": 166,
           "column": 1
         }
       },
@@ -3401,17 +4383,17 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromPython@138~de695366d0c6",
+      "id": "packages/analyzer/src/analyzers/stack.ts#detectFromPython@168~699a8855db2e",
       "name": "detectFromPython",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/stack.ts",
       "span": {
         "start": {
-          "line": 138,
+          "line": 168,
           "column": 0
         },
         "end": {
-          "line": 155,
+          "line": 185,
           "column": 1
         }
       },
@@ -3421,23 +4403,42 @@
       "tags": []
     },
     {
-      "id": "packages/analyzer/src/analyzers/stack.ts#detectPackageManager@157~ab7b5d9bf83a",
+      "id": "packages/analyzer/src/analyzers/stack.ts#detectPackageManager@187~3a5b70ea4a0d",
       "name": "detectPackageManager",
       "kind": "function",
       "fileId": "packages/analyzer/src/analyzers/stack.ts",
       "span": {
         "start": {
-          "line": 157,
+          "line": 187,
           "column": 0
         },
         "end": {
-          "line": 174,
+          "line": 204,
           "column": 1
         }
       },
       "visibility": "private",
       "signature": "detectPackageManager(input: ProjectAnalysisInput, stack: Partial<StackFacts>): void",
       "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/analyzer/src/analyzers/stack.ts#GO_MAP@101~bcc181e00c31",
+      "name": "GO_MAP",
+      "kind": "constant",
+      "fileId": "packages/analyzer/src/analyzers/stack.ts",
+      "span": {
+        "start": {
+          "line": 101,
+          "column": 0
+        },
+        "end": {
+          "line": 112,
+          "column": 2
+        }
+      },
+      "visibility": "private",
+      "docstring": "Go modules: detect frameworks/db/orm from go.mod require directives.",
       "tags": []
     },
     {
@@ -3470,7 +4471,7 @@
           "column": 0
         },
         "end": {
-          "line": 97,
+          "line": 98,
           "column": 2
         }
       },
@@ -5723,17 +6724,17 @@
       "tags": []
     },
     {
-      "id": "packages/graph/src/queries.ts#DependencyStat@112~dbe42946dd52",
+      "id": "packages/graph/src/queries.ts#DependencyStat@113~1de44cc4e370",
       "name": "DependencyStat",
       "kind": "interface",
       "fileId": "packages/graph/src/queries.ts",
       "span": {
         "start": {
-          "line": 112,
+          "line": 113,
           "column": 0
         },
         "end": {
-          "line": 116,
+          "line": 117,
           "column": 1
         }
       },
@@ -5741,17 +6742,17 @@
       "tags": []
     },
     {
-      "id": "packages/graph/src/queries.ts#dependencyStats@125~296daa5334c7",
+      "id": "packages/graph/src/queries.ts#dependencyStats@126~7b95c60471bb",
       "name": "dependencyStats",
       "kind": "function",
       "fileId": "packages/graph/src/queries.ts",
       "span": {
         "start": {
-          "line": 125,
+          "line": 126,
           "column": 0
         },
         "end": {
-          "line": 158,
+          "line": 159,
           "column": 1
         }
       },
@@ -5762,17 +6763,17 @@
       "tags": []
     },
     {
-      "id": "packages/graph/src/queries.ts#DependencyStats@118~2382409caed6",
+      "id": "packages/graph/src/queries.ts#DependencyStats@119~dfda3df34408",
       "name": "DependencyStats",
       "kind": "interface",
       "fileId": "packages/graph/src/queries.ts",
       "span": {
         "start": {
-          "line": 118,
+          "line": 119,
           "column": 0
         },
         "end": {
-          "line": 122,
+          "line": 123,
           "column": 1
         }
       },
@@ -5790,8 +6791,8 @@
           "column": 0
         },
         "end": {
-          "line": 81,
-          "column": 113
+          "line": 82,
+          "column": 120
         }
       },
       "visibility": "private",
@@ -5819,17 +6820,17 @@
       "tags": []
     },
     {
-      "id": "packages/graph/src/queries.ts#findUnusedFiles@93~e5651e6f371e",
+      "id": "packages/graph/src/queries.ts#findUnusedFiles@94~c0ad1eef046f",
       "name": "findUnusedFiles",
       "kind": "function",
       "fileId": "packages/graph/src/queries.ts",
       "span": {
         "start": {
-          "line": 93,
+          "line": 94,
           "column": 0
         },
         "end": {
-          "line": 110,
+          "line": 111,
           "column": 1
         }
       },
@@ -5861,17 +6862,17 @@
       "tags": []
     },
     {
-      "id": "packages/graph/src/queries.ts#UnusedFileOptions@83~e08ee9c03a10",
+      "id": "packages/graph/src/queries.ts#UnusedFileOptions@84~9afca2c9bba9",
       "name": "UnusedFileOptions",
       "kind": "interface",
       "fileId": "packages/graph/src/queries.ts",
       "span": {
         "start": {
-          "line": 83,
+          "line": 84,
           "column": 0
         },
         "end": {
-          "line": 86,
+          "line": 87,
           "column": 1
         }
       },
@@ -6678,23 +7679,23 @@
       "tags": []
     },
     {
-      "id": "packages/mermaid/src/architecture.ts#architectureDiagram@8~e39abcb8d65c",
+      "id": "packages/mermaid/src/architecture.ts#architectureDiagram@9~30c8f8503040",
       "name": "architectureDiagram",
       "kind": "function",
       "fileId": "packages/mermaid/src/architecture.ts",
       "span": {
         "start": {
-          "line": 8,
+          "line": 9,
           "column": 0
         },
         "end": {
-          "line": 50,
+          "line": 57,
           "column": 1
         }
       },
       "visibility": "public",
       "signature": "architectureDiagram(graph: RepoGraph): string",
-      "docstring": "High-level architecture diagram: modules grouped into subgraphs by their\ntop-level directory, with cross-group dependency edges. Gives a \"how the\nsystem is laid out\" view rather than a raw import dump.",
+      "docstring": "High-level architecture diagram: source modules grouped into subgraphs by\ntheir top-level directory, coloured by group, with cross-module dependency\nedges. Gives a \"how the system is laid out\" view rather than a raw import\ndump. Config/doc-only folders are excluded so the picture is about code.",
       "isAsync": false,
       "tags": []
     },
@@ -6748,7 +7749,7 @@
           "column": 0
         },
         "end": {
-          "line": 72,
+          "line": 75,
           "column": 1
         }
       },
@@ -6818,6 +7819,27 @@
       "tags": []
     },
     {
+      "id": "packages/mermaid/src/util.ts#buildGroupClasses@33~22056ff36fb9",
+      "name": "buildGroupClasses",
+      "kind": "function",
+      "fileId": "packages/mermaid/src/util.ts",
+      "span": {
+        "start": {
+          "line": 33,
+          "column": 0
+        },
+        "end": {
+          "line": 56,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "signature": "buildGroupClasses(paths: string[]): {\n  defs: string[];\n  classOf: (path: string) => string;\n}",
+      "docstring": "Build Mermaid `classDef` lines and a per-path class resolver, colouring nodes\nby their top-level group. Works in GitHub and any Mermaid renderer.",
+      "isAsync": false,
+      "tags": []
+    },
+    {
       "id": "packages/mermaid/src/util.ts#escapeLabel@7~aa9e32f9ca28",
       "name": "escapeLabel",
       "kind": "function",
@@ -6860,6 +7882,43 @@
       "tags": []
     },
     {
+      "id": "packages/mermaid/src/util.ts#GROUP_HUES@21~50f2e6d42c0f",
+      "name": "GROUP_HUES",
+      "kind": "constant",
+      "fileId": "packages/mermaid/src/util.ts",
+      "span": {
+        "start": {
+          "line": 21,
+          "column": 0
+        },
+        "end": {
+          "line": 21,
+          "column": 97
+        }
+      },
+      "visibility": "private",
+      "docstring": "Categorical hues for colouring nodes by top-level group. Same validated\ndark-surface palette the web graph uses (CVD ΔE 23.7); assigned to groups in\nfixed order by frequency, extras fold into a neutral \"other\".",
+      "tags": []
+    },
+    {
+      "id": "packages/mermaid/src/util.ts#OTHER_HUE@22~a9a00bd8ac72",
+      "name": "OTHER_HUE",
+      "kind": "constant",
+      "fileId": "packages/mermaid/src/util.ts",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 0
+        },
+        "end": {
+          "line": 22,
+          "column": 28
+        }
+      },
+      "visibility": "private",
+      "tags": []
+    },
+    {
       "id": "packages/mermaid/src/util.ts#safeId@1~a5d199465fa3",
       "name": "safeId",
       "kind": "function",
@@ -6877,6 +7936,27 @@
       "visibility": "public",
       "signature": "safeId(input: string): string",
       "docstring": "Turn any string into a Mermaid-safe node id (alphanumeric + underscore).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/mermaid/src/util.ts#topLevel@25~286027007a75",
+      "name": "topLevel",
+      "kind": "function",
+      "fileId": "packages/mermaid/src/util.ts",
+      "span": {
+        "start": {
+          "line": 25,
+          "column": 0
+        },
+        "end": {
+          "line": 27,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "signature": "topLevel(path: string): string",
+      "docstring": "The top-level directory segment of a path.",
       "isAsync": false,
       "tags": []
     },
@@ -6910,7 +7990,7 @@
         },
         "end": {
           "line": 33,
-          "column": 193
+          "column": 230
         }
       },
       "visibility": "private",
@@ -7023,7 +8103,7 @@
           "column": 0
         },
         "end": {
-          "line": 59,
+          "line": 60,
           "column": 1
         }
       },
@@ -7049,6 +8129,169 @@
         }
       },
       "visibility": "private",
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#addImport@169~891ece84f304",
+      "name": "addImport",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 169,
+          "column": 0
+        },
+        "end": {
+          "line": 189,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "addImport(line: string, input: ParseInput, lineNo: number, col: number, out: RawImport[]): void",
+      "docstring": "Parse an import line (`\"path\"`, `alias \"path\"`, `_ \"path\"`, `. \"path\"`).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#blockMember@150~a14b7adc0849",
+      "name": "blockMember",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 150,
+          "column": 0
+        },
+        "end": {
+          "line": 166,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "blockMember(block: \"type\" | \"const\" | \"var\", line: string, input: ParseInput, lines: string[], i: number, col: number): SymbolNode | undefined",
+      "docstring": "A member line inside a `type (…)` / `const (…)` / `var (…)` block.",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#GoParser@12~95c999842616",
+      "name": "GoParser",
+      "kind": "class",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 12,
+          "column": 0
+        },
+        "end": {
+          "line": 98,
+          "column": 1
+        }
+      },
+      "visibility": "public",
+      "docstring": "Pure-TypeScript Go parser (no native Tree-sitter). Line-based, tracking Go's\ngrouped declaration blocks (`import (…)`, `type (…)`, `const (…)`, `var (…)`).\n\nExtracts functions, methods (with their receiver), structs, interfaces, type\naliases, constants and variables, their doc comments and signatures, plus\nimports. Go's capitalisation rule gives visibility for free: an exported\nidentifier starts with an uppercase letter.",
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#GoParser.parse@16~057e18d13ddf",
+      "name": "GoParser.parse",
+      "kind": "method",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 2
+        },
+        "end": {
+          "line": 97,
+          "column": 3
+        }
+      },
+      "visibility": "public",
+      "signature": "parse(input: ParseInput): ParsedFile",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#goSignature@129~a9048ab1eb0e",
+      "name": "goSignature",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 129,
+          "column": 0
+        },
+        "end": {
+          "line": 135,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "goSignature(line: string): string",
+      "docstring": "Reconstruct a compact signature from a `func` line (up to the body brace).",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#leadingDoc@138~52a4cc08ce2d",
+      "name": "leadingDoc",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 138,
+          "column": 0
+        },
+        "end": {
+          "line": 147,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "leadingDoc(lines: string[], index: number): string | undefined",
+      "docstring": "Collect the consecutive `//` comment lines directly above a declaration.",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#mkSymbol@100~be9c5eecd210",
+      "name": "mkSymbol",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 100,
+          "column": 0
+        },
+        "end": {
+          "line": 121,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "mkSymbol(input: ParseInput, name: string, kind: SymbolNode[\"kind\"], line: number, column: number, lines: string[], extras: { signature?: string }): SymbolNode",
+      "isAsync": false,
+      "tags": []
+    },
+    {
+      "id": "packages/parser/src/languages/go.ts#visibilityOf@123~fa5845161631",
+      "name": "visibilityOf",
+      "kind": "function",
+      "fileId": "packages/parser/src/languages/go.ts",
+      "span": {
+        "start": {
+          "line": 123,
+          "column": 0
+        },
+        "end": {
+          "line": 126,
+          "column": 1
+        }
+      },
+      "visibility": "private",
+      "signature": "visibilityOf(name: string): Visibility",
+      "isAsync": false,
       "tags": []
     },
     {
@@ -7149,7 +8392,7 @@
         }
       },
       "visibility": "public",
-      "docstring": "Pure-TypeScript Python parser (no native Tree-sitter). It walks lines with\nindentation tracking to extract functions, async functions, classes and\nmethods, their docstrings and signatures, plus import statements.\n\nChoosing a dependency-free parser keeps `npx docgen-ai` install-free and\ncross-platform. It handles the overwhelming majority of real code; unusual\nconstructs degrade gracefully (a missed symbol, never a crash), consistent\nwith RepoLens' deterministic, best-effort philosophy.",
+      "docstring": "Pure-TypeScript Python parser (no native Tree-sitter). It walks lines with\nindentation tracking to extract functions, async functions, classes and\nmethods, their docstrings and signatures, plus import statements.\n\nChoosing a dependency-free parser keeps `npx repolens-cli` install-free and\ncross-platform. It handles the overwhelming majority of real code; unusual\nconstructs degrade gracefully (a missed symbol, never a crash), consistent\nwith RepoLens' deterministic, best-effort philosophy.",
       "tags": []
     },
     {
@@ -7536,38 +8779,38 @@
       "tags": []
     },
     {
-      "id": "packages/parser/src/registry.ts#createDefaultRegistry@39~e016e970b5b1",
+      "id": "packages/parser/src/registry.ts#createDefaultRegistry@40~869c7e1c738c",
       "name": "createDefaultRegistry",
       "kind": "function",
       "fileId": "packages/parser/src/registry.ts",
       "span": {
         "start": {
-          "line": 39,
+          "line": 40,
           "column": 0
         },
         "end": {
-          "line": 41,
+          "line": 45,
           "column": 1
         }
       },
       "visibility": "public",
       "signature": "createDefaultRegistry(): ParserRegistry",
-      "docstring": "A registry pre-loaded with the TypeScript/JavaScript and Python parsers.",
+      "docstring": "A registry pre-loaded with the TypeScript/JavaScript, Python and Go parsers.",
       "isAsync": false,
       "tags": []
     },
     {
-      "id": "packages/parser/src/registry.ts#ParserRegistry@10~d2901b3c3e85",
+      "id": "packages/parser/src/registry.ts#ParserRegistry@11~1c24f27d259f",
       "name": "ParserRegistry",
       "kind": "class",
       "fileId": "packages/parser/src/registry.ts",
       "span": {
         "start": {
-          "line": 10,
+          "line": 11,
           "column": 0
         },
         "end": {
-          "line": 36,
+          "line": 37,
           "column": 1
         }
       },
@@ -7576,17 +8819,17 @@
       "tags": []
     },
     {
-      "id": "packages/parser/src/registry.ts#ParserRegistry.parse@25~c1a65f9b6f3b",
+      "id": "packages/parser/src/registry.ts#ParserRegistry.parse@26~b51ae4431a2b",
       "name": "ParserRegistry.parse",
       "kind": "method",
       "fileId": "packages/parser/src/registry.ts",
       "span": {
         "start": {
-          "line": 25,
+          "line": 26,
           "column": 2
         },
         "end": {
-          "line": 35,
+          "line": 36,
           "column": 3
         }
       },
@@ -7597,17 +8840,17 @@
       "tags": []
     },
     {
-      "id": "packages/parser/src/registry.ts#ParserRegistry.register@13~778786a95bac",
+      "id": "packages/parser/src/registry.ts#ParserRegistry.register@14~f269790a3dad",
       "name": "ParserRegistry.register",
       "kind": "method",
       "fileId": "packages/parser/src/registry.ts",
       "span": {
         "start": {
-          "line": 13,
+          "line": 14,
           "column": 2
         },
         "end": {
-          "line": 18,
+          "line": 19,
           "column": 3
         }
       },
@@ -7617,17 +8860,17 @@
       "tags": []
     },
     {
-      "id": "packages/parser/src/registry.ts#ParserRegistry.supports@20~975cbace9ad5",
+      "id": "packages/parser/src/registry.ts#ParserRegistry.supports@21~fd76ecd4f1b1",
       "name": "ParserRegistry.supports",
       "kind": "method",
       "fileId": "packages/parser/src/registry.ts",
       "span": {
         "start": {
-          "line": 20,
+          "line": 21,
           "column": 2
         },
         "end": {
-          "line": 22,
+          "line": 23,
           "column": 3
         }
       },
@@ -9501,17 +10744,17 @@
       "tags": []
     },
     {
-      "id": "packages/shared/src/schema/stack.ts#PackageManager@24~d3053ab915b9",
+      "id": "packages/shared/src/schema/stack.ts#PackageManager@26~5509897a8100",
       "name": "PackageManager",
       "kind": "type",
       "fileId": "packages/shared/src/schema/stack.ts",
       "span": {
         "start": {
-          "line": 24,
+          "line": 26,
           "column": 0
         },
         "end": {
-          "line": 24,
+          "line": 26,
           "column": 66
         }
       },
@@ -9529,7 +10772,7 @@
           "column": 0
         },
         "end": {
-          "line": 23,
+          "line": 25,
           "column": 3
         }
       },
@@ -9537,17 +10780,17 @@
       "tags": []
     },
     {
-      "id": "packages/shared/src/schema/stack.ts#StackFacts@44~046d18e4badf",
+      "id": "packages/shared/src/schema/stack.ts#StackFacts@46~e233d44dee9e",
       "name": "StackFacts",
       "kind": "type",
       "fileId": "packages/shared/src/schema/stack.ts",
       "span": {
         "start": {
-          "line": 44,
+          "line": 46,
           "column": 0
         },
         "end": {
-          "line": 44,
+          "line": 46,
           "column": 58
         }
       },
@@ -9555,17 +10798,17 @@
       "tags": []
     },
     {
-      "id": "packages/shared/src/schema/stack.ts#StackFactsSchema@30~2134baf4619f",
+      "id": "packages/shared/src/schema/stack.ts#StackFactsSchema@32~1b4f6bf3cf0a",
       "name": "StackFactsSchema",
       "kind": "constant",
       "fileId": "packages/shared/src/schema/stack.ts",
       "span": {
         "start": {
-          "line": 30,
+          "line": 32,
           "column": 0
         },
         "end": {
-          "line": 43,
+          "line": 45,
           "column": 3
         }
       },
@@ -9721,6 +10964,42 @@
     },
     {
       "kind": "imports",
+      "from": "apps/docs-web/app/ask/page.tsx",
+      "fromKind": "file",
+      "to": "@/components/ChatPanel",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/app/diagrams/page.tsx",
+      "fromKind": "file",
+      "to": "@/components/DiagramsView",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/app/graph/page.tsx",
+      "fromKind": "file",
+      "to": "@/components/GraphExplorer",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/app/guide/page.tsx",
+      "fromKind": "file",
+      "to": "@/components/GuideContent",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "apps/docs-web/app/layout.tsx",
       "fromKind": "file",
       "to": "next",
@@ -9750,6 +11029,15 @@
       "kind": "imports",
       "from": "apps/docs-web/app/layout.tsx",
       "fromKind": "file",
+      "to": "@/components/CommandPalette",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/app/layout.tsx",
+      "fromKind": "file",
       "to": "@/lib/graph",
       "toKind": "external",
       "external": true,
@@ -9757,9 +11045,9 @@
     },
     {
       "kind": "imports",
-      "from": "apps/docs-web/app/graph/page.tsx",
+      "from": "apps/docs-web/app/search/page.tsx",
       "fromKind": "file",
-      "to": "@/components/GraphExplorer",
+      "to": "@/components/SearchPanel",
       "toKind": "external",
       "external": true,
       "weight": 1
@@ -9784,9 +11072,126 @@
     },
     {
       "kind": "imports",
-      "from": "apps/docs-web/app/search/page.tsx",
+      "from": "apps/docs-web/app/symbols/page.tsx",
       "fromKind": "file",
-      "to": "@/components/SearchPanel",
+      "to": "@/components/SymbolsExplorer",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/CommandPalette.tsx",
+      "fromKind": "file",
+      "to": "@repolens/search",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/CommandPalette.tsx",
+      "fromKind": "file",
+      "to": "next/navigation",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/CommandPalette.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/CommandPalette.tsx",
+      "fromKind": "file",
+      "to": "@/lib/graph",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/DiagramsView.tsx",
+      "fromKind": "file",
+      "to": "@repolens/mermaid",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/DiagramsView.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/DiagramsView.tsx",
+      "fromKind": "file",
+      "to": "@/lib/graph",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/DiagramsView.tsx",
+      "fromKind": "file",
+      "to": "apps/docs-web/components/MermaidDiagram.tsx",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/ChatPanel.tsx",
+      "fromKind": "file",
+      "to": "@repolens/llm",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/ChatPanel.tsx",
+      "fromKind": "file",
+      "to": "@repolens/search",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/ChatPanel.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/ChatPanel.tsx",
+      "fromKind": "file",
+      "to": "@/lib/graph",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "fromKind": "file",
+      "to": "@xyflow/react",
       "toKind": "external",
       "external": true,
       "weight": 1
@@ -9821,6 +11226,69 @@
     {
       "kind": "imports",
       "from": "apps/docs-web/components/GraphExplorer.tsx",
+      "fromKind": "file",
+      "to": "@/lib/graph",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/GraphExplorer.tsx",
+      "fromKind": "file",
+      "to": "apps/docs-web/components/graph/ModuleNode.tsx",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/GraphExplorer.tsx",
+      "fromKind": "file",
+      "to": "apps/docs-web/components/graph/palette.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/GuideContent.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/MermaidDiagram.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "fromKind": "file",
+      "to": "next/link",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/SymbolsExplorer.tsx",
+      "fromKind": "file",
+      "to": "react",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "apps/docs-web/components/SymbolsExplorer.tsx",
       "fromKind": "file",
       "to": "@/lib/graph",
       "toKind": "external",
@@ -10234,6 +11702,24 @@
     },
     {
       "kind": "imports",
+      "from": "packages/core/src/contributions.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/core/src/contributions.ts",
+      "fromKind": "file",
+      "to": "packages/core/src/analyzer-types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/core/src/cache.ts",
       "fromKind": "file",
       "to": "node:fs/promises",
@@ -10302,24 +11788,6 @@
       "to": "node:path",
       "toKind": "external",
       "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/contributions.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/core/src/contributions.ts",
-      "fromKind": "file",
-      "to": "packages/core/src/analyzer-types.ts",
-      "toKind": "file",
-      "external": false,
       "weight": 1
     },
     {
@@ -10567,15 +12035,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/embeddings/src/embedder.ts",
-      "fromKind": "file",
-      "to": "packages/embeddings/src/tokenize.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/embeddings/src/index.ts",
       "fromKind": "file",
       "to": "packages/embeddings/src/tokenize.ts",
@@ -10597,6 +12056,15 @@
       "from": "packages/embeddings/src/index.ts",
       "fromKind": "file",
       "to": "packages/embeddings/src/store.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/embeddings/src/embedder.ts",
+      "fromKind": "file",
+      "to": "packages/embeddings/src/tokenize.ts",
       "toKind": "file",
       "external": false,
       "weight": 1
@@ -10792,6 +12260,33 @@
     },
     {
       "kind": "imports",
+      "from": "packages/generator/src/pages/environment.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/pages/environment.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/md.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/pages/environment.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/generator/src/pages/architecture.ts",
       "fromKind": "file",
       "to": "@repolens/graph",
@@ -10829,69 +12324,6 @@
     {
       "kind": "imports",
       "from": "packages/generator/src/pages/architecture.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/types.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/database.ts",
-      "fromKind": "file",
-      "to": "@repolens/mermaid",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/database.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/database.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/md.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/database.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/types.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/environment.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/environment.ts",
-      "fromKind": "file",
-      "to": "packages/generator/src/md.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/generator/src/pages/environment.ts",
       "fromKind": "file",
       "to": "packages/generator/src/types.ts",
       "toKind": "file",
@@ -10963,6 +12395,42 @@
     },
     {
       "kind": "imports",
+      "from": "packages/generator/src/pages/database.ts",
+      "fromKind": "file",
+      "to": "@repolens/mermaid",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/pages/database.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/pages/database.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/md.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/generator/src/pages/database.ts",
+      "fromKind": "file",
+      "to": "packages/generator/src/types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/generator/src/write.ts",
       "fromKind": "file",
       "to": "node:fs/promises",
@@ -11026,6 +12494,15 @@
     },
     {
       "kind": "imports",
+      "from": "packages/graph/src/modules.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
       "from": "packages/graph/src/index.ts",
       "fromKind": "file",
       "to": "packages/graph/src/resolve.ts",
@@ -11062,15 +12539,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/graph/src/modules.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/graph/src/queries.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
@@ -11094,33 +12562,6 @@
       "to": "@repolens/parser",
       "toKind": "external",
       "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/llm/src/http.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/llm/src/providers/anthropic.ts",
-      "fromKind": "file",
-      "to": "packages/llm/src/http.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/llm/src/providers/anthropic.ts",
-      "fromKind": "file",
-      "to": "packages/llm/src/types.ts",
-      "toKind": "file",
-      "external": false,
       "weight": 1
     },
     {
@@ -11197,7 +12638,16 @@
     },
     {
       "kind": "imports",
-      "from": "packages/llm/src/providers/ollama.ts",
+      "from": "packages/llm/src/http.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/llm/src/providers/anthropic.ts",
       "fromKind": "file",
       "to": "packages/llm/src/http.ts",
       "toKind": "file",
@@ -11206,7 +12656,7 @@
     },
     {
       "kind": "imports",
-      "from": "packages/llm/src/providers/ollama.ts",
+      "from": "packages/llm/src/providers/anthropic.ts",
       "fromKind": "file",
       "to": "packages/llm/src/types.ts",
       "toKind": "file",
@@ -11225,6 +12675,24 @@
     {
       "kind": "imports",
       "from": "packages/llm/src/providers/openai-compatible.ts",
+      "fromKind": "file",
+      "to": "packages/llm/src/types.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/llm/src/providers/ollama.ts",
+      "fromKind": "file",
+      "to": "packages/llm/src/http.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/llm/src/providers/ollama.ts",
       "fromKind": "file",
       "to": "packages/llm/src/types.ts",
       "toKind": "file",
@@ -11278,42 +12746,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/mermaid/src/architecture.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/mermaid/src/architecture.ts",
-      "fromKind": "file",
-      "to": "packages/mermaid/src/util.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/mermaid/src/class.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/mermaid/src/class.ts",
-      "fromKind": "file",
-      "to": "packages/mermaid/src/util.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/mermaid/src/dependency.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
@@ -11324,6 +12756,24 @@
     {
       "kind": "imports",
       "from": "packages/mermaid/src/dependency.ts",
+      "fromKind": "file",
+      "to": "packages/mermaid/src/util.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/mermaid/src/architecture.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/mermaid/src/architecture.ts",
       "fromKind": "file",
       "to": "packages/mermaid/src/util.ts",
       "toKind": "file",
@@ -11395,11 +12845,20 @@
     },
     {
       "kind": "imports",
-      "from": "packages/parser/src/detect.ts",
+      "from": "packages/mermaid/src/class.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
       "toKind": "external",
       "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/mermaid/src/class.ts",
+      "fromKind": "file",
+      "to": "packages/mermaid/src/util.ts",
+      "toKind": "file",
+      "external": false,
       "weight": 1
     },
     {
@@ -11434,6 +12893,51 @@
       "from": "packages/parser/src/index.ts",
       "fromKind": "file",
       "to": "packages/parser/src/languages/typescript.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/index.ts",
+      "fromKind": "file",
+      "to": "packages/parser/src/languages/python.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/index.ts",
+      "fromKind": "file",
+      "to": "packages/parser/src/languages/go.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/detect.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/languages/go.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/languages/go.ts",
+      "fromKind": "file",
+      "to": "packages/parser/src/types.ts",
       "toKind": "file",
       "external": false,
       "weight": 1
@@ -11496,6 +13000,15 @@
       "kind": "imports",
       "from": "packages/parser/src/registry.ts",
       "fromKind": "file",
+      "to": "packages/parser/src/languages/go.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/parser/src/registry.ts",
+      "fromKind": "file",
       "to": "packages/parser/src/languages/python.ts",
       "toKind": "file",
       "external": false,
@@ -11522,6 +13035,15 @@
     {
       "kind": "imports",
       "from": "packages/parser/src/types.ts",
+      "fromKind": "file",
+      "to": "@repolens/shared",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/search/src/chunk.ts",
       "fromKind": "file",
       "to": "@repolens/shared",
       "toKind": "external",
@@ -11616,15 +13138,6 @@
       "to": "packages/search/src/index-store.ts",
       "toKind": "file",
       "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/search/src/chunk.ts",
-      "fromKind": "file",
-      "to": "@repolens/shared",
-      "toKind": "external",
-      "external": true,
       "weight": 1
     },
     {
@@ -11782,15 +13295,6 @@
     },
     {
       "kind": "imports",
-      "from": "packages/shared/src/schema/env.ts",
-      "fromKind": "file",
-      "to": "zod",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
       "from": "packages/shared/src/schema/edges.ts",
       "fromKind": "file",
       "to": "zod",
@@ -11800,38 +13304,11 @@
     },
     {
       "kind": "imports",
-      "from": "packages/shared/src/schema/nodes.ts",
+      "from": "packages/shared/src/schema/env.ts",
       "fromKind": "file",
       "to": "zod",
       "toKind": "external",
       "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/schema/nodes.ts",
-      "fromKind": "file",
-      "to": "packages/shared/src/schema/primitives.ts",
-      "toKind": "file",
-      "external": false,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/schema/findings.ts",
-      "fromKind": "file",
-      "to": "zod",
-      "toKind": "external",
-      "external": true,
-      "weight": 1
-    },
-    {
-      "kind": "imports",
-      "from": "packages/shared/src/schema/findings.ts",
-      "fromKind": "file",
-      "to": "packages/shared/src/schema/primitives.ts",
-      "toKind": "file",
-      "external": false,
       "weight": 1
     },
     {
@@ -11841,6 +13318,42 @@
       "to": "zod",
       "toKind": "external",
       "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/findings.ts",
+      "fromKind": "file",
+      "to": "zod",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/findings.ts",
+      "fromKind": "file",
+      "to": "packages/shared/src/schema/primitives.ts",
+      "toKind": "file",
+      "external": false,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/nodes.ts",
+      "fromKind": "file",
+      "to": "zod",
+      "toKind": "external",
+      "external": true,
+      "weight": 1
+    },
+    {
+      "kind": "imports",
+      "from": "packages/shared/src/schema/nodes.ts",
+      "fromKind": "file",
+      "to": "packages/shared/src/schema/primitives.ts",
+      "toKind": "file",
+      "external": false,
       "weight": 1
     },
     {
@@ -11942,18 +13455,22 @@
       "fileIds": [
         ".gitattributes",
         ".gitignore",
+        ".nvmrc",
         ".prettierrc.json",
         ".prettierignore",
         "ARCHITECTURE.md",
+        "CODE_OF_CONDUCT.md",
+        "CHANGELOG.md",
         "CONTRIBUTING.md",
         "eslint.config.mjs",
-        "LICENSE",
         "package.json",
-        "tsconfig.base.json",
-        "pnpm-workspace.yaml",
+        "LICENSE",
+        "pnpm-lock.yaml",
         "README.md",
+        "SECURITY.md",
         "turbo.json",
-        "pnpm-lock.yaml"
+        "pnpm-workspace.yaml",
+        "tsconfig.base.json"
       ],
       "cohesion": 1
     },
@@ -11967,12 +13484,33 @@
       "cohesion": 1
     },
     {
+      "id": "mod:.github",
+      "path": ".github",
+      "name": ".github",
+      "fileIds": [
+        ".github/dependabot.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ],
+      "cohesion": 1
+    },
+    {
+      "id": "mod:.github/ISSUE_TEMPLATE",
+      "path": ".github/ISSUE_TEMPLATE",
+      "name": "ISSUE_TEMPLATE",
+      "fileIds": [
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/bug_report.yml"
+      ],
+      "cohesion": 1
+    },
+    {
       "id": "mod:.github/workflows",
       "path": ".github/workflows",
       "name": "workflows",
       "fileIds": [
-        ".github/workflows/docs.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/docs.yml",
         ".github/workflows/release.yml"
       ],
       "cohesion": 1
@@ -11984,8 +13522,8 @@
       "fileIds": [
         "apps/cli/package.json",
         "apps/cli/README.md",
-        "apps/cli/tsconfig.json",
-        "apps/cli/tsup.config.ts"
+        "apps/cli/tsup.config.ts",
+        "apps/cli/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12004,11 +13542,12 @@
       "path": "apps/docs-web",
       "name": "docs-web",
       "fileIds": [
-        "apps/docs-web/next.config.mjs",
         "apps/docs-web/package.json",
+        "apps/docs-web/postcss.config.mjs",
         "apps/docs-web/tailwind.config.ts",
         "apps/docs-web/tsconfig.json",
-        "apps/docs-web/postcss.config.mjs"
+        "apps/docs-web/next.config.mjs",
+        "apps/docs-web/vercel.json"
       ],
       "cohesion": 1
     },
@@ -12025,11 +13564,38 @@
       "cohesion": 1
     },
     {
+      "id": "mod:apps/docs-web/app/ask",
+      "path": "apps/docs-web/app/ask",
+      "name": "ask",
+      "fileIds": [
+        "apps/docs-web/app/ask/page.tsx"
+      ],
+      "cohesion": 1
+    },
+    {
+      "id": "mod:apps/docs-web/app/diagrams",
+      "path": "apps/docs-web/app/diagrams",
+      "name": "diagrams",
+      "fileIds": [
+        "apps/docs-web/app/diagrams/page.tsx"
+      ],
+      "cohesion": 1
+    },
+    {
       "id": "mod:apps/docs-web/app/graph",
       "path": "apps/docs-web/app/graph",
       "name": "graph",
       "fileIds": [
         "apps/docs-web/app/graph/page.tsx"
+      ],
+      "cohesion": 1
+    },
+    {
+      "id": "mod:apps/docs-web/app/guide",
+      "path": "apps/docs-web/app/guide",
+      "name": "guide",
+      "fileIds": [
+        "apps/docs-web/app/guide/page.tsx"
       ],
       "cohesion": 1
     },
@@ -12043,14 +13609,39 @@
       "cohesion": 1
     },
     {
+      "id": "mod:apps/docs-web/app/symbols",
+      "path": "apps/docs-web/app/symbols",
+      "name": "symbols",
+      "fileIds": [
+        "apps/docs-web/app/symbols/page.tsx"
+      ],
+      "cohesion": 1
+    },
+    {
       "id": "mod:apps/docs-web/components",
       "path": "apps/docs-web/components",
       "name": "components",
       "fileIds": [
+        "apps/docs-web/components/CommandPalette.tsx",
+        "apps/docs-web/components/DiagramsView.tsx",
+        "apps/docs-web/components/ChatPanel.tsx",
         "apps/docs-web/components/GraphExplorer.tsx",
+        "apps/docs-web/components/GuideContent.tsx",
+        "apps/docs-web/components/MermaidDiagram.tsx",
+        "apps/docs-web/components/SymbolsExplorer.tsx",
         "apps/docs-web/components/SearchPanel.tsx"
       ],
       "purpose": "Reusable UI components",
+      "cohesion": 0.3333333333333333
+    },
+    {
+      "id": "mod:apps/docs-web/components/graph",
+      "path": "apps/docs-web/components/graph",
+      "name": "graph",
+      "fileIds": [
+        "apps/docs-web/components/graph/ModuleNode.tsx",
+        "apps/docs-web/components/graph/palette.ts"
+      ],
       "cohesion": 1
     },
     {
@@ -12078,8 +13669,8 @@
       "name": "vscode-extension",
       "fileIds": [
         "apps/vscode-extension/package.json",
-        "apps/vscode-extension/tsup.config.ts",
-        "apps/vscode-extension/tsconfig.json"
+        "apps/vscode-extension/tsconfig.json",
+        "apps/vscode-extension/tsup.config.ts"
       ],
       "cohesion": 1
     },
@@ -12106,11 +13697,11 @@
       "path": "examples/self/docs",
       "name": "docs",
       "fileIds": [
+        "examples/self/docs/ARCHITECTURE.md",
         "examples/self/docs/API.md",
         "examples/self/docs/DATABASE.md",
-        "examples/self/docs/ARCHITECTURE.md",
-        "examples/self/docs/manifest.json",
         "examples/self/docs/ENVIRONMENT.md",
+        "examples/self/docs/manifest.json",
         "examples/self/docs/README.md",
         "examples/self/docs/SECURITY.md"
       ],
@@ -12135,8 +13726,9 @@
         "packages/analyzer/src/analyzers.test.ts",
         "packages/analyzer/src/e2e.test.ts",
         "packages/analyzer/src/index.ts",
-        "packages/analyzer/src/python-e2e.test.ts",
-        "packages/analyzer/src/util.ts"
+        "packages/analyzer/src/go-e2e.test.ts",
+        "packages/analyzer/src/util.ts",
+        "packages/analyzer/src/python-e2e.test.ts"
       ],
       "cohesion": 0.125
     },
@@ -12173,11 +13765,11 @@
       "fileIds": [
         "packages/core/src/analyzer-types.ts",
         "packages/core/src/cache.test.ts",
-        "packages/core/src/cache.ts",
         "packages/core/src/config.test.ts",
-        "packages/core/src/config.ts",
         "packages/core/src/contributions.ts",
+        "packages/core/src/cache.ts",
         "packages/core/src/engine.test.ts",
+        "packages/core/src/config.ts",
         "packages/core/src/engine.ts",
         "packages/core/src/index.ts",
         "packages/core/src/pool.ts",
@@ -12192,8 +13784,8 @@
       "name": "embeddings",
       "fileIds": [
         "packages/embeddings/package.json",
-        "packages/embeddings/tsconfig.json",
-        "packages/embeddings/tsup.config.ts"
+        "packages/embeddings/tsup.config.ts",
+        "packages/embeddings/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12202,10 +13794,10 @@
       "path": "packages/embeddings/src",
       "name": "src",
       "fileIds": [
-        "packages/embeddings/src/embedder.ts",
         "packages/embeddings/src/embeddings.test.ts",
         "packages/embeddings/src/index.ts",
         "packages/embeddings/src/store.ts",
+        "packages/embeddings/src/embedder.ts",
         "packages/embeddings/src/tokenize.ts"
       ],
       "cohesion": 1
@@ -12216,8 +13808,8 @@
       "name": "generator",
       "fileIds": [
         "packages/generator/package.json",
-        "packages/generator/tsconfig.json",
-        "packages/generator/tsup.config.ts"
+        "packages/generator/tsup.config.ts",
+        "packages/generator/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12226,10 +13818,10 @@
       "path": "packages/generator/src",
       "name": "src",
       "fileIds": [
-        "packages/generator/src/generate.test.ts",
         "packages/generator/src/generate.ts",
-        "packages/generator/src/md.ts",
+        "packages/generator/src/generate.test.ts",
         "packages/generator/src/index.ts",
+        "packages/generator/src/md.ts",
         "packages/generator/src/types.ts",
         "packages/generator/src/write.ts"
       ],
@@ -12241,11 +13833,11 @@
       "name": "pages",
       "fileIds": [
         "packages/generator/src/pages/api.ts",
-        "packages/generator/src/pages/architecture.ts",
-        "packages/generator/src/pages/database.ts",
         "packages/generator/src/pages/environment.ts",
+        "packages/generator/src/pages/architecture.ts",
         "packages/generator/src/pages/readme.ts",
-        "packages/generator/src/pages/security.ts"
+        "packages/generator/src/pages/security.ts",
+        "packages/generator/src/pages/database.ts"
       ],
       "purpose": "Page-level route components",
       "cohesion": 0
@@ -12278,8 +13870,8 @@
       "fileIds": [
         "packages/graph/src/build.ts",
         "packages/graph/src/graph.test.ts",
-        "packages/graph/src/index.ts",
         "packages/graph/src/modules.ts",
+        "packages/graph/src/index.ts",
         "packages/graph/src/queries.ts",
         "packages/graph/src/resolve.ts"
       ],
@@ -12291,8 +13883,8 @@
       "name": "llm",
       "fileIds": [
         "packages/llm/package.json",
-        "packages/llm/tsup.config.ts",
-        "packages/llm/tsconfig.json"
+        "packages/llm/tsconfig.json",
+        "packages/llm/tsup.config.ts"
       ],
       "cohesion": 1
     },
@@ -12301,8 +13893,8 @@
       "path": "packages/llm/src",
       "name": "src",
       "fileIds": [
-        "packages/llm/src/http.ts",
         "packages/llm/src/index.ts",
+        "packages/llm/src/http.ts",
         "packages/llm/src/resolve.test.ts",
         "packages/llm/src/resolve.ts",
         "packages/llm/src/types.ts"
@@ -12314,10 +13906,10 @@
       "path": "packages/llm/src/providers",
       "name": "providers",
       "fileIds": [
-        "packages/llm/src/providers/anthropic.ts",
         "packages/llm/src/providers/gemini.ts",
-        "packages/llm/src/providers/ollama.ts",
-        "packages/llm/src/providers/openai-compatible.ts"
+        "packages/llm/src/providers/anthropic.ts",
+        "packages/llm/src/providers/openai-compatible.ts",
+        "packages/llm/src/providers/ollama.ts"
       ],
       "cohesion": 0
     },
@@ -12337,13 +13929,13 @@
       "path": "packages/mermaid/src",
       "name": "src",
       "fileIds": [
-        "packages/mermaid/src/architecture.ts",
-        "packages/mermaid/src/class.ts",
         "packages/mermaid/src/dependency.ts",
+        "packages/mermaid/src/architecture.ts",
         "packages/mermaid/src/er.ts",
         "packages/mermaid/src/index.ts",
-        "packages/mermaid/src/mermaid.test.ts",
-        "packages/mermaid/src/util.ts"
+        "packages/mermaid/src/class.ts",
+        "packages/mermaid/src/util.ts",
+        "packages/mermaid/src/mermaid.test.ts"
       ],
       "cohesion": 1
     },
@@ -12363,21 +13955,23 @@
       "path": "packages/parser/src",
       "name": "src",
       "fileIds": [
-        "packages/parser/src/detect.ts",
         "packages/parser/src/index.ts",
+        "packages/parser/src/detect.ts",
         "packages/parser/src/registry.ts",
         "packages/parser/src/types.ts"
       ],
-      "cohesion": 0.5714285714285714
+      "cohesion": 0.4
     },
     {
       "id": "mod:packages/parser/src/languages",
       "path": "packages/parser/src/languages",
       "name": "languages",
       "fileIds": [
+        "packages/parser/src/languages/go.test.ts",
+        "packages/parser/src/languages/go.ts",
+        "packages/parser/src/languages/typescript.test.ts",
         "packages/parser/src/languages/python.test.ts",
         "packages/parser/src/languages/python.ts",
-        "packages/parser/src/languages/typescript.test.ts",
         "packages/parser/src/languages/typescript.ts"
       ],
       "cohesion": 0
@@ -12398,11 +13992,11 @@
       "path": "packages/search/src",
       "name": "src",
       "fileIds": [
+        "packages/search/src/chunk.ts",
         "packages/search/src/index-store.ts",
         "packages/search/src/index.ts",
         "packages/search/src/rag.ts",
-        "packages/search/src/search.test.ts",
-        "packages/search/src/chunk.ts"
+        "packages/search/src/search.test.ts"
       ],
       "cohesion": 1
     },
@@ -12412,8 +14006,8 @@
       "name": "shared",
       "fileIds": [
         "packages/shared/package.json",
-        "packages/shared/tsconfig.json",
-        "packages/shared/tsup.config.ts"
+        "packages/shared/tsup.config.ts",
+        "packages/shared/tsconfig.json"
       ],
       "cohesion": 1
     },
@@ -12422,9 +14016,9 @@
       "path": "packages/shared/src",
       "name": "src",
       "fileIds": [
+        "packages/shared/src/errors.ts",
         "packages/shared/src/ids.ts",
         "packages/shared/src/index.ts",
-        "packages/shared/src/errors.ts",
         "packages/shared/src/logger.ts"
       ],
       "cohesion": 0.23076923076923078
@@ -12436,11 +14030,11 @@
       "fileIds": [
         "packages/shared/src/schema/api.ts",
         "packages/shared/src/schema/data.ts",
-        "packages/shared/src/schema/env.ts",
         "packages/shared/src/schema/edges.ts",
-        "packages/shared/src/schema/nodes.ts",
-        "packages/shared/src/schema/findings.ts",
+        "packages/shared/src/schema/env.ts",
         "packages/shared/src/schema/primitives.ts",
+        "packages/shared/src/schema/findings.ts",
+        "packages/shared/src/schema/nodes.ts",
         "packages/shared/src/schema/repo-graph.test.ts",
         "packages/shared/src/schema/repo-graph.ts",
         "packages/shared/src/schema/stack.ts"
@@ -12471,7 +14065,16 @@
         "confidence": 1
       }
     ],
-    "cloud": [],
+    "cloud": [
+      {
+        "name": "Vercel",
+        "category": "cloud",
+        "evidence": [
+          "vercel.json"
+        ],
+        "confidence": 1
+      }
+    ],
     "buildTools": [
       {
         "name": "tsup",
@@ -12529,6 +14132,13 @@
       "style": "express",
       "method": "POST",
       "path": "/y",
+      "params": []
+    },
+    {
+      "id": "12d72846c914b61a",
+      "style": "express",
+      "method": "GET",
+      "path": "/x",
       "params": []
     }
   ],
@@ -12609,12 +14219,66 @@
   ],
   "findings": [
     {
+      "id": "e55caece0bc11bcb",
+      "kind": "xss",
+      "severity": "medium",
+      "title": "Unescaped HTML via dangerouslySetInnerHTML",
+      "description": "Unescaped HTML via dangerouslySetInnerHTML: `dangerouslySetInnerHTML={{ __html: svg || \"\" }}`",
+      "path": "apps/docs-web/components/MermaidDiagram.tsx",
+      "span": {
+        "start": {
+          "line": 60,
+          "column": 6
+        },
+        "end": {
+          "line": 60,
+          "column": 30
+        }
+      },
+      "recommendation": "Sanitise HTML (e.g. DOMPurify) before injecting, or render as text.",
+      "rule": "security/xss-dangerously-set-inner-html",
+      "confidence": 0.55
+    },
+    {
+      "id": "20992cdd8eebc306",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/app/ask/page.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/app/ask/page.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "81251af4a6bfa3d1",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/app/diagrams/page.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/app/diagrams/page.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
       "id": "f37a349773b1d63e",
       "kind": "dead-code",
       "severity": "low",
       "title": "Possibly unused source file",
       "description": "`apps/docs-web/app/graph/page.tsx` is not imported by any other file and is not a recognised entry point.",
       "path": "apps/docs-web/app/graph/page.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "f9616864bbbdb4db",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/app/guide/page.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/app/guide/page.tsx",
       "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
       "rule": "graph/unused-file",
       "confidence": 0.7
@@ -12653,6 +14317,50 @@
       "confidence": 0.7
     },
     {
+      "id": "87b38d4e55e987e5",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/app/symbols/page.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/app/symbols/page.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "a3f3d27262c4bad1",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/components/ChatPanel.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/components/ChatPanel.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "e33f58cd28d26739",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/components/CommandPalette.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/components/CommandPalette.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "e4cae25237c5a61c",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/components/DiagramsView.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/components/DiagramsView.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
       "id": "377d9288b4caf376",
       "kind": "dead-code",
       "severity": "low",
@@ -12664,12 +14372,34 @@
       "confidence": 0.7
     },
     {
+      "id": "9dfef3e3c29061f2",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/components/GuideContent.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/components/GuideContent.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
       "id": "8ea961538217ea45",
       "kind": "dead-code",
       "severity": "low",
       "title": "Possibly unused source file",
       "description": "`apps/docs-web/components/SearchPanel.tsx` is not imported by any other file and is not a recognised entry point.",
       "path": "apps/docs-web/components/SearchPanel.tsx",
+      "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
+      "rule": "graph/unused-file",
+      "confidence": 0.7
+    },
+    {
+      "id": "6a4405fe76fa8193",
+      "kind": "dead-code",
+      "severity": "low",
+      "title": "Possibly unused source file",
+      "description": "`apps/docs-web/components/SymbolsExplorer.tsx` is not imported by any other file and is not a recognised entry point.",
+      "path": "apps/docs-web/components/SymbolsExplorer.tsx",
       "recommendation": "Confirm it is unreachable (not a dynamic import or entry point), then remove it.",
       "rule": "graph/unused-file",
       "confidence": 0.7
