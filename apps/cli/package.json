@@ -1,7 +1,7 @@
 {
-  "name": "repolens-cli",
+  "name": "@onamsharma/repolens",
   "version": "0.1.0",
-  "description": "The AI-powered documentation and codebase intelligence platform. Run repolens-cli in any repo.",
+  "description": "The AI-powered documentation and codebase intelligence platform. Run repolens in any repo.",
   "license": "MIT",
   "type": "module",
   "keywords": [
@@ -17,8 +17,8 @@
   "homepage": "https://github.com/OnamSharma/repolens",
   "repository": { "type": "git", "url": "https://github.com/OnamSharma/repolens.git", "directory": "apps/cli" },
   "bin": {
-    "docgen": "./dist/index.js",
-    "repolens-cli": "./dist/index.js"
+    "repolens": "./dist/index.js",
+    "docgen": "./dist/index.js"
   },
   "files": ["dist", "README.md"],
   "publishConfig": { "access": "public" },

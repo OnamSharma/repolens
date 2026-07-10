@@ -20,7 +20,7 @@ The first public release of RepoLens.
 
 ### Added
 
-- **CLI (`repolens-cli`)** — `scan`, `analyze`, `build`, `security`, `ask`,
+- **CLI (`@onamsharma/repolens`)** — `scan`, `analyze`, `build`, `security`, `ask`,
   `search`, and `init` commands. Self-contained bundle; runs via `npx`.
 - **Languages** — TypeScript, JavaScript, and Python, behind a single
   `LanguageParser` interface.

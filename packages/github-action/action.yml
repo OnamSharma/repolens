@@ -15,7 +15,7 @@ inputs:
     required: false
     default: "."
   version:
-    description: "Version of repolens-cli to run (npm dist-tag or version)."
+    description: "Version of @onamsharma/repolens to run (npm dist-tag or version)."
     required: false
     default: "latest"
   commit:
@@ -32,7 +32,7 @@ runs:
   steps:
     - name: Generate documentation
       shell: bash
-      run: npx --yes repolens-cli@${{ inputs.version }} build "${{ inputs.path }}" --out "${{ inputs.output }}"
+      run: npx --yes @onamsharma/repolens@${{ inputs.version }} build "${{ inputs.path }}" --out "${{ inputs.output }}"
 
     - name: Commit documentation
       if: ${{ inputs.commit == 'true' }}

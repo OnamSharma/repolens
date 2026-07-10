@@ -6,7 +6,7 @@ import type { LanguageParser, ParsedFile, ParseInput, RawImport } from "../types
  * indentation tracking to extract functions, async functions, classes and
  * methods, their docstrings and signatures, plus import statements.
  *
- * Choosing a dependency-free parser keeps `npx repolens-cli` install-free and
+ * Choosing a dependency-free parser keeps `npx @onamsharma/repolens` install-free and
  * cross-platform. It handles the overwhelming majority of real code; unusual
  * constructs degrade gracefully (a missed symbol, never a crash), consistent
  * with RepoLens' deterministic, best-effort philosophy.

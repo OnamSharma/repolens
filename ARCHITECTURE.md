@@ -65,7 +65,7 @@ shared ──▶ core ──▶ parser ──▶ graph ──▶ (analyzer, gene
 | `@repolens/parser` | TS Compiler API → symbols + raw imports | no |
 | `@repolens/graph` | Resolve imports → edges; cycles, dead code, stats | no |
 | `@repolens/core` | Scan → parse → build graph; summaries | no |
-| `@repolens/cli` | `docgen` / `repolens-cli` command | no (yet) |
+| `@repolens/cli` | `docgen` / `@onamsharma/repolens` command | no (yet) |
 
 ## Pipeline
 

@@ -25,8 +25,8 @@ jobs:
       - run: pnpm run build
       - run: pnpm run test
 
-      - name: Publish repolens-cli
+      - name: Publish @onamsharma/repolens
         # Add --provenance once the repository is public (provenance requires it).
-        run: pnpm --filter repolens-cli publish --no-git-checks --access public
+        run: pnpm --filter @onamsharma/repolens publish --no-git-checks --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

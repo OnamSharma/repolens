@@ -1,13 +1,13 @@
-# repolens-cli
+# @onamsharma/repolens
 
 **The AI-powered documentation and codebase intelligence platform.**
 
 ```bash
-npx repolens-cli            # scan the current repo
-npx repolens-cli build      # generate README.md + docs/
-npx repolens-cli security   # deterministic security & code-health report
-npx repolens-cli ask "how does auth work?"
-npx repolens-cli search "payment logic"
+npx @onamsharma/repolens            # scan the current repo
+npx @onamsharma/repolens build      # generate README.md + docs/
+npx @onamsharma/repolens security   # deterministic security & code-health report
+npx @onamsharma/repolens ask "how does auth work?"
+npx @onamsharma/repolens search "payment logic"
 ```
 
 Understands **TypeScript, JavaScript, Python and Go**. Produces a knowledge graph of

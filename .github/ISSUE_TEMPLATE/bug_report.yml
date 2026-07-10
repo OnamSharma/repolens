@@ -10,7 +10,7 @@ body:
     attributes:
       label: What happened?
       description: A clear description of the bug, and what you expected instead.
-      placeholder: Running `repolens-cli build` produced…
+      placeholder: Running `@onamsharma/repolens build` produced…
     validations:
       required: true
   - type: textarea
@@ -19,14 +19,14 @@ body:
       label: Steps to reproduce
       description: The command(s) you ran and, if possible, a minimal repository.
       placeholder: |
-        1. `npx repolens-cli scan`
+        1. `npx @onamsharma/repolens scan`
         2. …
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: repolens-cli version
+      label: @onamsharma/repolens version
       placeholder: 0.1.0
     validations:
       required: true

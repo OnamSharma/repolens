@@ -45,12 +45,12 @@ program.addHelpText(
   "after",
   `
 Examples:
-  $ repolens-cli                      Scan the current repository
-  $ repolens-cli build --cache        Generate README.md + docs/ (fast re-runs)
-  $ repolens-cli security --min high  Fail CI on high/critical issues
-  $ repolens-cli ask "how does auth work?"
-  $ repolens-cli search "payment logic"
-  $ repolens-cli init                 Create a repolens.config.json
+  $ @onamsharma/repolens                      Scan the current repository
+  $ @onamsharma/repolens build --cache        Generate README.md + docs/ (fast re-runs)
+  $ @onamsharma/repolens security --min high  Fail CI on high/critical issues
+  $ @onamsharma/repolens ask "how does auth work?"
+  $ @onamsharma/repolens search "payment logic"
+  $ @onamsharma/repolens init                 Create a repolens.config.json
 
 Works fully offline with no API key. Set OPENAI_API_KEY / ANTHROPIC_API_KEY /
 GEMINI_API_KEY / OPENROUTER_API_KEY, or run Ollama, to enable AI answers.
