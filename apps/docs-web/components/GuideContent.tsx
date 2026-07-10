@@ -122,6 +122,9 @@ npx @onamsharma/repolens search "payment logic"`}</Code>
             It works on <strong>TypeScript, JavaScript, Python, and Go</strong> repositories, with no
             configuration and no API key.
           </p>
+          <p>Prefer a global command? Install it once:</p>
+          <Code>{`npm install -g @onamsharma/repolens
+repolens            # then run \`repolens\` (or \`docgen\`) anywhere`}</Code>
         </Section>
 
         <Section id="cli" title="CLI reference">

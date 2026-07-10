@@ -57,6 +57,17 @@ npx @onamsharma/repolens security --min high
 
 No install, no config, no API key required.
 
+### Install
+
+Run it on demand with `npx` (above), or install the command globally:
+
+```bash
+npm install -g @onamsharma/repolens
+repolens            # then use `repolens` (or `docgen`) anywhere
+```
+
+Published on npm as [`@onamsharma/repolens`](https://www.npmjs.com/package/@onamsharma/repolens).
+
 ## What you get
 
 | | Feature |
